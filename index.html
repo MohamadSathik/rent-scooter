@@ -1,0 +1,3892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rent Scooter Auroville — Scooter Rental & Bulk Fleet Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --t-bg: #fefce8;
+      --t-shell: rgba(254, 252, 232, 0.55);
+      --t-primary: #facc15;
+      --t-primary-hover: #eab308;
+      --t-primary-fg: #0f172a;
+      --t-dark-accent: #fde047;
+      --t-soft: #fef9c3;
+      --t-soft-alt: #fef08a;
+      --t-border: #fde047;
+      --t-border-soft: #fef08a;
+      --t-logo-head: #f9ed1e;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--t-bg);
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-sheet { animation: slideUp 0.22s ease-out; }
+
+    /* Dynamic Theme Color Overrides */
+    #app-shell {
+      background-color: var(--t-shell) !important;
+      border-color: var(--t-border-soft) !important;
+    }
+    .bg-yellow-400 {
+      background-color: var(--t-primary) !important;
+      color: var(--t-primary-fg) !important;
+    }
+    .hover\:bg-yellow-500:hover,
+    .hover\:bg-yellow-400:hover {
+      background-color: var(--t-primary-hover) !important;
+      color: var(--t-primary-fg) !important;
+    }
+    .text-yellow-300,
+    .text-yellow-400 {
+      color: var(--t-dark-accent) !important;
+    }
+    .border-yellow-400,
+    .border-yellow-500 {
+      border-color: var(--t-primary) !important;
+    }
+    .border-yellow-400\/30,
+    .border-yellow-400\/40,
+    .border-yellow-200,
+    .border-yellow-200\/80,
+    .border-yellow-200\/90,
+    .border-yellow-300 {
+      border-color: var(--t-border-soft) !important;
+    }
+    .bg-yellow-50,
+    .bg-yellow-50\/50,
+    .bg-yellow-50\/70,
+    .hover\:bg-yellow-50:hover,
+    .hover\:bg-yellow-50\/70:hover {
+      background-color: var(--t-soft) !important;
+    }
+    .bg-yellow-100,
+    .bg-yellow-200 {
+      background-color: var(--t-soft-alt) !important;
+    }
+    .logo-headlight-fill {
+      fill: var(--t-logo-head) !important;
+    }
+  </style>
+</head>
+<body class="text-slate-900 antialiased selection:bg-yellow-300 selection:text-slate-950">
+
+  <!-- Main Mobile-First App Shell -->
+  <div id="app-shell" class="max-w-md mx-auto min-h-screen bg-amber-50/40 shadow-2xl border-x border-yellow-200/80 flex flex-col relative pb-24">
+
+    <!-- Sticky Top Header -->
+    <header id="app-header" class="sticky top-0 z-30 bg-slate-950 text-white border-b border-yellow-400/30 px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <!-- Global Back Button (Visible on all subpages) -->
+        <button id="header-back-btn" type="button" onclick="goBack()" title="Go Back" class="hidden p-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold transition active:scale-95 shrink-0">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 min-w-0 text-left group">
+          <div class="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm shrink-0 border border-yellow-400 group-active:scale-95 transition">
+            <svg viewBox="0 0 220 230" class="w-full h-full" aria-label="Rent Scooter Auroville Logo">
+              <path d="M12 18 C10 10, 18 6, 36 8 C46 9, 50 14, 48 24 C46 32, 38 34, 22 33 C14 32, 13 26, 12 18 Z" fill="#0a0a0a"/>
+              <path d="M45 24 L64 40 L64 53" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M208 18 C210 10, 202 6, 184 8 C174 9, 170 14, 172 24 C174 32, 182 34, 198 33 C206 32, 207 26, 208 18 Z" fill="#0a0a0a"/>
+              <path d="M175 24 L156 40 L156 53" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M84 58 Q66 48 48 56" fill="none" stroke="#0a0a0a" stroke-width="7" stroke-linecap="round"/>
+              <rect x="27" y="54" width="26" height="9" rx="4.5" transform="rotate(-11 40 58)" fill="#0a0a0a"/>
+              <path d="M52 54 L27 49" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round"/><circle cx="25" cy="48.5" r="3" fill="#0a0a0a"/>
+              <path d="M136 58 Q154 48 172 56" fill="none" stroke="#0a0a0a" stroke-width="7" stroke-linecap="round"/>
+              <rect x="167" y="54" width="26" height="9" rx="4.5" transform="rotate(11 180 58)" fill="#0a0a0a"/>
+              <path d="M168 54 L193 49" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round"/><circle cx="195" cy="48.5" r="3" fill="#0a0a0a"/>
+              <path d="M74 92 C56 108, 52 136, 66 164 C78 188, 98 212, 110 220 C122 212, 142 188, 154 164 C168 136, 164 108, 146 92 Z" fill="#ed1c24" stroke="#0a0a0a" stroke-width="9" stroke-linejoin="round"/>
+              <circle cx="110" cy="138" r="15" fill="#ffffff"/>
+              <rect x="74" y="51" width="72" height="68" rx="22" fill="#f9ed1e" stroke="#0a0a0a" stroke-width="9" class="logo-headlight-fill"/>
+              <circle cx="93" cy="86" r="4.5" fill="#0a0a0a"/>
+              <circle cx="110" cy="86" r="4.5" fill="#0a0a0a"/>
+              <circle cx="127" cy="86" r="4.5" fill="#0a0a0a"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm font-extrabold text-yellow-300 tracking-tight truncate">Rent Scooter Auroville</h1>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-300">
+              <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+              <span id="sync-label" class="truncate">Ready</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Theme Color Picker Button -->
+        <div class="relative">
+          <button type="button" onclick="toggleThemeDropdown()" title="Change Theme Color" class="p-2 rounded-xl bg-white/10 hover:bg-yellow-400 hover:text-slate-950 text-yellow-300 transition">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+          </button>
+          <div id="theme-dropdown" class="hidden absolute right-0 mt-1.5 w-44 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 text-xs text-slate-900">
+            <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Theme Colour</div>
+            <div id="header-theme-list" class="space-y-1 mt-1"></div>
+          </div>
+        </div>
+
+        <!-- Front Page Menu Button -->
+        <button type="button" onclick="navigateTo('home')" title="Front Page Menu" class="p-2 rounded-xl bg-white/10 hover:bg-yellow-400 hover:text-slate-950 text-yellow-300 transition">
+          <i data-lucide="home" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Quick Plate RC/Insurance Search Button -->
+        <button type="button" onclick="navigateTo('vault')" title="Search Vehicle RC & Insurance" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 transition">
+          <i data-lucide="file-search" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Role Switcher Pill (Customer Default + PIN-Protected Owner/Staff) -->
+        <div class="relative">
+          <button type="button" onclick="handleRolePillClick()" id="role-pill" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-yellow-400 text-slate-950 text-xs font-extrabold shadow-xs">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-slate-900"></i>
+            <span id="role-pill-text">Customer</span>
+            <i id="role-pill-chevron" data-lucide="chevron-down" class="w-3 h-3 opacity-80"></i>
+          </button>
+          <div id="role-dropdown" class="hidden absolute right-0 mt-1.5 w-52 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs text-slate-900">
+            <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Select Access Mode</div>
+            <button type="button" onclick="setRole('customer')" class="w-full text-left px-3 py-2 hover:bg-yellow-50 flex items-center justify-between font-semibold text-slate-800">
+              <span>Customer Portal</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Public</span>
+            </button>
+            <button type="button" onclick="setRole('staff')" class="w-full text-left px-3 py-2 hover:bg-yellow-50 flex items-center justify-between font-semibold text-slate-800">
+              <span class="flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 text-amber-600"></i> Staff Access</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">PIN</span>
+            </button>
+            <button type="button" onclick="setRole('owner')" class="w-full text-left px-3 py-2 hover:bg-yellow-50 flex items-center justify-between font-semibold text-slate-800">
+              <span class="flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 text-rose-600"></i> Founder / Owner</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-yellow-300 text-slate-950 font-bold">PIN</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Subpage Back Navigation Bar (Shown on every page except Front Menu) -->
+    <div id="subpage-back-bar" class="hidden bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2 flex items-center justify-between">
+      <button type="button" onclick="goBack()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-yellow-300 font-extrabold text-xs shadow-2xs active:scale-95 transition">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        <span>Back</span>
+      </button>
+      <span id="subpage-title-label" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Menu</span>
+    </div>
+
+    <!-- Main Dynamic Content Container -->
+    <main id="main-content" class="flex-1 overflow-y-auto"></main>
+
+    <!-- Floating Action Button (New Booking / Quick Add) -->
+    <button id="fab-btn" type="button" onclick="openBookingModal()" class="fixed bottom-20 right-4 sm:right-[calc(50%-210px)] z-30 flex items-center gap-2 px-4 py-3 rounded-full bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-xs shadow-lg shadow-slate-950/25 border border-yellow-500 transition active:scale-95">
+      <i data-lucide="plus" class="w-4 h-4"></i>
+      <span>New Booking</span>
+    </button>
+
+    <!-- Bottom Navigation Bar -->
+    <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5 grid grid-cols-5 gap-1"></nav>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-box" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 max-w-[90vw]">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span id="toast-text" class="truncate">Saved</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: NEW / EDIT BOOKING MODAL (SEPARATE RATE LINES + ATTACHMENTS) -->
+  <!-- ===================================================================== -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="closeModal('booking-modal')" class="p-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800" title="Back">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <div>
+            <h2 id="booking-modal-title" class="text-sm font-extrabold text-slate-900">New Scooter Booking</h2>
+            <p class="text-[11px] text-slate-500">Separate rate lines & media attachments</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('booking-modal')" class="p-2 rounded-xl hover:bg-slate-200 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="booking-form" onsubmit="saveBookingForm(event)" class="p-4 overflow-y-auto space-y-4 text-xs">
+        <input type="hidden" id="bf-id" />
+
+        <!-- First-Line Status -->
+        <div class="bg-yellow-50 p-3 rounded-2xl border border-yellow-300">
+          <label class="block font-extrabold text-slate-900 uppercase tracking-wider text-[10px] mb-1.5">1st Line — Status of Booking *</label>
+          <select id="bf-status" required class="w-full rounded-xl border border-yellow-400 bg-white px-3 py-2.5 font-bold text-slate-900 focus:ring-2 focus:ring-yellow-400 outline-none">
+            <option value="Confirm Booking">Confirm Booking</option>
+            <option value="Booking Enquiry">Booking Enquiry</option>
+            <option value="Return">Return</option>
+            <option value="Payment">Payment</option>
+            <option value="Exchange">Exchange</option>
+            <option value="Service Required">Service Required</option>
+          </select>
+        </div>
+
+        <!-- Date & Timing Dropdown Calendar -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Booking Date & Time *</label>
+            <input type="datetime-local" id="bf-start" required onchange="recalcBookingPreview()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs focus:border-indigo-500 outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Return Date & Time *</label>
+            <input type="datetime-local" id="bf-return" required onchange="recalcBookingPreview()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs focus:border-indigo-500 outline-none" />
+          </div>
+        </div>
+
+        <!-- Mobile-Friendly Guest House Dropdown Selector -->
+        <div class="relative gh-selector-wrap">
+          <div class="flex items-center justify-between mb-1">
+            <label class="font-bold text-slate-700">Guest House Name (Google Maps List)</label>
+            <a id="bf-maps-link" href="https://www.google.com/maps/search/guest+house+Puducherry+Auroville" target="_blank" rel="noopener" class="text-[11px] font-semibold text-indigo-600 flex items-center gap-0.5 hover:underline">
+              <i data-lucide="map-pin" class="w-3 h-3"></i> Open Maps
+            </a>
+          </div>
+          <div class="relative flex items-center">
+            <input type="text" id="bf-guesthouse" autocomplete="off" placeholder="Tap arrow or type Guest House..." onfocus="openGhDropdown('bf')" oninput="updateMapsSearchLink(this.value); filterGhDropdown('bf', this.value)" class="w-full rounded-xl border border-slate-300 pl-3 pr-10 py-2 focus:border-indigo-500 outline-none" />
+            <button type="button" onclick="toggleGhDropdown('bf')" aria-label="Toggle Guest House List" class="absolute right-1.5 p-1.5 rounded-lg bg-slate-100 hover:bg-yellow-300 text-slate-700">
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div id="bf-gh-dropdown" class="hidden mt-1 max-h-48 overflow-y-auto bg-white border border-slate-300 rounded-2xl shadow-xl divide-y divide-slate-100 z-40"></div>
+        </div>
+
+        <!-- Booking Employee Name / Reference -->
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Booking Employee Name / Reference</label>
+          <input type="text" id="bf-staff-ref" placeholder="e.g. Ravi (Staff) / Walk-in / Hotel Ref" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-indigo-500 outline-none" />
+        </div>
+
+        <!-- Customer Details -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Customer Name *</label>
+            <input type="text" id="bf-cust-name" required pattern="[A-Za-z]+(\s+[A-Za-z]+)*" title="Only alphabets (A-Z) are allowed" oninput="this.value = sanitizeNameValue(this.value)" placeholder="Full name (A–Z only)" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-indigo-500 outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Customer Mobile *</label>
+            <input type="tel" id="bf-cust-phone" inputmode="tel" required maxlength="16" pattern="^\+?[0-9]{7,15}$" title="Numbers only, optionally starting with + for country code" oninput="this.value = sanitizePhoneValue(this.value)" placeholder="+91 9840123456" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-indigo-500 outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Customer Email (for Booking Card)</label>
+          <input type="email" id="bf-cust-email" placeholder="customer@email.com (optional)" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-indigo-500 outline-none" />
+        </div>
+
+        <!-- SEPARATE BILLING LINES FOR DIFFERENT RATE SCOOTERS -->
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-xs">Scooter Lines (Separate by Rate)</h3>
+              <p class="text-[10px] text-slate-500">Keep ₹450/day & ₹600/day scooters on separate lines</p>
+            </div>
+            <button type="button" onclick="addScooterLineRow()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 text-yellow-300 font-bold text-[11px] flex items-center gap-1 shadow-xs">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Line
+            </button>
+          </div>
+          <div id="bf-scooter-lines" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Financial & Extra Charges -->
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-2.5">
+          <h3 class="font-extrabold text-slate-900 text-xs">Billing, Deposit & Extra Charges (₹)</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Security Deposit (₹)</label>
+              <input type="number" id="bf-deposit" value="1000" min="0" oninput="recalcBookingPreview()" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Total Payment Received (₹)</label>
+              <input type="number" id="bf-paid" value="0" min="0" oninput="recalcBookingPreview()" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/40 px-2.5 py-1.5 font-bold text-emerald-900" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Damage Cost (₹)</label>
+              <input type="number" id="bf-damage" value="0" min="0" oninput="recalcBookingPreview()" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Delivery / Pickup (₹)</label>
+              <input type="number" id="bf-delivery" value="0" min="0" oninput="recalcBookingPreview()" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Fuel Cost (₹)</label>
+              <input type="number" id="bf-fuel" value="0" min="0" oninput="recalcBookingPreview()" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Miscellaneous (₹)</label>
+              <input type="number" id="bf-misc" value="0" min="0" oninput="recalcBookingPreview()" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5" />
+            </div>
+          </div>
+
+          <!-- Live Bill Summary Bar -->
+          <div id="bf-live-summary" class="mt-2 p-2.5 rounded-xl bg-slate-900 text-white flex items-center justify-between text-[11px]"></div>
+        </div>
+
+        <!-- Vehicle Photo / Video Attachment Menu -->
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-800 flex items-center gap-1.5">
+              <i data-lucide="camera" class="w-4 h-4 text-indigo-600"></i> Vehicle Photo / Video
+            </span>
+            <label class="px-2.5 py-1 rounded-xl bg-white border border-slate-300 font-bold text-[11px] text-indigo-700 cursor-pointer hover:bg-indigo-50">
+              + Attach Media
+              <input type="file" accept="image/*,video/*" multiple onchange="handleMediaUpload(event, 'vehicle')" class="hidden" />
+            </label>
+          </div>
+          <div id="bf-vehicle-media-list" class="flex gap-2 overflow-x-auto py-1"></div>
+        </div>
+
+        <!-- Customer ID Proof Attachment Menu (Gallery + Live Photo) -->
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-slate-800 flex items-center gap-1.5">
+              <i data-lucide="id-card" class="w-4 h-4 text-emerald-600"></i> Customer ID Proof
+            </span>
+            <select id="bf-id-type" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold">
+              <option value="Driving License">Driving License</option>
+              <option value="Aadhaar Card">Aadhaar Card</option>
+              <option value="Passport">Passport</option>
+              <option value="Voter ID">Voter ID</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-white border border-slate-300 font-bold text-[11px] text-slate-800 cursor-pointer hover:bg-slate-100 shadow-2xs">
+              <i data-lucide="image" class="w-4 h-4 text-indigo-600"></i>
+              <span>Choose from Gallery</span>
+              <input type="file" accept="image/*,.pdf" multiple onchange="handleMediaUpload(event, 'id')" class="hidden" />
+            </label>
+            <button type="button" onclick="openLiveCameraCapture('id')" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-2xs">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+              <span>Take a Photo (Live)</span>
+            </button>
+          </div>
+
+          <input type="file" id="native-camera-fallback-input" accept="image/*" capture="environment" onchange="handleMediaUpload(event, 'id')" class="hidden" />
+          <div id="bf-id-media-list" class="flex gap-2 overflow-x-auto py-1"></div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-yellow-500/25">
+          Save Booking & Send Card
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: LIVE CAMERA CAPTURE MODAL FOR CUSTOMER ID PROOF              -->
+  <!-- ===================================================================== -->
+  <div id="camera-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex flex-col justify-between p-4">
+    <div class="flex items-center justify-between text-white">
+      <div>
+        <h3 class="text-sm font-extrabold">Live ID Proof Camera</h3>
+        <p class="text-[11px] text-slate-300">Align Customer Driving License / ID inside frame</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="flipLiveCamera()" class="px-3 py-1.5 rounded-xl bg-white/15 text-white text-xs font-bold flex items-center gap-1">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Flip
+        </button>
+        <button type="button" onclick="closeLiveCamera()" class="p-2 rounded-xl bg-white/15 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="relative flex-1 my-4 rounded-3xl overflow-hidden bg-black flex items-center justify-center border border-white/20">
+      <video id="live-camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+      <div class="pointer-events-none absolute inset-6 border-2 border-dashed border-emerald-400/80 rounded-2xl"></div>
+    </div>
+
+    <div class="flex items-center justify-center gap-3 pb-2">
+      <button type="button" onclick="triggerNativeCameraFallback()" class="px-3.5 py-3 rounded-2xl bg-white/15 text-white text-xs font-bold">
+        Phone Camera
+      </button>
+      <button type="button" onclick="captureLivePhoto()" class="flex-1 max-w-xs py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-sm shadow-lg flex items-center justify-center gap-2">
+        <i data-lucide="camera" class="w-5 h-5"></i> Capture Live Photo
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: GENERIC DYNAMIC MODAL (CARDS, QUOTA ALLOTMENT, QR & PAY LATER)-->
+  <!-- ===================================================================== -->
+  <div id="dynamic-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50 gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button" onclick="closeModal('dynamic-modal')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-950 text-yellow-300 font-extrabold text-xs shrink-0">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back
+          </button>
+          <h2 id="dynamic-modal-title" class="text-sm font-extrabold text-slate-900 truncate">Details</h2>
+        </div>
+        <button type="button" onclick="closeModal('dynamic-modal')" class="p-2 rounded-xl hover:bg-slate-200 text-slate-500 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="dynamic-modal-body" class="p-4 overflow-y-auto space-y-3 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC + FIREBASE FIRESTORE REAL-TIME SYNC                 -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONSTANTS & EXACT 35-VEHICLE FLEET DATA
+    // =========================================================================
+    const STATUS_LIST = [
+      'Confirm Booking',
+      'Booking Enquiry',
+      'Return',
+      'Payment',
+      'Exchange',
+      'Service Required'
+    ];
+
+    const STATUS_CONFIG = {
+      'Confirm Booking':  { bg: 'bg-emerald-100', text: 'text-emerald-800', border: 'border-emerald-200', banner: 'bg-emerald-600 text-white', hex: '#059669' },
+      'Booking Enquiry':  { bg: 'bg-sky-100',     text: 'text-sky-800',     border: 'border-sky-200',     banner: 'bg-sky-600 text-white',     hex: '#0284c7' },
+      'Return':           { bg: 'bg-amber-100',   text: 'text-amber-800',   border: 'border-amber-200',   banner: 'bg-amber-500 text-slate-950', hex: '#d97706' },
+      'Payment':          { bg: 'bg-purple-100',  text: 'text-purple-800',  border: 'border-purple-200',  banner: 'bg-purple-600 text-white',  hex: '#7c3aed' },
+      'Exchange':         { bg: 'bg-indigo-100',  text: 'text-indigo-800',  border: 'border-indigo-200',  banner: 'bg-indigo-600 text-white',  hex: '#4f46e5' },
+      'Service Required': { bg: 'bg-red-100',     text: 'text-red-800',     border: 'border-red-200',     banner: 'bg-red-600 text-white',     hex: '#dc2626' }
+    };
+
+    const GUEST_HOUSES = [
+      'Villa Shanti (White Town, Puducherry)',
+      'La Villa (Rue Surcouf, White Town)',
+      'Palais de Mahe (Bussy Street, Puducherry)',
+      'Promenade Hotel (Goubert Ave, Beach Rd)',
+      'Gratitude Heritage (Rue Romain Rolland)',
+      'Villa Helena (Rue Suffren, White Town)',
+      'Auroville Guest House (Auroville Main Rd)',
+      'Tanto Far Beach Retreat (Auroville)',
+      'Serenity Beach Guest House (Kottakuppam)',
+      'Ananda Inn (SV Patel Salai, Puducherry)',
+      'Dumas Guest House (Rue Dumas, White Town)',
+      'Casa Blanca (White Town, Puducherry)',
+      'Le Dupleix (Rue de la Caserne, White Town)',
+      'Sharnga Guest House (Auroville)',
+      'Auroville Visitors Centre / Matrimandir',
+      'Pondicherry Bus Stand / Railway Station'
+    ];
+
+    const PAGE_TITLES = {
+      home: 'Front Menu',
+      bookings: 'Bookings & Requests',
+      customerportal: 'Book / Extend Scooter',
+      fleet: '35-Scooter Fleet',
+      reminders: 'To-Do & Reminders',
+      vault: 'RC & Insurance Vault',
+      upi: 'UPI QR & Payment',
+      terms: 'Terms & Conditions',
+      billing: 'Billing & Revenue',
+      servicing: 'Servicing Records',
+      ownerdocs: 'Owner Documents',
+      autosync: 'Daily Auto-Sync',
+      staff: 'Staff & PIN Security'
+    };
+
+    const EXACT_35_VEHICLES = [
+      { name: 'ACCESS DARK BLUE', plate: 'PY05W8743', ratePerDay: 500 },
+      { name: 'ACCESS GREENISH BLUE', plate: 'PY05K2752', ratePerDay: 500 },
+      { name: 'ACCESS MATT BLACK', plate: 'PY01CX9190', ratePerDay: 500 },
+      { name: 'ACCESS MET PLANTINA SILVER', plate: 'PY05L2967', ratePerDay: 500 },
+      { name: 'ACCESS MET PLANTINA SILVER', plate: 'PY01VC1492', ratePerDay: 500 },
+      { name: 'ACCESS MET SONAMA RED', plate: 'PY01CV4325', ratePerDay: 500 },
+      { name: 'ACCESS WHITE', plate: 'PY01CV5887', ratePerDay: 500 },
+      { name: 'ACTIVA 125 BLUE', plate: 'PY01CJ7834', ratePerDay: 500 },
+      { name: 'ACTIVA 5G BLUE', plate: 'PY05E4676', ratePerDay: 450 },
+      { name: 'ACTIVA 5G YELLOW', plate: 'PY05E4650', ratePerDay: 450 },
+      { name: 'ACTIVA 6G BLACK METALLIC', plate: 'PY05K8547', ratePerDay: 450 },
+      { name: 'ACTIVA 6G BLUE METALLIC', plate: 'PY05K0133', ratePerDay: 450 },
+      { name: 'APRILIA GREY', plate: 'PY01CR1568', ratePerDay: 600 },
+      { name: 'AVENGER MAT BLACK METAL', plate: 'PY01CL8673', ratePerDay: 700 },
+      { name: 'DIO JAZZY BLUE', plate: 'PY05X4935', ratePerDay: 450 },
+      { name: 'DIO GREY', plate: 'PY01CW5539', ratePerDay: 450 },
+      { name: 'FASCINO MAT DARK PURPLISH BLUE', plate: 'PY01CV0832', ratePerDay: 500 },
+      { name: 'FASCINO FI MAT DARK PURPLISH BLUE', plate: 'PY05P9298', ratePerDay: 500 },
+      { name: 'JUPITER 125 White', plate: 'PY05P1193', ratePerDay: 500 },
+      { name: 'JUPITER CHERRY RED', plate: 'PY05A7458', ratePerDay: 450 },
+      { name: 'JUPITER CHERRY RED', plate: 'PY01CN4419', ratePerDay: 450 },
+      { name: 'JUPITER STAR LIGHT BLUE', plate: 'PY01CV6126', ratePerDay: 450 },
+      { name: 'JUPITER STAR LIGHT BLUE', plate: 'PY01CX9212', ratePerDay: 450 },
+      { name: 'JUPITER C WHITE', plate: 'PY01CR4057', ratePerDay: 450 },
+      { name: 'NAVI GREEN RED', plate: 'PY01CL9661', ratePerDay: 450 },
+      { name: 'NTORQ MET BLUE', plate: 'PY05VA3943', ratePerDay: 600 },
+      { name: 'PASSION PRO GREY', plate: 'PY01BC7259', ratePerDay: 500 },
+      { name: 'PINK VESPA', plate: 'PY05D5312', ratePerDay: 600 },
+      { name: 'VESPA 2W YELLOW', plate: 'PY01CS6840', ratePerDay: 600 },
+      { name: 'ZEST P PINK', plate: 'PY05W0063', ratePerDay: 450 },
+      { name: 'YELLOW VESPA', plate: 'PY05D9947', ratePerDay: 600 },
+      { name: 'ACCESS GREENISH BLUE', plate: 'PY01VD0334', ratePerDay: 500 },
+      { name: 'ACCESS RED', plate: 'PY05W7465', ratePerDay: 500 },
+      { name: 'ACTIVA BROWN 4G', plate: 'PY05D4140', ratePerDay: 450 },
+      { name: 'ACTIVA RED', plate: 'PY01CC4730', ratePerDay: 450 }
+    ];
+
+    // =========================================================================
+    // 2. THEME PALETTES, APPLICATION STATE & HELPERS
+    // =========================================================================
+    const THEME_PALETTES = {
+      yellow: {
+        name: 'Yellow (Default)',
+        swatch: '#facc15',
+        bg: '#fefce8',
+        shell: 'rgba(254, 252, 232, 0.55)',
+        primary: '#facc15',
+        primaryHover: '#eab308',
+        primaryFg: '#0f172a',
+        darkAccent: '#fde047',
+        soft: '#fef9c3',
+        softAlt: '#fef08a',
+        border: '#fde047',
+        borderSoft: '#fef08a',
+        logoHead: '#f9ed1e'
+      },
+      green: {
+        name: 'Green',
+        swatch: '#22c55e',
+        bg: '#f0fdf4',
+        shell: 'rgba(240, 253, 244, 0.65)',
+        primary: '#22c55e',
+        primaryHover: '#16a34a',
+        primaryFg: '#ffffff',
+        darkAccent: '#86efac',
+        soft: '#dcfce7',
+        softAlt: '#bbf7d0',
+        border: '#4ade80',
+        borderSoft: '#bbf7d0',
+        logoHead: '#4ade80'
+      },
+      red: {
+        name: 'Red',
+        swatch: '#ef4444',
+        bg: '#fef2f2',
+        shell: 'rgba(254, 242, 242, 0.65)',
+        primary: '#ef4444',
+        primaryHover: '#dc2626',
+        primaryFg: '#ffffff',
+        darkAccent: '#fca5a5',
+        soft: '#fee2e2',
+        softAlt: '#fecaca',
+        border: '#f87171',
+        borderSoft: '#fecaca',
+        logoHead: '#f87171'
+      },
+      blue: {
+        name: 'Blue',
+        swatch: '#3b82f6',
+        bg: '#eff6ff',
+        shell: 'rgba(239, 246, 255, 0.65)',
+        primary: '#3b82f6',
+        primaryHover: '#2563eb',
+        primaryFg: '#ffffff',
+        darkAccent: '#93c5fd',
+        soft: '#dbeafe',
+        softAlt: '#bfdbfe',
+        border: '#60a5fa',
+        borderSoft: '#bfdbfe',
+        logoHead: '#60a5fa'
+      },
+      brown: {
+        name: 'Brown',
+        swatch: '#92400e',
+        bg: '#fdf8f6',
+        shell: 'rgba(253, 248, 246, 0.75)',
+        primary: '#92400e',
+        primaryHover: '#78350f',
+        primaryFg: '#ffffff',
+        darkAccent: '#fcd34d',
+        soft: '#f5ebe0',
+        softAlt: '#e6ccb2',
+        border: '#b08968',
+        borderSoft: '#ddb892',
+        logoHead: '#d4a373'
+      },
+      pink: {
+        name: 'Pink',
+        swatch: '#ec4899',
+        bg: '#fdf2f8',
+        shell: 'rgba(253, 242, 248, 0.65)',
+        primary: '#ec4899',
+        primaryHover: '#db2777',
+        primaryFg: '#ffffff',
+        darkAccent: '#f9a8d4',
+        soft: '#fce7f3',
+        softAlt: '#fbcfe8',
+        border: '#f472b6',
+        borderSoft: '#fbcfe8',
+        logoHead: '#f472b6'
+      }
+    };
+
+    const state = {
+      role: 'customer',
+      isExternalCustomerLink: false,
+      activePage: 'home',
+      navHistory: ['home'],
+      themeColor: 'yellow',
+      useFirestore: false,
+      db: null,
+      auth: null,
+      user: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'rent-scooter-auroville-app',
+      seeded: false,
+
+      // Collections
+      fleet: [],
+      bookings: [],
+      bookingRequests: [],
+      reminders: [],
+      upiAccounts: [],
+      ownerDocs: [],
+      staffList: [],
+      syncSettings: {
+        id: 'main-sync',
+        email: 'owner@rentscooterauroville.in',
+        enabled: true,
+        syncTime: '21:00',
+        webhookUrl: '',
+        publicAppUrl: 'https://verdant-peony-cd4987.netlify.app',
+        ownerPin: '1234',
+        staffPin: '5678',
+        lastSynced: null,
+        history: []
+      },
+
+      // UI Filters
+      bookingFilterStatus: 'All',
+      bookingSearch: '',
+      reqFilter: 'Pending',
+      fleetSearch: '',
+      reminderView: 'Today',
+      reminderAudience: 'All',
+      servicingSearch: '',
+      servicingFilter: 'All',
+      vaultSearch: '',
+      billSearch: '',
+      customerPortalTab: 'bulk', // 'bulk' | 'extend'
+      customerExtQuery: '',
+      customerExtBookingId: '',
+      bulkStartDate: addDaysISO(1, 9),
+      bulkEndDate: addDaysISO(3, 9),
+      bulkRateCounts: { 450: 0, 500: 0, 600: 0, 700: 0 },
+      customerDraft: {
+        name: '',
+        phone: '',
+        email: '',
+        guestHouse: '',
+        notes: ''
+      },
+      activeDraftReqId: '',
+
+      // Temporary Form Media
+      tempVehicleMedia: [],
+      tempIdMedia: []
+    };
+    window.state = state;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Strictly allow alphabets (A-Z, a-z) and spaces for Name inputs
+    window.sanitizeNameValue = (raw) => {
+      return String(raw || '')
+        .replace(/[^A-Za-z\s]/g, '')
+        .replace(/^\s+/, '')
+        .replace(/\s{2,}/g, ' ');
+    };
+
+    // Strictly allow digits (0-9) and a leading '+' for country code
+    window.sanitizePhoneValue = (raw) => {
+      const s = String(raw || '');
+      const hasLeadingPlus = s.startsWith('+');
+      const digitsOnly = s.replace(/\D/g, '');
+      return (hasLeadingPlus ? '+' : '') + digitsOnly;
+    };
+
+    function isValidAlphaName(name) {
+      return /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/.test(String(name || '').trim());
+    }
+
+    function isValidPhoneNumber(phone) {
+      return /^\+?[0-9]{7,15}$/.test(String(phone || '').trim());
+    }
+
+    function addDaysISO(daysOffset, hour = 9) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysOffset);
+      d.setHours(hour, 0, 0, 0);
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:00`;
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true });
+    }
+
+    function calcRentalDays(startIso, endIso) {
+      if (!startIso || !endIso) return 1;
+      const s = new Date(startIso).getTime();
+      const e = new Date(endIso).getTime();
+      if (isNaN(s) || isNaN(e) || e <= s) return 1;
+      return Math.max(1, Math.ceil((e - s) / (1000 * 60 * 60 * 24)));
+    }
+
+    // Generate daily sequential Request ID: REQ_DD_MM_NN (e.g., REQ_09_12_03)
+    function generateDailyRequestId() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const prefix = `REQ_${dd}_${mm}_`;
+      const todayRequests = state.bookingRequests.filter(r => {
+        if (typeof r.id === 'string' && r.id.startsWith(prefix)) return true;
+        if (r.createdAt) {
+          const d = new Date(r.createdAt);
+          return (
+            d.getDate() === now.getDate() &&
+            d.getMonth() === now.getMonth() &&
+            d.getFullYear() === now.getFullYear()
+          );
+        }
+        return false;
+      });
+      let maxSeq = todayRequests.length;
+      todayRequests.forEach(r => {
+        if (typeof r.id === 'string' && r.id.startsWith(prefix)) {
+          const num = parseInt(r.id.slice(prefix.length), 10);
+          if (!isNaN(num) && num > maxSeq) maxSeq = num;
+        }
+      });
+      const seq = String(maxSeq + 1).padStart(2, '0');
+      return `${prefix}${seq}`;
+    }
+
+    function getHostedBaseUrl() {
+      const saved = (state.syncSettings?.publicAppUrl || '').trim().replace(/\/+$/, '');
+      if (saved && /^https?:\/\//i.test(saved)) return saved;
+      const loc = window.location;
+      if (loc.protocol.startsWith('http') && !loc.hostname.includes('usercontent') && !loc.hostname.includes('webcontainer') && loc.hostname !== 'localhost') {
+        return `${loc.origin}${loc.pathname}`.replace(/\/+$/, '');
+      }
+      return '';
+    }
+
+    function getCleanBulkBookingUrl() {
+      const base = getHostedBaseUrl();
+      return base ? `${base}#bulk-book` : '';
+    }
+
+    function getCleanExtensionUrl(bookingId) {
+      const base = getHostedBaseUrl();
+      return base ? `${base}#extend=${encodeURIComponent(bookingId)}` : '';
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-text');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+    window.showToast = showToast;
+
+    window.copyText = (text, label = 'Copied to clipboard!') => {
+      if (!text) return showToast('Nothing to copy');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (e) {
+        showToast('Unable to copy');
+      }
+      document.body.removeChild(ta);
+    };
+
+    window.closeModal = (id) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    };
+
+    // =========================================================================
+    // 3. BACK NAVIGATION & PAGE ROUTING
+    // =========================================================================
+    window.navigateTo = (page, isBack = false) => {
+      if (!isBack && page !== state.activePage) {
+        state.navHistory.push(page);
+      }
+      state.activePage = page;
+      renderApp();
+      const main = document.getElementById('main-content');
+      if (main) main.scrollTop = 0;
+    };
+
+    window.goBack = () => {
+      for (const mId of ['camera-modal', 'booking-modal', 'dynamic-modal']) {
+        const mEl = document.getElementById(mId);
+        if (mEl && !mEl.classList.contains('hidden')) {
+          if (mId === 'camera-modal') closeLiveCamera();
+          else closeModal(mId);
+          return;
+        }
+      }
+      if (state.navHistory.length > 1) {
+        state.navHistory.pop();
+        const prev = state.navHistory[state.navHistory.length - 1] || 'home';
+        navigateTo(prev, true);
+      } else if (state.activePage !== 'home') {
+        state.navHistory = ['home'];
+        navigateTo('home', true);
+      }
+    };
+
+    // =========================================================================
+    // 4. MOBILE-FRIENDLY GUEST HOUSE DROPDOWN SELECTOR
+    // =========================================================================
+    window.openGhDropdown = (prefix) => {
+      const dd = document.getElementById(`${prefix}-gh-dropdown`);
+      const inp = document.getElementById(`${prefix}-guesthouse`);
+      if (!dd) return;
+      renderGhDropdownItems(prefix, inp ? inp.value : '');
+      dd.classList.remove('hidden');
+    };
+
+    window.toggleGhDropdown = (prefix) => {
+      const dd = document.getElementById(`${prefix}-gh-dropdown`);
+      if (!dd) return;
+      if (dd.classList.contains('hidden')) {
+        openGhDropdown(prefix);
+      } else {
+        dd.classList.add('hidden');
+      }
+    };
+
+    window.filterGhDropdown = (prefix, query) => {
+      const dd = document.getElementById(`${prefix}-gh-dropdown`);
+      if (!dd) return;
+      renderGhDropdownItems(prefix, query);
+      dd.classList.remove('hidden');
+    };
+
+    function renderGhDropdownItems(prefix, query) {
+      const dd = document.getElementById(`${prefix}-gh-dropdown`);
+      if (!dd) return;
+      const q = (query || '').trim().toLowerCase();
+      const matches = GUEST_HOUSES.filter(g => !q || g.toLowerCase().includes(q));
+      const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent((query || 'guest house') + ' Puducherry Auroville')}`;
+
+      dd.innerHTML = `
+        <div class="px-3 py-1.5 bg-slate-50 flex items-center justify-between text-[10px] font-bold text-slate-500">
+          <span>Tap to select Guest House (${matches.length})</span>
+          <a href="${mapsUrl}" target="_blank" rel="noopener" class="text-indigo-600 underline">Google Maps ↗</a>
+        </div>
+        ${matches.length ? matches.map(g => `
+          <button type="button" onclick="selectGhItem('${prefix}', '${escapeHtml(g)}')" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-slate-800 hover:bg-yellow-50 active:bg-yellow-100 flex items-center gap-2">
+            <span class="text-amber-500">📍</span>
+            <span class="truncate">${escapeHtml(g)}</span>
+          </button>
+        `).join('') : `
+          <div class="px-3 py-2.5 text-[11px] text-slate-500">
+            Using custom location: <b class="text-slate-900">${escapeHtml(query)}</b>
+          </div>
+        `}
+      `;
+    }
+
+    window.selectGhItem = (prefix, val) => {
+      const inp = document.getElementById(`${prefix}-guesthouse`);
+      const dd = document.getElementById(`${prefix}-gh-dropdown`);
+      if (inp) inp.value = val;
+      if (dd) dd.classList.add('hidden');
+      if (prefix === 'cb') {
+        updateCustomerDraft('guestHouse', val);
+      } else if (prefix === 'bf') {
+        updateMapsSearchLink(val);
+      }
+    };
+
+    // =========================================================================
+    // 5. CUSTOMER DRAFT PERSISTENCE ACROSS PAGE NAVIGATION
+    // =========================================================================
+    function saveCustomerDraftSession() {
+      try {
+        sessionStorage.setItem('rsa_customer_draft_v1', JSON.stringify({
+          customerDraft: state.customerDraft,
+          bulkStartDate: state.bulkStartDate,
+          bulkEndDate: state.bulkEndDate,
+          bulkRateCounts: state.bulkRateCounts
+        }));
+      } catch (e) {}
+    }
+
+    function loadCustomerDraftSession() {
+      try {
+        const raw = sessionStorage.getItem('rsa_customer_draft_v1');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.customerDraft) {
+          state.customerDraft = { ...state.customerDraft, ...parsed.customerDraft };
+          state.customerDraft.name = sanitizeNameValue(state.customerDraft.name);
+          state.customerDraft.phone = sanitizePhoneValue(state.customerDraft.phone);
+        }
+        if (parsed.bulkStartDate) state.bulkStartDate = parsed.bulkStartDate;
+        if (parsed.bulkEndDate) state.bulkEndDate = parsed.bulkEndDate;
+        if (parsed.bulkRateCounts) state.bulkRateCounts = { ...state.bulkRateCounts, ...parsed.bulkRateCounts };
+      } catch (e) {}
+    }
+
+    window.updateCustomerDraft = (field, val) => {
+      if (field === 'name') val = sanitizeNameValue(val);
+      if (field === 'phone') val = sanitizePhoneValue(val);
+      state.customerDraft[field] = val;
+      saveCustomerDraftSession();
+    };
+
+    // =========================================================================
+    // 6. ROLE & 4-DIGIT PIN SECURITY (OWNER & STAFF PRIVATE BY DEFAULT)
+    // =========================================================================
+    window.handleRolePillClick = () => {
+      const dd = document.getElementById('role-dropdown');
+      if (dd) dd.classList.toggle('hidden');
+    };
+
+    window.setRole = (role) => {
+      const dd = document.getElementById('role-dropdown');
+      if (dd) dd.classList.add('hidden');
+
+      if (role === 'customer') {
+        state.role = 'customer';
+        if (!['home', 'customerportal', 'vault', 'upi', 'terms'].includes(state.activePage)) {
+          state.activePage = 'home';
+          state.navHistory = ['home'];
+        }
+        renderApp();
+        showToast('Switched to Customer Mode');
+        return;
+      }
+
+      if (role === state.role) {
+        return showToast(`Already in ${role === 'owner' ? 'Owner' : 'Staff'} Mode`);
+      }
+
+      openPinAuthModal(role);
+    };
+
+    window.openPinAuthModal = (targetRole) => {
+      const isOwnerTarget = targetRole === 'owner';
+      document.getElementById('dynamic-modal-title').textContent = isOwnerTarget
+        ? 'Private Founder / Owner Login'
+        : 'Staff Operations Login';
+      document.getElementById('dynamic-modal-body').innerHTML = `
+        <form onsubmit="verifyRolePin(event, '${targetRole}')" class="space-y-3.5 text-xs">
+          <div class="bg-slate-950 text-white p-3.5 rounded-2xl border border-yellow-400/40 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-yellow-400 text-slate-950 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="font-extrabold text-yellow-300 text-xs">${isOwnerTarget ? 'Owner Mode is Private' : 'Staff Access Protected'}</p>
+              <p class="text-[11px] text-slate-300 mt-0.5">Enter your 4-digit ${isOwnerTarget ? 'Owner' : 'Staff'} PIN to unlock.</p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">4-Digit Security PIN *</label>
+            <input type="password" id="role-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" required autofocus placeholder="••••" class="w-full rounded-2xl border-2 border-slate-300 focus:border-slate-950 px-4 py-3 text-center font-mono text-xl font-extrabold tracking-[0.5em] outline-none" />
+            <p id="role-pin-error" class="hidden text-red-600 font-bold text-[11px] mt-1.5 text-center">Incorrect PIN. Access denied.</p>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-2xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-sm shadow-md">
+            Unlock ${isOwnerTarget ? 'Owner' : 'Staff'} Dashboard
+          </button>
+
+          <p class="text-[10px] text-center text-slate-400">
+            Default Owner PIN: <b>1234</b> • Staff PIN: <b>5678</b> (Changeable inside Owner Settings)
+          </p>
+        </form>
+      `;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+      setTimeout(() => document.getElementById('role-pin-input')?.focus(), 80);
+    };
+
+    window.verifyRolePin = (e, targetRole) => {
+      e.preventDefault();
+      const entered = (document.getElementById('role-pin-input')?.value || '').trim();
+      const ownerPin = String(state.syncSettings?.ownerPin || '1234');
+      const staffPin = String(state.syncSettings?.staffPin || '5678');
+
+      const isValid = targetRole === 'owner'
+        ? entered === ownerPin
+        : (entered === staffPin || entered === ownerPin);
+
+      if (!isValid) {
+        const errEl = document.getElementById('role-pin-error');
+        if (errEl) errEl.classList.remove('hidden');
+        const inp = document.getElementById('role-pin-input');
+        if (inp) { inp.value = ''; inp.focus(); }
+        return;
+      }
+
+      state.role = targetRole;
+      closeModal('dynamic-modal');
+      renderApp();
+      showToast(`${targetRole === 'owner' ? 'Founder / Owner' : 'Staff'} Mode Unlocked!`);
+    };
+
+    // =========================================================================
+    // 7. THEME COLOR ENGINE (6 COLOURS)
+    // =========================================================================
+    function applyThemeColor(key) {
+      const p = THEME_PALETTES[key] || THEME_PALETTES.yellow;
+      state.themeColor = key in THEME_PALETTES ? key : 'yellow';
+      const root = document.documentElement;
+      root.style.setProperty('--t-bg', p.bg);
+      root.style.setProperty('--t-shell', p.shell);
+      root.style.setProperty('--t-primary', p.primary);
+      root.style.setProperty('--t-primary-hover', p.primaryHover);
+      root.style.setProperty('--t-primary-fg', p.primaryFg);
+      root.style.setProperty('--t-dark-accent', p.darkAccent);
+      root.style.setProperty('--t-soft', p.soft);
+      root.style.setProperty('--t-soft-alt', p.softAlt);
+      root.style.setProperty('--t-border', p.border);
+      root.style.setProperty('--t-border-soft', p.borderSoft);
+      root.style.setProperty('--t-logo-head', p.logoHead);
+
+      try { localStorage.setItem('rsa_theme_color', state.themeColor); } catch (e) {}
+
+      const listEl = document.getElementById('header-theme-list');
+      if (listEl) {
+        listEl.innerHTML = Object.entries(THEME_PALETTES).map(([k, val]) => `
+          <button type="button" onclick="setThemeColor('${k}')" class="w-full text-left px-2.5 py-1.5 rounded-xl flex items-center justify-between font-bold ${state.themeColor === k ? 'bg-slate-900 text-white' : 'hover:bg-slate-100 text-slate-800'}">
+            <span class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-full border border-black/20 inline-block" style="background:${val.swatch}"></span>
+              ${val.name}
+            </span>
+            ${state.themeColor === k ? '<span class="text-[10px]">✓</span>' : ''}
+          </button>
+        `).join('');
+      }
+    }
+
+    window.setThemeColor = (key) => {
+      applyThemeColor(key);
+      const dd = document.getElementById('theme-dropdown');
+      if (dd) dd.classList.add('hidden');
+      showToast(`Theme switched to ${THEME_PALETTES[key]?.name || key}`);
+    };
+
+    window.toggleThemeDropdown = () => {
+      const dd = document.getElementById('theme-dropdown');
+      if (dd) dd.classList.toggle('hidden');
+    };
+
+    // =========================================================================
+    // 8. INITIAL SEED DATA BUILDERS & FIREBASE / LOCAL SYNC
+    // =========================================================================
+    function buildInitialFleet() {
+      return EXACT_35_VEHICLES.map((v, idx) => ({
+        id: `VH-${String(idx + 1).padStart(2, '0')}`,
+        name: v.name,
+        plate: v.plate,
+        ratePerDay: v.ratePerDay,
+        status: idx === 0 || idx === 12 ? 'Rented' : 'Available',
+        odometer: 4200 + idx * 310,
+        rcExpiry: '2028-06-30',
+        insuranceExpiry: '2027-03-15',
+        rcImage: '',
+        insuranceImage: '',
+        serviceHistory: [
+          {
+            id: `SRV-${idx + 1}`,
+            date: '2026-10-15',
+            type: 'Engine Oil & General Checkup',
+            odometer: 4000 + idx * 310,
+            cost: 450,
+            notes: 'Brake pads & tyre pressure checked',
+            nextDueDate: '2027-01-15'
+          }
+        ]
+      }));
+    }
+
+    function buildInitialBookings() {
+      return [
+        {
+          id: 'BK-2026-101',
+          status: 'Confirm Booking',
+          startDate: addDaysISO(0, 9),
+          returnDate: addDaysISO(2, 18),
+          guestHouse: 'Villa Shanti (White Town, Puducherry)',
+          staffRef: 'Ravi Kumar (Staff)',
+          customerName: 'Arjun Mehta',
+          customerPhone: '9840123456',
+          customerEmail: 'arjun.mehta@example.com',
+          idProofType: 'Driving License',
+          scooterLines: [
+            { vehicleId: 'VH-01', vehicleName: 'ACCESS DARK BLUE', plate: 'PY05W8743', ratePerDay: 500, days: 2 }
+          ],
+          deposit: 1000,
+          paid: 1500,
+          damageCost: 0,
+          deliveryCost: 0,
+          fuelCost: 0,
+          miscCost: 0,
+          vehicleMedia: [],
+          idMedia: [],
+          createdAt: Date.now() - 86400000
+        },
+        {
+          id: 'BK-2026-102',
+          status: 'Confirm Booking',
+          startDate: addDaysISO(0, 10),
+          returnDate: addDaysISO(3, 10),
+          guestHouse: 'Auroville Guest House (Auroville Main Rd)',
+          staffRef: 'Karthik (Delivery)',
+          customerName: 'Priya Nair',
+          customerPhone: '9840654321',
+          customerEmail: 'priya.nair@example.com',
+          idProofType: 'Aadhaar Card',
+          scooterLines: [
+            { vehicleId: 'VH-13', vehicleName: 'APRILIA GREY', plate: 'PY01CR1568', ratePerDay: 600, days: 3 }
+          ],
+          deposit: 2000,
+          paid: 2000,
+          damageCost: 0,
+          deliveryCost: 0,
+          fuelCost: 0,
+          miscCost: 0,
+          vehicleMedia: [],
+          idMedia: [],
+          createdAt: Date.now() - 43200000
+        }
+      ];
+    }
+
+    function buildInitialBookingRequests() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      return [
+        {
+          id: `REQ_${dd}_${mm}_01`,
+          status: 'Pending',
+          customerName: 'Vikramaditya & Group (10 Pax)',
+          customerPhone: '9840998877',
+          customerEmail: 'vikram.group@example.com',
+          totalScooters: 10,
+          rateBreakdown: [
+            { rate: 450, qty: 4 },
+            { rate: 500, qty: 4 },
+            { rate: 600, qty: 2 }
+          ],
+          startDate: addDaysISO(2, 9),
+          returnDate: addDaysISO(4, 18),
+          guestHouse: 'Auroville Guest House (Auroville Main Rd)',
+          pickupDropNotes: 'Deliver all 10 scooters to Auroville Guest House gate by 9:00 AM.',
+          paymentPreference: 'Pay Later',
+          payLater: true,
+          payLaterNote: 'Customer requested Pay Later — Please call customer for payment & negotiation.',
+          allottedPlates: [],
+          bookingId: '',
+          createdAt: Date.now() - 1800000
+        }
+      ];
+    }
+
+    function buildInitialReminders() {
+      return [
+        {
+          id: 'REM-1',
+          title: 'Collect return scooter PY05W8743 from Villa Shanti',
+          audience: 'Staff',
+          dueDate: addDaysISO(0, 18),
+          priority: 'High',
+          completed: false,
+          notes: 'Check fuel level & refund ₹1000 deposit after inspection'
+        },
+        {
+          id: 'REM-2',
+          title: 'Review 10-scooter group request & call customer',
+          audience: 'Founder / Owner',
+          dueDate: addDaysISO(0, 20),
+          priority: 'High',
+          completed: false,
+          notes: 'Confirm advance payment & allot 10 scooters'
+        },
+        {
+          id: 'REM-3',
+          title: 'Send helmet & license reminder to Priya Nair',
+          audience: 'Customer',
+          dueDate: addDaysISO(1, 9),
+          priority: 'Medium',
+          completed: false,
+          notes: 'Remind customer to keep original DL while riding'
+        }
+      ];
+    }
+
+    function buildInitialUpiAccounts() {
+      return [
+        {
+          id: 'UPI-1',
+          label: 'Rent Scooter Auroville — Primary GPay / UPI',
+          upiId: '9003248591@okbizaxis',
+          payeeName: 'Rent Scooter Auroville',
+          appTag: 'GPay / PhonePe / Paytm',
+          active: true
+        }
+      ];
+    }
+
+    function buildInitialOwnerDocs() {
+      return [
+        {
+          id: 'DOC-1',
+          title: 'Puducherry Commercial Two-Wheeler Rental License',
+          category: 'Permit & License',
+          docNumber: 'PY-RNT-2026-0891',
+          expiryDate: '2029-12-31',
+          notes: 'Original certificate stored in office safe',
+          fileData: ''
+        }
+      ];
+    }
+
+    function buildInitialStaff() {
+      return [
+        { id: 'ST-1', name: 'Ravi Kumar', role: 'Manager', phone: '9842200002', active: true },
+        { id: 'ST-2', name: 'Karthik (Delivery)', role: 'Staff', phone: '9842200003', active: true }
+      ];
+    }
+
+    function loadLocalCache() {
+      try {
+        const savedTheme = localStorage.getItem('rsa_theme_color');
+        if (savedTheme && THEME_PALETTES[savedTheme]) state.themeColor = savedTheme;
+
+        const raw = localStorage.getItem('rsa_app_data_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.fleet) && parsed.fleet.length) state.fleet = parsed.fleet;
+          if (Array.isArray(parsed.bookings)) state.bookings = parsed.bookings;
+          if (Array.isArray(parsed.bookingRequests)) state.bookingRequests = parsed.bookingRequests;
+          if (Array.isArray(parsed.reminders)) state.reminders = parsed.reminders;
+          if (Array.isArray(parsed.upiAccounts) && parsed.upiAccounts.length) state.upiAccounts = parsed.upiAccounts;
+          if (Array.isArray(parsed.ownerDocs)) state.ownerDocs = parsed.ownerDocs;
+          if (Array.isArray(parsed.staffList) && parsed.staffList.length) state.staffList = parsed.staffList;
+          if (parsed.syncSettings) state.syncSettings = { ...state.syncSettings, ...parsed.syncSettings };
+        }
+      } catch (e) {}
+
+      if (!state.fleet.length) state.fleet = buildInitialFleet();
+      if (!state.bookings.length) state.bookings = buildInitialBookings();
+      if (!state.bookingRequests.length) state.bookingRequests = buildInitialBookingRequests();
+      if (!state.reminders.length) state.reminders = buildInitialReminders();
+      if (!state.upiAccounts.length) state.upiAccounts = buildInitialUpiAccounts();
+      if (!state.ownerDocs.length) state.ownerDocs = buildInitialOwnerDocs();
+      if (!state.staffList.length) state.staffList = buildInitialStaff();
+    }
+
+    function saveLocalCache() {
+      try {
+        const payload = {
+          fleet: state.fleet,
+          bookings: state.bookings,
+          bookingRequests: state.bookingRequests,
+          reminders: state.reminders,
+          upiAccounts: state.upiAccounts,
+          ownerDocs: state.ownerDocs,
+          staffList: state.staffList,
+          syncSettings: state.syncSettings
+        };
+        localStorage.setItem('rsa_app_data_v1', JSON.stringify(payload));
+      } catch (e) {
+        console.warn('Local storage quota warning:', e);
+      }
+    }
+
+    function setSyncBadge(online, text) {
+      const dot = document.getElementById('sync-dot');
+      const lbl = document.getElementById('sync-label');
+      if (dot) dot.className = `w-2 h-2 rounded-full inline-block ${online ? 'bg-emerald-400' : 'bg-amber-400'}`;
+      if (lbl) lbl.textContent = text;
+    }
+
+    async function dbSave(colName, docId, dataObj) {
+      const cleanObj = { ...dataObj, id: docId };
+      if (colName === 'syncSettings') {
+        state.syncSettings = cleanObj;
+      } else if (Array.isArray(state[colName])) {
+        const idx = state[colName].findIndex(x => x.id === docId);
+        if (idx >= 0) state[colName][idx] = cleanObj;
+        else state[colName].unshift(cleanObj);
+      }
+      saveLocalCache();
+      renderApp();
+
+      if (state.useFirestore && state.db && state.user) {
+        try {
+          await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', colName, docId), cleanObj);
+        } catch (err) {
+          console.error('Firestore write error:', err);
+        }
+      }
+    }
+    window.dbSave = dbSave;
+
+    async function dbRemove(colName, docId) {
+      if (Array.isArray(state[colName])) {
+        state[colName] = state[colName].filter(x => x.id !== docId);
+      }
+      saveLocalCache();
+      renderApp();
+
+      if (state.useFirestore && state.db && state.user) {
+        try {
+          await deleteDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', colName, docId));
+        } catch (err) {
+          console.error('Firestore delete error:', err);
+        }
+      }
+    }
+    window.dbRemove = dbRemove;
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          throw new Error('Local storage mode active');
+        }
+        const app = initializeApp(JSON.parse(__firebase_config));
+        state.auth = getAuth(app);
+        state.db = getFirestore(app);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(state.auth, __initial_auth_token);
+          state.user = cred.user;
+        } else {
+          const cred = await signInAnonymously(state.auth);
+          state.user = cred.user;
+        }
+        state.useFirestore = true;
+        setSyncBadge(true, 'Cloud Synced');
+
+        const cols = ['fleet', 'bookings', 'bookingRequests', 'reminders', 'upiAccounts', 'ownerDocs', 'staffList', 'syncSettings'];
+        cols.forEach((colName) => {
+          const colRef = collection(state.db, 'artifacts', state.appId, 'public', 'data', colName);
+          onSnapshot(colRef, async (snap) => {
+            if (snap.empty && !state.seeded) {
+              state.seeded = true;
+              for (const item of state[colName]) {
+                await setDoc(doc(colRef, item.id), item);
+              }
+              return;
+            }
+            if (!snap.empty) {
+              const items = snap.docs.map(d => d.data());
+              if (colName === 'syncSettings') {
+                const main = items.find(x => x.id === 'main-sync');
+                if (main) state.syncSettings = { ...state.syncSettings, ...main };
+              } else {
+                state[colName] = items;
+              }
+              saveLocalCache();
+              renderApp();
+            }
+          }, (err) => {
+            console.warn('Firestore listener warning:', err);
+          });
+        });
+      } catch (e) {
+        state.useFirestore = false;
+        setSyncBadge(true, 'Device Synced');
+      }
+    }
+
+    // =========================================================================
+    // 9. BILLING & AVAILABILITY CALCULATIONS
+    // =========================================================================
+    function calcBookingTotals(b) {
+      const lines = Array.isArray(b.scooterLines) ? b.scooterLines : [];
+      const scooterTotal = lines.reduce((sum, l) => {
+        const rate = Number(l.ratePerDay || 0);
+        const days = Number(l.days || 1);
+        return sum + rate * days;
+      }, 0);
+      const extras =
+        Number(b.damageCost || 0) +
+        Number(b.deliveryCost || 0) +
+        Number(b.fuelCost || 0) +
+        Number(b.miscCost || 0);
+      const grandTotal = scooterTotal + extras;
+      const paid = Number(b.paid || 0);
+      const balanceDue = Math.max(0, grandTotal - paid);
+      return { scooterTotal, extras, grandTotal, paid, balanceDue };
+    }
+
+    function getAvailableVehiclesForWindow(startIso, endIso) {
+      const reqStart = new Date(startIso).getTime();
+      const reqEnd = new Date(endIso).getTime();
+      const busyIds = new Set();
+
+      state.bookings.forEach((b) => {
+        if (b.status === 'Return' || b.status === 'Service Required') return;
+        const bStart = new Date(b.startDate).getTime();
+        const bEnd = new Date(b.returnDate).getTime();
+        const overlaps = isNaN(reqStart) || isNaN(reqEnd) || isNaN(bStart) || isNaN(bEnd)
+          ? true
+          : (reqStart < bEnd && reqEnd > bStart);
+        if (overlaps && Array.isArray(b.scooterLines)) {
+          b.scooterLines.forEach(l => {
+            if (l.vehicleId) busyIds.add(l.vehicleId);
+          });
+        }
+      });
+
+      return state.fleet.filter(v => v.status !== 'Maintenance' && !busyIds.has(v.id));
+    }
+
+    // =========================================================================
+    // 10. MAIN RENDER CONTROLLER + FRONT PAGE MENU HUB
+    // =========================================================================
+    function renderApp() {
+      const roleText = document.getElementById('role-pill-text');
+      if (roleText) {
+        roleText.textContent = state.role === 'owner' ? 'Owner' : state.role === 'staff' ? 'Staff' : 'Customer';
+      }
+
+      const isHome = state.activePage === 'home';
+      const headerBack = document.getElementById('header-back-btn');
+      const subBar = document.getElementById('subpage-back-bar');
+      const subLabel = document.getElementById('subpage-title-label');
+      if (headerBack) {
+        headerBack.classList.toggle('hidden', isHome);
+      }
+      if (subBar) {
+        subBar.classList.toggle('hidden', isHome);
+      }
+      if (subLabel) {
+        subLabel.textContent = PAGE_TITLES[state.activePage] || 'Menu';
+      }
+
+      const fabBtn = document.getElementById('fab-btn');
+      if (fabBtn) {
+        if (state.role === 'customer' || state.activePage !== 'bookings') {
+          fabBtn.classList.add('hidden');
+        } else {
+          fabBtn.classList.remove('hidden');
+        }
+      }
+
+      const pendingReqCount = state.bookingRequests.filter(r => r.status === 'Pending').length;
+      const navEl = document.getElementById('bottom-nav');
+      if (navEl) {
+        const navItems = state.role === 'customer'
+          ? [
+              { id: 'home', label: 'Menu', icon: 'home' },
+              { id: 'customerportal', label: 'Book / Extend', icon: 'calendar-plus' },
+              { id: 'vault', label: 'RC & Ins.', icon: 'file-search' },
+              { id: 'upi', label: 'Pay UPI', icon: 'qr-code' },
+              { id: 'terms', label: 'Terms', icon: 'scroll-text' }
+            ]
+          : [
+              { id: 'home', label: 'Menu', icon: 'home' },
+              { id: 'bookings', label: 'Bookings', icon: 'calendar-check', badge: pendingReqCount },
+              { id: 'fleet', label: '35 Fleet', icon: 'bike' },
+              { id: 'reminders', label: 'To-Do', icon: 'check-square' },
+              { id: 'billing', label: 'Billing', icon: 'indian-rupee' }
+            ];
+
+        navEl.innerHTML = navItems.map(item => {
+          const active = state.activePage === item.id;
+          return `
+            <button type="button" onclick="navigateTo('${item.id}')" class="relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition ${active ? 'bg-slate-950 text-yellow-300 font-extrabold' : 'text-slate-600 hover:bg-slate-100 font-semibold'}">
+              <i data-lucide="${item.icon}" class="w-4 h-4 mb-0.5"></i>
+              <span class="text-[10px] truncate max-w-full">${item.label}</span>
+              ${item.badge ? `<span class="absolute top-1 right-2 px-1.5 py-0.2 rounded-full bg-amber-500 text-slate-950 font-extrabold text-[9px]">${item.badge}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      const mainEl = document.getElementById('main-content');
+      if (!mainEl) return;
+
+      switch (state.activePage) {
+        case 'home':
+          mainEl.innerHTML = renderFrontMenuPage();
+          break;
+        case 'bookings':
+          mainEl.innerHTML = state.role === 'customer' ? renderCustomerPortalPage() : renderBookingsPage();
+          break;
+        case 'customerportal':
+          mainEl.innerHTML = renderCustomerPortalPage();
+          break;
+        case 'fleet':
+          mainEl.innerHTML = renderFleetPage();
+          break;
+        case 'reminders':
+          mainEl.innerHTML = renderRemindersPage();
+          break;
+        case 'vault':
+          mainEl.innerHTML = renderVaultPage();
+          break;
+        case 'upi':
+          mainEl.innerHTML = renderUpiPage();
+          break;
+        case 'terms':
+          mainEl.innerHTML = renderTermsPage();
+          break;
+        case 'billing':
+          mainEl.innerHTML = renderBillingPage();
+          break;
+        case 'servicing':
+          mainEl.innerHTML = renderServicingPage();
+          break;
+        case 'ownerdocs':
+          mainEl.innerHTML = state.role === 'owner' ? renderOwnerDocsPage() : renderFrontMenuPage();
+          break;
+        case 'autosync':
+          mainEl.innerHTML = state.role === 'owner' ? renderAutoSyncPage() : renderFrontMenuPage();
+          break;
+        case 'staff':
+          mainEl.innerHTML = renderStaffPage();
+          break;
+        default:
+          mainEl.innerHTML = renderFrontMenuPage();
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+    window.renderApp = renderApp;
+
+    function renderFrontMenuPage() {
+      const isCustomer = state.role === 'customer';
+      const isOwner = state.role === 'owner';
+      const freeNowCount = state.fleet.filter(v => v.status === 'Available').length;
+      const pendingReqs = state.bookingRequests.filter(r => r.status === 'Pending').length;
+
+      const customerMenuCards = [
+        {
+          title: 'Book a Scooter (Solo / Bulk)',
+          sub: 'Select scooters by daily rate & submit request',
+          icon: 'calendar-plus',
+          accent: 'bg-yellow-400 text-slate-950',
+          action: "switchCustomerPortalTab('bulk'); navigateTo('customerportal');"
+        },
+        {
+          title: 'Extend My Booking',
+          sub: 'Add extra days using Booking ID or Mobile',
+          icon: 'clock',
+          accent: 'bg-slate-900 text-yellow-300',
+          action: "switchCustomerPortalTab('extend'); navigateTo('customerportal');"
+        },
+        {
+          title: 'Pay Advance / Rent via UPI',
+          sub: 'Scan GPay / PhonePe / Paytm QR & copy UPI ID',
+          icon: 'qr-code',
+          accent: 'bg-emerald-600 text-white',
+          action: "navigateTo('upi');"
+        },
+        {
+          title: 'RC & Insurance Check',
+          sub: 'Search vehicle plate number for RC & insurance copy',
+          icon: 'file-search',
+          accent: 'bg-sky-600 text-white',
+          action: "navigateTo('vault');"
+        },
+        {
+          title: 'Terms & Conditions',
+          sub: 'Rates, deposit, timings, fuel & traffic guidelines',
+          icon: 'scroll-text',
+          accent: 'bg-amber-600 text-white',
+          action: "navigateTo('terms');"
+        }
+      ];
+
+      const staffOwnerMenuCards = [
+        {
+          title: 'Bookings & Requests',
+          sub: pendingReqs ? `${pendingReqs} Pending Request(s) • Manage & Send PNG Cards` : 'Manage bookings, allotments & PNG cards',
+          icon: 'calendar-check',
+          badge: pendingReqs ? `${pendingReqs} New` : '',
+          accent: 'bg-yellow-400 text-slate-950',
+          action: "navigateTo('bookings');"
+        },
+        {
+          title: '35-Scooter Fleet Manager',
+          sub: `${freeNowCount} Available • Rates, plates & availability`,
+          icon: 'bike',
+          accent: 'bg-slate-900 text-yellow-300',
+          action: "navigateTo('fleet');"
+        },
+        {
+          title: 'To-Do & Reminders',
+          sub: 'Owner, Staff & Customer follow-up tasks',
+          icon: 'check-square',
+          accent: 'bg-indigo-600 text-white',
+          action: "navigateTo('reminders');"
+        },
+        {
+          title: 'Billing & Revenue Summary',
+          sub: 'Rentals, security deposits, balance due & extras',
+          icon: 'indian-rupee',
+          accent: 'bg-emerald-600 text-white',
+          action: "navigateTo('billing');"
+        },
+        {
+          title: 'Servicing & Maintenance',
+          sub: 'Oil changes, repairs & next service due dates',
+          icon: 'wrench',
+          accent: 'bg-amber-600 text-white',
+          action: "navigateTo('servicing');"
+        },
+        {
+          title: 'RC & Insurance Vault',
+          sub: 'Plate search & vehicle RC/insurance copies',
+          icon: 'shield-check',
+          accent: 'bg-sky-600 text-white',
+          action: "navigateTo('vault');"
+        },
+        {
+          title: 'UPI QR & Payment Accounts',
+          sub: 'GPay / PhonePe QR codes for customer advances',
+          icon: 'qr-code',
+          accent: 'bg-purple-600 text-white',
+          action: "navigateTo('upi');"
+        },
+        {
+          title: 'Customer Booking Portal',
+          sub: 'Preview solo/bulk booking & extension page',
+          icon: 'external-link',
+          accent: 'bg-slate-800 text-white',
+          action: "switchCustomerPortalTab('bulk'); navigateTo('customerportal');"
+        },
+        {
+          title: 'Terms & Conditions',
+          sub: '12-point rental rules & WhatsApp share',
+          icon: 'scroll-text',
+          accent: 'bg-teal-600 text-white',
+          action: "navigateTo('terms');"
+        }
+      ];
+
+      if (isOwner) {
+        staffOwnerMenuCards.push(
+          {
+            title: 'Owner Documents Vault',
+            sub: 'Private business permits, licenses & tax records',
+            icon: 'folder-lock',
+            accent: 'bg-rose-600 text-white',
+            action: "navigateTo('ownerdocs');"
+          },
+          {
+            title: 'Daily Email Auto-Sync',
+            sub: 'Backup JSON & configure owner daily report',
+            icon: 'mail-check',
+            accent: 'bg-slate-950 text-yellow-300',
+            action: "navigateTo('autosync');"
+          },
+          {
+            title: 'Staff & PIN Security',
+            sub: 'Change 4-digit Owner/Staff PINs & manage staff',
+            icon: 'lock',
+            accent: 'bg-yellow-500 text-slate-950',
+            action: "navigateTo('staff');"
+          }
+        );
+      }
+
+      const cards = isCustomer ? customerMenuCards : staffOwnerMenuCards;
+
+      return `
+        <div class="p-4 space-y-4">
+          <!-- Hero Brand Card -->
+          <div class="bg-slate-950 text-white rounded-3xl p-5 shadow-xl border border-yellow-400/40 relative overflow-hidden">
+            <div class="flex items-center gap-3.5">
+              <div class="w-16 h-16 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-md shrink-0 border-2 border-yellow-400">
+                <svg viewBox="0 0 220 230" class="w-full h-full" aria-label="Rent Scooter Auroville Logo">
+                  <path d="M12 18 C10 10, 18 6, 36 8 C46 9, 50 14, 48 24 C46 32, 38 34, 22 33 C14 32, 13 26, 12 18 Z" fill="#0a0a0a"/>
+                  <path d="M45 24 L64 40 L64 53" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M208 18 C210 10, 202 6, 184 8 C174 9, 170 14, 172 24 C174 32, 182 34, 198 33 C206 32, 207 26, 208 18 Z" fill="#0a0a0a"/>
+                  <path d="M175 24 L156 40 L156 53" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M84 58 Q66 48 48 56" fill="none" stroke="#0a0a0a" stroke-width="7" stroke-linecap="round"/>
+                  <rect x="27" y="54" width="26" height="9" rx="4.5" transform="rotate(-11 40 58)" fill="#0a0a0a"/>
+                  <path d="M52 54 L27 49" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round"/><circle cx="25" cy="48.5" r="3" fill="#0a0a0a"/>
+                  <path d="M136 58 Q154 48 172 56" fill="none" stroke="#0a0a0a" stroke-width="7" stroke-linecap="round"/>
+                  <rect x="167" y="54" width="26" height="9" rx="4.5" transform="rotate(11 180 58)" fill="#0a0a0a"/>
+                  <path d="M168 54 L193 49" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round"/><circle cx="195" cy="48.5" r="3" fill="#0a0a0a"/>
+                  <path d="M74 92 C56 108, 52 136, 66 164 C78 188, 98 212, 110 220 C122 212, 142 188, 154 164 C168 136, 164 108, 146 92 Z" fill="#ed1c24" stroke="#0a0a0a" stroke-width="9" stroke-linejoin="round"/>
+                  <circle cx="110" cy="138" r="15" fill="#ffffff"/>
+                  <rect x="74" y="51" width="72" height="68" rx="22" fill="#f9ed1e" stroke="#0a0a0a" stroke-width="9" class="logo-headlight-fill"/>
+                  <circle cx="93" cy="86" r="4.5" fill="#0a0a0a"/>
+                  <circle cx="110" cy="86" r="4.5" fill="#0a0a0a"/>
+                  <circle cx="127" cy="86" r="4.5" fill="#0a0a0a"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-lg font-extrabold text-yellow-300 leading-tight">Rent Scooter Auroville</h2>
+                <p class="text-xs font-semibold text-slate-200 mt-0.5">Scooters at your door step</p>
+                <a href="tel:9003248591" class="inline-flex items-center gap-1.5 mt-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-yellow-300 font-extrabold text-xs">
+                  <i data-lucide="phone" class="w-3.5 h-3.5"></i> 90032 48591
+                </a>
+              </div>
+            </div>
+
+            <!-- Live Fleet Availability & Quick Action Bar -->
+            <div class="mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between gap-2">
+              <div class="text-xs">
+                <span class="text-slate-400 text-[10px] uppercase font-bold block">Available Now</span>
+                <span class="text-yellow-300 font-extrabold text-sm">${freeNowCount} / ${state.fleet.length} Scooters Ready</span>
+              </div>
+              ${isCustomer ? `
+                <button type="button" onclick="switchCustomerPortalTab('bulk'); navigateTo('customerportal');" class="px-3.5 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i> Book Scooter Now
+                </button>
+              ` : `
+                <button type="button" onclick="openShareBulkLinkModal()" class="px-3.5 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Share Booking Link
+                </button>
+              `}
+            </div>
+          </div>
+
+          <!-- Section Header -->
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              ${isCustomer ? 'Quick Options' : isOwner ? 'Owner Menu Options' : 'Staff Menu Options'}
+            </h3>
+            <span class="text-[11px] font-bold text-slate-500">${cards.length} Options</span>
+          </div>
+
+          <!-- Compact 2-Column Option Buttons Grid -->
+          <div class="grid grid-cols-2 gap-2.5">
+            ${cards.map(c => `
+              <button type="button" onclick="${c.action}" class="relative text-left bg-white hover:bg-yellow-50/70 p-3.5 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col justify-between gap-2.5 transition active:scale-[0.98]">
+                <div class="flex items-start justify-between gap-2 w-full">
+                  <div class="w-10 h-10 rounded-xl ${c.accent} flex items-center justify-center shrink-0 shadow-xs">
+                    <i data-lucide="${c.icon}" class="w-5 h-5"></i>
+                  </div>
+                  ${c.badge ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px]">${c.badge}</span>` : ''}
+                </div>
+                <div>
+                  <h4 class="font-extrabold text-slate-900 text-xs leading-snug">${c.title}</h4>
+                  <p class="text-[10px] text-slate-500 mt-0.5 line-clamp-2 leading-tight">${c.sub}</p>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. BOOKINGS & INCOMING CUSTOMER REQUESTS DASHBOARD (OWNER & STAFF)
+    // =========================================================================
+    function renderBookingsPage() {
+      const pendingReqs = state.bookingRequests.filter(r => r.status === 'Pending');
+      const q = (state.bookingSearch || '').toLowerCase();
+
+      const filteredBookings = state.bookings.filter(b => {
+        const statusOk = state.bookingFilterStatus === 'All' || b.status === state.bookingFilterStatus;
+        const text = `${b.id} ${b.customerName} ${b.customerPhone} ${b.guestHouse} ${(b.scooterLines || []).map(l => `${l.vehicleName} ${l.plate}`).join(' ')}`.toLowerCase();
+        return statusOk && (!q || text.includes(q));
+      });
+
+      return `
+        <div class="p-4 space-y-4 text-xs">
+          <!-- Share Self-Service Link Banner -->
+          <div class="bg-slate-950 text-white p-3.5 rounded-2xl border border-yellow-400/40 flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="font-extrabold text-yellow-300 text-xs">Customer Self-Service Booking Link</p>
+              <p class="text-[11px] text-slate-300 truncate">Send solo or bulk booking link (1–15+ scooters)</p>
+            </div>
+            <button type="button" onclick="openShareBulkLinkModal()" class="px-3 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-[11px] shrink-0 flex items-center gap-1">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Send Link
+            </button>
+          </div>
+
+          <!-- Dedicated Booking Requests Section -->
+          <div class="bg-amber-50/90 border border-amber-300 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+                <h2 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider">Booking Requests (${pendingReqs.length})</h2>
+              </div>
+              <span class="text-[10px] font-bold text-amber-900">Owner / Staff Allotment Only</span>
+            </div>
+
+            ${pendingReqs.length === 0 ? `
+              <p class="text-[11px] text-slate-500 bg-white/80 p-3 rounded-xl border border-amber-200">No pending self-service requests right now.</p>
+            ` : pendingReqs.map(req => {
+              const freeVehicles = getAvailableVehiclesForWindow(req.startDate, req.returnDate);
+              const rateSummary = (req.rateBreakdown || []).map(rb => `${rb.qty}× ₹${rb.rate}/day`).join(', ');
+              const isPayLater = req.payLater || req.paymentPreference === 'Pay Later';
+              const cleanTel = (req.customerPhone || '').replace(/\D/g, '');
+              return `
+                <div class="bg-white p-3 rounded-2xl border ${isPayLater ? 'border-rose-300 ring-1 ring-rose-200' : 'border-amber-200'} shadow-2xs space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">${escapeHtml(req.id)} • ${req.totalScooters} Scooter(s)</span>
+                        ${isPayLater ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-600 text-white">PAY LATER</span>` : ''}
+                      </div>
+                      <h3 class="font-extrabold text-slate-900 text-sm mt-1">${escapeHtml(req.customerName)}</h3>
+                      <p class="text-[11px] text-slate-600">${escapeHtml(req.customerPhone)} ${req.customerEmail ? '• ' + escapeHtml(req.customerEmail) : ''}</p>
+                    </div>
+                    <span class="text-[10px] font-extrabold px-2 py-1 rounded-xl shrink-0 ${freeVehicles.length >= req.totalScooters ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                      ${freeVehicles.length} / ${state.fleet.length} Free
+                    </span>
+                  </div>
+
+                  ${isPayLater ? `
+                    <div class="bg-rose-50 border border-rose-200 p-2.5 rounded-xl flex items-center justify-between gap-2 text-rose-950">
+                      <div class="text-[11px]">
+                        <p class="font-extrabold text-rose-800">Pay Later Requested by Customer</p>
+                        <p class="text-[10px] text-rose-700">${escapeHtml(req.payLaterNote || 'Call customer to confirm advance payment & negotiate rates.')}</p>
+                      </div>
+                      ${cleanTel ? `
+                        <a href="tel:${cleanTel}" class="px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-[11px] shrink-0 flex items-center gap-1">
+                          <i data-lucide="phone" class="w-3 h-3"></i> Call
+                        </a>
+                      ` : ''}
+                    </div>
+                  ` : ''}
+
+                  <div class="bg-slate-50 p-2 rounded-xl text-[11px] space-y-1">
+                    <p><b>Trip:</b> ${formatDateTime(req.startDate)} → ${formatDateTime(req.returnDate)}</p>
+                    <p><b>Requested Tiers:</b> <span class="font-bold text-indigo-700">${rateSummary || req.totalScooters + ' Scooters'}</span></p>
+                    ${req.guestHouse ? `<p><b>Guest House:</b> ${escapeHtml(req.guestHouse)}</p>` : ''}
+                    ${req.pickupDropNotes ? `<p><b>Notes:</b> ${escapeHtml(req.pickupDropNotes)}</p>` : ''}
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-1.5 pt-1">
+                    <button type="button" onclick="openAllocateRequestModal('${req.id}')" class="col-span-2 py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] flex items-center justify-center gap-1">
+                      <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Accept & Allot Quotas
+                    </button>
+                    <button type="button" onclick="rejectBookingRequest('${req.id}')" class="py-2 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] border border-rose-200">
+                      Reject
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Search & Status Filter Chips -->
+          <div class="space-y-2">
+            <input type="search" value="${escapeHtml(state.bookingSearch)}" oninput="state.bookingSearch=this.value; renderApp();" placeholder="Search customer, plate, booking ID, guest house..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-slate-900" />
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              ${['All', ...STATUS_LIST].map(st => `
+                <button type="button" onclick="state.bookingFilterStatus='${st}'; renderApp();" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 border ${state.bookingFilterStatus === st ? 'bg-slate-950 text-yellow-300 border-slate-950' : 'bg-white text-slate-700 border-slate-200'}">
+                  ${st}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Confirmed & Active Bookings List -->
+          <div class="space-y-3">
+            ${filteredBookings.length === 0 ? `
+              <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500">
+                No bookings match this filter.
+              </div>
+            ` : filteredBookings.map(b => {
+              const cfg = STATUS_CONFIG[b.status] || STATUS_CONFIG['Confirm Booking'];
+              const totals = calcBookingTotals(b);
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                  <!-- 1st Line Status Banner -->
+                  <div class="${cfg.banner} px-3.5 py-1.5 flex items-center justify-between text-[11px] font-extrabold">
+                    <span>${b.status.toUpperCase()}</span>
+                    <span>#${b.id}</span>
+                  </div>
+
+                  <div class="p-3.5 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <h3 class="font-extrabold text-slate-900 text-sm">${escapeHtml(b.customerName)}</h3>
+                        <p class="text-[11px] text-slate-600">${escapeHtml(b.customerPhone)} ${b.guestHouse ? '• ' + escapeHtml(b.guestHouse) : ''}</p>
+                      </div>
+                      <div class="text-right">
+                        <span class="text-[10px] font-bold text-slate-400 block">Grand Total</span>
+                        <span class="font-extrabold text-slate-900 text-sm">₹${totals.grandTotal.toLocaleString('en-IN')}</span>
+                      </div>
+                    </div>
+
+                    <div class="text-[11px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-xl flex items-center justify-between">
+                      <span>${formatDateTime(b.startDate)}</span>
+                      <span class="font-bold text-slate-400">→</span>
+                      <span>${formatDateTime(b.returnDate)}</span>
+                    </div>
+
+                    <!-- Separate Scooter Rate Lines -->
+                    <div class="space-y-1">
+                      ${(b.scooterLines || []).map(l => `
+                        <div class="flex items-center justify-between text-[11px] bg-yellow-50/70 px-2.5 py-1.5 rounded-lg border border-yellow-200">
+                          <span class="font-bold text-slate-800">${escapeHtml(l.vehicleName)} <span class="font-mono text-[10px] text-slate-500">(${escapeHtml(l.plate)})</span></span>
+                          <span class="font-extrabold text-slate-900">₹${l.ratePerDay} × ${l.days}d = ₹${Number(l.ratePerDay) * Number(l.days)}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+
+                    <!-- Payment & Deposit Strip -->
+                    <div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-100">
+                      <span>Deposit: <b>₹${Number(b.deposit || 0)}</b></span>
+                      <span>Paid: <b class="text-emerald-700">₹${totals.paid}</b></span>
+                      <span>Due: <b class="${totals.balanceDue > 0 ? 'text-rose-600' : 'text-emerald-700'}">₹${totals.balanceDue}</b></span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="grid grid-cols-3 gap-1.5 pt-1">
+                      <button type="button" onclick="openBookingCardModal('${b.id}')" class="py-2 px-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-[11px] flex items-center justify-center gap-1">
+                        <i data-lucide="image" class="w-3.5 h-3.5"></i> Send Card
+                      </button>
+                      <button type="button" onclick="openBookingModal('${b.id}')" class="py-2 px-2 rounded-xl bg-slate-900 text-white font-bold text-[11px] flex items-center justify-center gap-1">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
+                      </button>
+                      <button type="button" onclick="deleteBooking('${b.id}')" class="py-2 px-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]">
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 12. BOOKING MODAL (CREATE / EDIT + SEPARATE RATE LINES + LIVE CAMERA)
+    // =========================================================================
+    window.openBookingModal = (bookingId = '') => {
+      const existing = bookingId ? state.bookings.find(b => b.id === bookingId) : null;
+      document.getElementById('booking-modal-title').textContent = existing ? `Edit Booking #${existing.id}` : 'New Scooter Booking';
+      document.getElementById('bf-id').value = existing ? existing.id : '';
+      document.getElementById('bf-status').value = existing ? existing.status : 'Confirm Booking';
+      document.getElementById('bf-start').value = existing ? existing.startDate : addDaysISO(0, 9);
+      document.getElementById('bf-return').value = existing ? existing.returnDate : addDaysISO(2, 9);
+      document.getElementById('bf-guesthouse').value = existing ? (existing.guestHouse || '') : '';
+      document.getElementById('bf-staff-ref').value = existing ? (existing.staffRef || '') : '';
+      document.getElementById('bf-cust-name').value = existing ? existing.customerName : '';
+      document.getElementById('bf-cust-phone').value = existing ? existing.customerPhone : '';
+      document.getElementById('bf-cust-email').value = existing ? (existing.customerEmail || '') : '';
+      document.getElementById('bf-deposit').value = existing ? (existing.deposit ?? 1000) : 1000;
+      document.getElementById('bf-paid').value = existing ? (existing.paid ?? 0) : 0;
+      document.getElementById('bf-damage').value = existing ? (existing.damageCost ?? 0) : 0;
+      document.getElementById('bf-delivery').value = existing ? (existing.deliveryCost ?? 0) : 0;
+      document.getElementById('bf-fuel').value = existing ? (existing.fuelCost ?? 0) : 0;
+      document.getElementById('bf-misc').value = existing ? (existing.miscCost ?? 0) : 0;
+      document.getElementById('bf-id-type').value = existing ? (existing.idProofType || 'Driving License') : 'Driving License';
+      document.getElementById('bf-gh-dropdown')?.classList.add('hidden');
+
+      const linesContainer = document.getElementById('bf-scooter-lines');
+      linesContainer.innerHTML = '';
+      const lines = existing && Array.isArray(existing.scooterLines) && existing.scooterLines.length
+        ? existing.scooterLines
+        : [{ vehicleId: state.fleet[0]?.id || '', vehicleName: state.fleet[0]?.name || '', plate: state.fleet[0]?.plate || '', ratePerDay: state.fleet[0]?.ratePerDay || 500, days: 2 }];
+
+      lines.forEach(l => addScooterLineRow(l));
+
+      state.tempVehicleMedia = existing && Array.isArray(existing.vehicleMedia) ? [...existing.vehicleMedia] : [];
+      state.tempIdMedia = existing && Array.isArray(existing.idMedia) ? [...existing.idMedia] : [];
+      renderBookingMediaPreviews();
+      recalcBookingPreview();
+
+      document.getElementById('booking-modal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    window.updateMapsSearchLink = (val) => {
+      const a = document.getElementById('bf-maps-link');
+      if (!a) return;
+      const q = encodeURIComponent((val || 'guest house') + ' Puducherry Auroville');
+      a.href = `https://www.google.com/maps/search/${q}`;
+    };
+
+    window.addScooterLineRow = (lineData = null) => {
+      const container = document.getElementById('bf-scooter-lines');
+      if (!container) return;
+      const defaultDays = calcRentalDays(document.getElementById('bf-start')?.value, document.getElementById('bf-return')?.value);
+      const v0 = lineData?.vehicleId ? state.fleet.find(v => v.id === lineData.vehicleId) : state.fleet[0];
+
+      const row = document.createElement('div');
+      row.className = 'scooter-line-row bg-white p-2.5 rounded-xl border border-slate-200 space-y-2';
+      row.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <select onchange="onSelectLineVehicle(this)" class="line-vehicle flex-1 rounded-lg border border-slate-300 px-2 py-1.5 text-[11px] font-bold">
+            ${state.fleet.map(v => `
+              <option value="${v.id}" data-rate="${v.ratePerDay}" data-name="${v.name}" data-plate="${v.plate}" ${(lineData?.vehicleId || v0?.id) === v.id ? 'selected' : ''}>
+                ${v.name} (${v.plate}) — ₹${v.ratePerDay}/d [${v.status}]
+              </option>
+            `).join('')}
+          </select>
+          <button type="button" onclick="this.closest('.scooter-line-row').remove(); recalcBookingPreview();" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500">Rate / Day (₹)</label>
+            <input type="number" value="${lineData?.ratePerDay ?? v0?.ratePerDay ?? 500}" oninput="recalcBookingPreview()" class="line-rate w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500">Days</label>
+            <input type="number" min="1" value="${lineData?.days ?? defaultDays}" oninput="recalcBookingPreview()" class="line-days w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold" />
+          </div>
+        </div>
+      `;
+      container.appendChild(row);
+      if (window.lucide) window.lucide.createIcons();
+      recalcBookingPreview();
+    };
+
+    window.onSelectLineVehicle = (sel) => {
+      const opt = sel.options[sel.selectedIndex];
+      const row = sel.closest('.scooter-line-row');
+      if (opt && row) {
+        row.querySelector('.line-rate').value = opt.dataset.rate || 500;
+      }
+      recalcBookingPreview();
+    };
+
+    window.recalcBookingPreview = () => {
+      const rows = Array.from(document.querySelectorAll('#bf-scooter-lines .scooter-line-row'));
+      let scooterSum = 0;
+      rows.forEach(r => {
+        const rate = Number(r.querySelector('.line-rate')?.value || 0);
+        const days = Number(r.querySelector('.line-days')?.value || 1);
+        scooterSum += rate * days;
+      });
+      const extras =
+        Number(document.getElementById('bf-damage')?.value || 0) +
+        Number(document.getElementById('bf-delivery')?.value || 0) +
+        Number(document.getElementById('bf-fuel')?.value || 0) +
+        Number(document.getElementById('bf-misc')?.value || 0);
+      const grand = scooterSum + extras;
+      const paid = Number(document.getElementById('bf-paid')?.value || 0);
+      const due = Math.max(0, grand - paid);
+
+      const bar = document.getElementById('bf-live-summary');
+      if (bar) {
+        bar.innerHTML = `
+          <span>Total Rent: <b class="text-yellow-300">₹${grand}</b></span>
+          <span>Paid: <b class="text-emerald-400">₹${paid}</b></span>
+          <span>Due: <b class="text-rose-300">₹${due}</b></span>
+        `;
+      }
+    };
+
+    function compressImageDataUrl(dataUrl, maxWidth = 900, quality = 0.72) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    window.handleMediaUpload = async (e, target) => {
+      const files = Array.from(e.target.files || []);
+      for (const file of files) {
+        if (file.type.startsWith('video/') && file.size > 4 * 1024 * 1024) {
+          showToast('Video too large (>4MB). Please attach short clip or photo.');
+          continue;
+        }
+        const reader = new FileReader();
+        const rawUrl = await new Promise((res) => {
+          reader.onload = () => res(reader.result);
+          reader.readAsDataURL(file);
+        });
+        const finalUrl = file.type.startsWith('image/')
+          ? await compressImageDataUrl(rawUrl)
+          : rawUrl;
+        const item = { name: file.name, type: file.type, dataUrl: finalUrl };
+        if (target === 'vehicle') state.tempVehicleMedia.push(item);
+        else state.tempIdMedia.push(item);
+      }
+      renderBookingMediaPreviews();
+      e.target.value = '';
+    };
+
+    function renderBookingMediaPreviews() {
+      const vList = document.getElementById('bf-vehicle-media-list');
+      const idList = document.getElementById('bf-id-media-list');
+      if (vList) {
+        vList.innerHTML = state.tempVehicleMedia.map((m, i) => `
+          <div class="relative w-16 h-16 rounded-xl overflow-hidden border border-slate-300 shrink-0 bg-slate-200 flex items-center justify-center">
+            ${m.type.startsWith('image/') ? `<img src="${m.dataUrl}" class="w-full h-full object-cover" />` : `<span class="text-[10px] font-bold">VIDEO</span>`}
+            <button type="button" onclick="state.tempVehicleMedia.splice(${i},1); renderBookingMediaPreviews();" class="absolute top-0.5 right-0.5 bg-slate-900/80 text-white rounded-full p-0.5"><i data-lucide="x" class="w-3 h-3"></i></button>
+          </div>
+        `).join('');
+      }
+      if (idList) {
+        idList.innerHTML = state.tempIdMedia.map((m, i) => `
+          <div class="relative w-16 h-16 rounded-xl overflow-hidden border border-emerald-300 shrink-0 bg-slate-200 flex items-center justify-center">
+            ${m.type.startsWith('image/') ? `<img src="${m.dataUrl}" class="w-full h-full object-cover" />` : `<span class="text-[10px] font-bold">DOC</span>`}
+            <button type="button" onclick="state.tempIdMedia.splice(${i},1); renderBookingMediaPreviews();" class="absolute top-0.5 right-0.5 bg-slate-900/80 text-white rounded-full p-0.5"><i data-lucide="x" class="w-3 h-3"></i></button>
+          </div>
+        `).join('');
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+    window.renderBookingMediaPreviews = renderBookingMediaPreviews;
+
+    let liveStream = null;
+    let facingMode = 'environment';
+
+    window.openLiveCameraCapture = async () => {
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          return triggerNativeCameraFallback();
+        }
+        document.getElementById('camera-modal').classList.remove('hidden');
+        if (liveStream) liveStream.getTracks().forEach(t => t.stop());
+        liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode } });
+        const vid = document.getElementById('live-camera-video');
+        if (vid) vid.srcObject = liveStream;
+        if (window.lucide) window.lucide.createIcons();
+      } catch (err) {
+        closeLiveCamera();
+        triggerNativeCameraFallback();
+      }
+    };
+
+    window.flipLiveCamera = () => {
+      facingMode = facingMode === 'environment' ? 'user' : 'environment';
+      openLiveCameraCapture();
+    };
+
+    window.closeLiveCamera = () => {
+      if (liveStream) {
+        liveStream.getTracks().forEach(t => t.stop());
+        liveStream = null;
+      }
+      document.getElementById('camera-modal').classList.add('hidden');
+    };
+
+    window.triggerNativeCameraFallback = () => {
+      closeLiveCamera();
+      document.getElementById('native-camera-fallback-input')?.click();
+    };
+
+    window.captureLivePhoto = async () => {
+      const vid = document.getElementById('live-camera-video');
+      if (!vid || !vid.videoWidth) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = vid.videoWidth;
+      canvas.height = vid.videoHeight;
+      canvas.getContext('2d').drawImage(vid, 0, 0);
+      const compressed = await compressImageDataUrl(canvas.toDataURL('image/jpeg', 0.8));
+      state.tempIdMedia.push({ name: `ID-${Date.now()}.jpg`, type: 'image/jpeg', dataUrl: compressed });
+      renderBookingMediaPreviews();
+      closeLiveCamera();
+      showToast('Live ID photo captured!');
+    };
+
+    window.saveBookingForm = async (e) => {
+      e.preventDefault();
+      const cleanName = sanitizeNameValue(document.getElementById('bf-cust-name').value).trim();
+      const cleanPhone = sanitizePhoneValue(document.getElementById('bf-cust-phone').value).trim();
+      if (!isValidAlphaName(cleanName)) {
+        return showToast('Customer name must contain alphabets only');
+      }
+      if (!isValidPhoneNumber(cleanPhone)) {
+        return showToast('Enter a valid mobile number (digits & optional + country code)');
+      }
+
+      const existingId = document.getElementById('bf-id').value;
+      const id = existingId || `BK-2026-${Math.floor(100 + Math.random() * 900)}`;
+      const status = document.getElementById('bf-status').value;
+
+      const rows = Array.from(document.querySelectorAll('#bf-scooter-lines .scooter-line-row'));
+      const scooterLines = rows.map(r => {
+        const sel = r.querySelector('.line-vehicle');
+        const opt = sel.options[sel.selectedIndex];
+        return {
+          vehicleId: sel.value,
+          vehicleName: opt?.dataset?.name || 'Scooter',
+          plate: opt?.dataset?.plate || '',
+          ratePerDay: Number(r.querySelector('.line-rate').value || 500),
+          days: Number(r.querySelector('.line-days').value || 1)
+        };
+      });
+
+      const bookingObj = {
+        id,
+        status,
+        startDate: document.getElementById('bf-start').value,
+        returnDate: document.getElementById('bf-return').value,
+        guestHouse: document.getElementById('bf-guesthouse').value.trim(),
+        staffRef: document.getElementById('bf-staff-ref').value.trim(),
+        customerName: cleanName,
+        customerPhone: cleanPhone,
+        customerEmail: document.getElementById('bf-cust-email').value.trim(),
+        idProofType: document.getElementById('bf-id-type').value,
+        scooterLines,
+        deposit: Number(document.getElementById('bf-deposit').value || 0),
+        paid: Number(document.getElementById('bf-paid').value || 0),
+        damageCost: Number(document.getElementById('bf-damage').value || 0),
+        deliveryCost: Number(document.getElementById('bf-delivery').value || 0),
+        fuelCost: Number(document.getElementById('bf-fuel').value || 0),
+        miscCost: Number(document.getElementById('bf-misc').value || 0),
+        vehicleMedia: state.tempVehicleMedia,
+        idMedia: state.tempIdMedia,
+        createdAt: Date.now()
+      };
+
+      for (const l of scooterLines) {
+        const v = state.fleet.find(x => x.id === l.vehicleId);
+        if (v) {
+          const nextStatus = status === 'Return' ? 'Available' : status === 'Service Required' ? 'Maintenance' : 'Rented';
+          await dbSave('fleet', v.id, { ...v, status: nextStatus });
+        }
+      }
+
+      await dbSave('bookings', id, bookingObj);
+      closeModal('booking-modal');
+      showToast(`Booking #${id} saved!`);
+      openBookingCardModal(id);
+    };
+
+    window.deleteBooking = async (bookingId) => {
+      const b = state.bookings.find(x => x.id === bookingId);
+      if (b && Array.isArray(b.scooterLines)) {
+        for (const l of b.scooterLines) {
+          const v = state.fleet.find(x => x.id === l.vehicleId);
+          if (v) await dbSave('fleet', v.id, { ...v, status: 'Available' });
+        }
+      }
+      await dbRemove('bookings', bookingId);
+      showToast(`Booking #${bookingId} deleted`);
+    };
+
+    // =========================================================================
+    // 13. VISUAL PNG BOOKING CARD & ADVANCE PAYMENT QR / PAY LATER MODAL
+    // =========================================================================
+    function generateBookingCardPng(b) {
+      const totals = calcBookingTotals(b);
+      const cfg = STATUS_CONFIG[b.status] || STATUS_CONFIG['Confirm Booking'];
+      const lines = b.scooterLines || [];
+      const height = 430 + lines.length * 36;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 720;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 720, height);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 720, 96);
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 26px Inter, sans-serif';
+      ctx.fillText('RENT SCOOTER AUROVILLE', 28, 44);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '15px Inter, sans-serif';
+      ctx.fillText('Scooters at your door step • Ph: 90032 48591', 28, 72);
+
+      ctx.fillStyle = cfg.hex || '#059669';
+      ctx.fillRect(0, 96, 720, 44);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px Inter, sans-serif';
+      ctx.fillText(`STATUS: ${b.status.toUpperCase()}`, 28, 124);
+      ctx.fillText(`#${b.id}`, 540, 124);
+
+      let y = 178;
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.fillText(`Customer: ${b.customerName} (${b.customerPhone})`, 28, y);
+      y += 28;
+      ctx.fillStyle = '#334155';
+      ctx.font = '15px Inter, sans-serif';
+      ctx.fillText(`Pickup: ${formatDateTime(b.startDate)}   |   Return: ${formatDateTime(b.returnDate)}`, 28, y);
+      y += 26;
+      if (b.guestHouse) {
+        ctx.fillText(`Guest House: ${b.guestHouse}`, 28, y);
+        y += 28;
+      }
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(24, y, 672, 32 + lines.length * 34);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.fillText('ALLOTTED SCOOTER(S) & RATE BREAKDOWN', 36, y + 21);
+      y += 44;
+
+      lines.forEach(l => {
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '15px Inter, sans-serif';
+        ctx.fillText(`• ${l.vehicleName} (${l.plate})`, 36, y);
+        ctx.font = 'bold 15px Inter, sans-serif';
+        ctx.fillText(`₹${l.ratePerDay} × ${l.days}d = ₹${Number(l.ratePerDay) * Number(l.days)}`, 480, y);
+        y += 34;
+      });
+
+      y += 18;
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(24, y, 672, 90);
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 18px Inter, sans-serif';
+      ctx.fillText(`Grand Total: ₹${totals.grandTotal}`, 40, y + 34);
+      ctx.fillStyle = '#86efac';
+      ctx.fillText(`Paid: ₹${totals.paid}`, 290, y + 34);
+      ctx.fillStyle = '#fda4af';
+      ctx.fillText(`Balance Due: ₹${totals.balanceDue}`, 480, y + 34);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '14px Inter, sans-serif';
+      ctx.fillText(`Refundable Security Deposit: ₹${Number(b.deposit || 0)}  |  Thank you for riding with Rent Scooter Auroville!`, 40, y + 68);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    window.openBookingCardModal = (bookingId) => {
+      const b = state.bookings.find(x => x.id === bookingId);
+      if (!b) return;
+      const pngUrl = generateBookingCardPng(b);
+      const totals = calcBookingTotals(b);
+      const extUrl = getCleanExtensionUrl(b.id);
+      const waText = encodeURIComponent(
+        `*Rent Scooter Auroville — Booking Card #${b.id}*\n` +
+        `Status: *${b.status}*\n` +
+        `Customer: ${b.customerName}\n` +
+        `Trip: ${formatDateTime(b.startDate)} to ${formatDateTime(b.returnDate)}\n` +
+        `Grand Total: ₹${totals.grandTotal} | Paid: ₹${totals.paid} | Due: ₹${totals.balanceDue}\n` +
+        (extUrl ? `Extend Booking: ${extUrl}` : '')
+      );
+      const rawPhone = (b.customerPhone || '').trim();
+      const phoneClean = rawPhone.replace(/\D/g, '');
+      const waDigits = rawPhone.startsWith('+') && phoneClean.length > 10
+        ? phoneClean
+        : phoneClean.length === 10
+          ? `91${phoneClean}`
+          : phoneClean;
+      const waLink = waDigits ? `https://wa.me/${waDigits}?text=${waText}` : `https://wa.me/?text=${waText}`;
+      const mailLink = `mailto:${encodeURIComponent(b.customerEmail || '')}?subject=${encodeURIComponent(`Rent Scooter Auroville Booking #${b.id}`)}&body=${waText}`;
+
+      document.getElementById('dynamic-modal-title').textContent = `Booking Card #${b.id}`;
+      document.getElementById('dynamic-modal-body').innerHTML = `
+        <div class="space-y-3">
+          <img src="${pngUrl}" alt="Booking Card" class="w-full rounded-2xl border border-slate-200 shadow-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <a href="${waLink}" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-center flex items-center justify-center gap-1.5">
+              <i data-lucide="send" class="w-4 h-4"></i> Send WhatsApp
+            </a>
+            <a href="${mailLink}" class="py-2.5 px-3 rounded-xl bg-slate-900 text-yellow-300 font-extrabold text-center flex items-center justify-center gap-1.5">
+              <i data-lucide="mail" class="w-4 h-4"></i> Send Email
+            </a>
+          </div>
+          <a href="${pngUrl}" download="Booking-${b.id}.png" class="block w-full py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold text-center">
+            Download Booking Card (PNG)
+          </a>
+        </div>
+      `;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    // Advance Payment QR Page with Back Button & "Pay Later" Option
+    window.openAdvancePaymentQrModal = (reqId) => {
+      const req = state.bookingRequests.find(r => r.id === reqId);
+      if (!req) return;
+      const upi = state.upiAccounts[0] || { upiId: '9003248591@okbizaxis', payeeName: 'Rent Scooter Auroville' };
+      const advanceAmount = Math.max(500, req.totalScooters * 300);
+      const upiUri = `upi://pay?pa=${encodeURIComponent(upi.upiId)}&pn=${encodeURIComponent(upi.payeeName)}&am=${advanceAmount}&cu=INR&tn=${encodeURIComponent(`Advance ${req.id}`)}`;
+      const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiUri)}`;
+
+      const msgText =
+        `Hello Rent Scooter Auroville,\n` +
+        `I have submitted booking request *${req.id}* for ${req.totalScooters} scooter(s) (${req.customerName} - ${req.customerPhone}).\n\n` +
+        `Advance Amount: *₹${advanceAmount}*\n` +
+        `UPI ID: *${upi.upiId}*\n\n` +
+        `Please share the screenshot of your payment to the rental service to confirm your reservation.\n` +
+        `Thanks for renting with our service.`;
+
+      const waShareUrl = `https://wa.me/919003248591?text=${encodeURIComponent(msgText)}`;
+
+      document.getElementById('dynamic-modal-title').textContent = `Payment Options (${req.id})`;
+      document.getElementById('dynamic-modal-body').innerHTML = `
+        <div class="space-y-3 text-xs">
+          <!-- Explicit Back Button to Edit Request -->
+          <button type="button" onclick="closeModal('dynamic-modal')" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-extrabold flex items-center justify-center gap-1.5 border border-slate-300">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Edit Booking Details
+          </button>
+
+          <!-- Option 1: Pay Now via UPI QR -->
+          <div class="bg-slate-950 text-white p-4 rounded-2xl border border-yellow-400/50 text-center space-y-2.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="px-2 py-0.5 rounded-full bg-yellow-400 text-slate-950 font-extrabold">OPTION 1: PAY ADVANCE NOW</span>
+              <span class="font-mono text-yellow-300 font-bold">${escapeHtml(req.id)}</span>
+            </div>
+            <h3 class="font-extrabold text-yellow-300 text-base">Pay ₹${advanceAmount} Advance</h3>
+            <div class="bg-white p-2.5 rounded-2xl inline-block mx-auto">
+              <img src="${qrImgUrl}" alt="UPI QR Code" class="w-40 h-40 mx-auto" />
+            </div>
+            <p class="font-mono font-bold text-xs text-slate-200">${escapeHtml(upi.upiId)}</p>
+            <div class="flex justify-center gap-2">
+              <button type="button" onclick="copyText('${escapeHtml(upi.upiId)}', 'UPI ID copied!')" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-yellow-300 font-bold text-[11px]">
+                Copy UPI ID
+              </button>
+              <a href="${waShareUrl}" target="_blank" rel="noopener" onclick="markRequestAdvancePaid('${req.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] flex items-center gap-1">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i> Send Payment Screenshot
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-yellow-50 p-2.5 rounded-2xl border border-yellow-300 text-slate-800 space-y-0.5 text-[11px]">
+            <p class="font-bold">Please share the screenshot of your payment to the rental service to confirm your reservation.</p>
+            <p class="font-extrabold text-slate-950">Thanks for renting with our service.</p>
+          </div>
+
+          <!-- Option 2: Pay Later (Call & Negotiate with Owner) -->
+          <div class="bg-rose-50 border-2 border-rose-300 p-3.5 rounded-2xl space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white font-extrabold text-[10px]">OPTION 2: PAY LATER</span>
+              <span class="text-[10px] font-bold text-rose-800">Call & Negotiate</span>
+            </div>
+            <p class="text-[11px] text-rose-950 font-semibold leading-relaxed">
+              Prefer to pay later or negotiate multi-day rates first? Submit with <b>Pay Later</b> and our owner will call you shortly to discuss payment & confirm your scooters.
+            </p>
+            <button type="button" onclick="submitPayLaterOption('${req.id}')" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5">
+              <i data-lucide="phone-call" class="w-4 h-4"></i> Pay Later — Send Request to Owner
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    window.markRequestAdvancePaid = async (reqId) => {
+      const req = state.bookingRequests.find(r => r.id === reqId);
+      if (!req) return;
+      await dbSave('bookingRequests', req.id, {
+        ...req,
+        paymentPreference: 'Advance Paid / Screenshot Sent',
+        payLater: false
+      });
+      clearCustomerDraft();
+    };
+
+    window.submitPayLaterOption = async (reqId) => {
+      const req = state.bookingRequests.find(r => r.id === reqId);
+      if (!req) return;
+      const updatedReq = {
+        ...req,
+        paymentPreference: 'Pay Later',
+        payLater: true,
+        payLaterNote: 'Customer requested Pay Later — Please call customer to discuss payment & negotiate rates.'
+      };
+      await dbSave('bookingRequests', req.id, updatedReq);
+      clearCustomerDraft();
+      showToast('Pay Later request sent to Owner!');
+
+      document.getElementById('dynamic-modal-title').textContent = `Pay Later Confirmed (${req.id})`;
+      document.getElementById('dynamic-modal-body').innerHTML = `
+        <div class="space-y-3 text-xs text-center">
+          <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl space-y-2">
+            <div class="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto">
+              <i data-lucide="check" class="w-6 h-6"></i>
+            </div>
+            <span class="inline-block font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-slate-900 text-yellow-300 text-[11px]">${escapeHtml(req.id)}</span>
+            <h3 class="text-base font-extrabold text-slate-900">Booking Request Sent (Pay Later)</h3>
+            <p class="text-[11px] text-slate-700 leading-relaxed">
+              Your request for <b>${req.totalScooters} scooter(s)</b> has been delivered to the <b>Rent Scooter Auroville</b> owner dashboard with <b>Pay Later</b> selected. Our owner will call you shortly on <b>${escapeHtml(req.customerPhone)}</b> to finalize payment & confirm your reservation!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <a href="tel:9003248591" class="py-2.5 px-3 rounded-xl bg-slate-950 text-yellow-300 font-extrabold flex items-center justify-center gap-1.5">
+              <i data-lucide="phone" class="w-4 h-4"></i> Call Owner Now
+            </a>
+            <button type="button" onclick="closeModal('dynamic-modal'); navigateTo('home');" class="py-2.5 px-3 rounded-xl bg-yellow-400 text-slate-950 font-extrabold">
+              Back to Menu
+            </button>
+          </div>
+        </div>
+      `;
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    function clearCustomerDraft() {
+      state.customerDraft = { name: '', phone: '', email: '', guestHouse: '', notes: '' };
+      state.bulkRateCounts = { 450: 0, 500: 0, 600: 0, 700: 0 };
+      state.activeDraftReqId = '';
+      saveCustomerDraftSession();
+    }
+
+    // =========================================================================
+    // 14. SHARE SELF-SERVICE LINK MODAL + OWNER/STAFF QUOTA ALLOTMENT
+    // =========================================================================
+    window.openShareBulkLinkModal = () => {
+      if (state.role === 'customer') return;
+      const liveLink = getCleanBulkBookingUrl();
+      const waMsg = encodeURIComponent(
+        `Welcome to *Rent Scooter Auroville* (Scooters at your door step)!\n` +
+        `Book your solo or bulk scooters (1 to 15+ scooters) online here:\n${liveLink || '[Paste Live Link]'}\n` +
+        `Call / WhatsApp: 90032 48591`
+      );
+
+      document.getElementById('dynamic-modal-title').textContent = 'Share Customer Self-Service Link';
+      document.getElementById('dynamic-modal-body').innerHTML = `
+        <div class="space-y-3 text-xs">
+          ${!liveLink ? `
+            <div class="bg-amber-50 border border-amber-300 p-3.5 rounded-2xl space-y-2.5 text-amber-950">
+              <div class="flex items-start gap-2">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                <div>
+                  <h3 class="font-extrabold text-xs">App Not Published Online Yet</h3>
+                  <p class="text-[11px] mt-0.5 leading-relaxed">
+                    Download your single-file app and upload it to Netlify to get a live public link for WhatsApp:
+                  </p>
+                </div>
+              </div>
+              <div class="bg-white/80 p-2.5 rounded-xl border border-amber-200 space-y-2">
+                <button type="button" onclick="downloadStandaloneHtml()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold flex items-center justify-center gap-1.5">
+                  <i data-lucide="download" class="w-4 h-4"></i> Download index.html
+                </button>
+              </div>
+            </div>
+          ` : `
+            <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-2xl space-y-2">
+              <p class="font-extrabold text-emerald-900">Your Live Customer Self-Service Link:</p>
+              <div class="flex items-center gap-1.5">
+                <input type="text" readonly value="${liveLink}" class="flex-1 rounded-xl border border-emerald-300 bg-white px-2.5 py-2 font-mono text-[11px]" />
+                <button type="button" onclick="copyText('${liveLink}', 'Customer link copied!')" class="px-3 py-2 rounded-xl bg-slate-900 text-yellow-300 font-bold">Copy</button>
+              </div>
+              <a href="https://wa.me/?text=${waMsg}" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-center">
+                Send Booking Link on WhatsApp
+              </a>
+            </div>
+          `}
+
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
+            <label class="block font-extrabold text-slate-800">Live Netlify / Website URL</label>
+            <div class="flex gap-1.5">
+              <input type="url" id="public-url-input" value="${escapeHtml(state.syncSettings?.publicAppUrl || '')}" placeholder="https://your-scooter-app.netlify.app" class="flex-1 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs" />
+              <button type="button" onclick="savePublicAppUrl()" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold">Save URL</button>
+            </div>
+          </div>
+
+          <button type="button" onclick="closeModal('dynamic-modal'); switchCustomerPortalTab('bulk'); navigateTo('customerportal');" class="w-full py-3 rounded-2xl bg-slate-950 text-yellow-300 font-extrabold">
+            Open & Test Customer Booking Form Here →
+          </button>
+        </div>
+      `;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    window.savePublicAppUrl = async () => {
+      const val = (document.getElementById('public-url-input')?.value || '').trim();
+      await dbSave('syncSettings', 'main-sync', { ...state.syncSettings, publicAppUrl: val });
+      showToast('Live website URL saved!');
+      openShareBulkLinkModal();
+    };
+
+    window.downloadStandaloneHtml = () => {
+      const clone = document.documentElement.cloneNode(true);
+      ['booking-modal', 'camera-modal', 'dynamic-modal', 'role-dropdown', 'theme-dropdown', 'toast-box'].forEach(id => {
+        const el = clone.querySelector('#' + id);
+        if (el) el.classList.add('hidden');
+      });
+      const dynBody = clone.querySelector('#dynamic-modal-body');
+      if (dynBody) dynBody.innerHTML = '';
+      const mainEl = clone.querySelector('#main-content');
+      if (mainEl) mainEl.innerHTML = '';
+      const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Clean index.html downloaded!');
+    };
+
+    window.openAllocateRequestModal = (reqId) => {
+      const req = state.bookingRequests.find(r => r.id === reqId);
+      if (!req) return;
+      const freeVehicles = getAvailableVehiclesForWindow(req.startDate, req.returnDate);
+      const days = calcRentalDays(req.startDate, req.returnDate);
+      const rateSummary = (req.rateBreakdown || []).map(rb => `${rb.qty}× ₹${rb.rate}/day`).join(', ');
+
+      document.getElementById('dynamic-modal-title').textContent = `Allot Quotas — ${req.id}`;
+      document.getElementById('dynamic-modal-body').innerHTML = `
+        <div class="space-y-3 text-xs">
+          <div class="bg-slate-950 text-white p-3 rounded-2xl space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-yellow-300">${escapeHtml(req.customerName)}</span>
+              <span class="px-2 py-0.5 rounded-full bg-yellow-400 text-slate-950 font-extrabold text-[10px]">Need ${req.totalScooters} Scooters</span>
+            </div>
+            <p class="text-[11px] text-slate-300">Requested Rates: <b>${rateSummary}</b> (${days} day(s))</p>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-700">Selected: <b id="allot-count-label" class="text-indigo-700">0</b> / ${req.totalScooters}</span>
+            <button type="button" onclick="autoPickBestScooters('${req.id}')" class="px-3 py-1.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold text-[11px]">
+              Auto-Allot Best ${req.totalScooters}
+            </button>
+          </div>
+
+          <div id="allot-vehicle-list" class="max-h-60 overflow-y-auto space-y-1.5 border border-slate-200 rounded-2xl p-2 bg-slate-50">
+            ${freeVehicles.map(v => `
+              <label class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-yellow-50">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" value="${v.id}" data-rate="${v.ratePerDay}" onchange="updateAllotCounter()" class="allot-vh-cb w-4 h-4 accent-slate-900" />
+                  <div>
+                    <p class="font-extrabold text-slate-900">${escapeHtml(v.name)}</p>
+                    <p class="text-[10px] font-mono text-slate-500">${escapeHtml(v.plate)}</p>
+                  </div>
+                </div>
+                <span class="font-extrabold text-slate-800">₹${v.ratePerDay}/d</span>
+              </label>
+            `).join('')}
+          </div>
+
+          <button type="button" onclick="confirmAllotRequest('${req.id}')" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">
+            Confirm Booking & Send Card
+          </button>
+        </div>
+      `;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+      autoPickBestScooters(reqId);
+    };
+
+    window.updateAllotCounter = () => {
+      const checked = document.querySelectorAll('.allot-vh-cb:checked').length;
+      const lbl = document.getElementById('allot-count-label');
+      if (lbl) lbl.textContent = String(checked);
+    };
+
+    window.autoPickBestScooters = (reqId) => {
+      const req = state.bookingRequests.find(r => r.id === reqId);
+      if (!req) return;
+      const cbs = Array.from(document.querySelectorAll('.allot-vh-cb'));
+      cbs.forEach(cb => { cb.checked = false; });
+
+      const neededByRate = {};
+      (req.rateBreakdown || []).forEach(rb => {
+        neededByRate[rb.rate] = (neededByRate[rb.rate] || 0) + Number(rb.qty || 0);
+      });
+
+      let picked = 0;
+      for (const cb of cbs) {
+        if (picked >= req.totalScooters) break;
+        const r = Number(cb.dataset.rate);
+        if (neededByRate[r] > 0) {
+          cb.checked = true;
+          neededByRate[r]--;
+          picked++;
+        }
+      }
+      for (const cb of cbs) {
+        if (picked >= req.totalScooters) break;
+        if (!cb.checked) {
+          cb.checked = true;
+          picked++;
+        }
+      }
+      updateAllotCounter();
+    };
+
+    window.confirmAllotRequest = async (reqId) => {
+      const req = state.bookingRequests.find(r => r.id === reqId);
+      if (!req) return;
+      const selectedIds = Array.from(document.querySelectorAll('.allot-vh-cb:checked')).map(cb => cb.value);
+      if (!selectedIds.length) return showToast('Select at least 1 scooter to allot');
+
+      const days = calcRentalDays(req.startDate, req.returnDate);
+      const scooterLines = selectedIds.map(vid => {
+        const v = state.fleet.find(x => x.id === vid);
+        return {
+          vehicleId: v.id,
+          vehicleName: v.name,
+          plate: v.plate,
+          ratePerDay: v.ratePerDay,
+          days
+        };
+      });
+
+      for (const vid of selectedIds) {
+        const v = state.fleet.find(x => x.id === vid);
+        if (v) await dbSave('fleet', v.id, { ...v, status: 'Rented' });
+      }
+
+      const bookingId = `BK-2026-${Math.floor(100 + Math.random() * 900)}`;
+      const newBooking = {
+        id: bookingId,
+        status: 'Confirm Booking',
+        startDate: req.startDate,
+        returnDate: req.returnDate,
+        guestHouse: req.guestHouse || '',
+        staffRef: `Allotted by ${state.role === 'owner' ? 'Owner' : 'Staff'}`,
+        customerName: req.customerName,
+        customerPhone: req.customerPhone,
+        customerEmail: req.customerEmail || '',
+        idProofType: 'Driving License',
+        scooterLines,
+        deposit: selectedIds.length * 1000,
+        paid: 0,
+        damageCost: 0,
+        deliveryCost: 0,
+        fuelCost: 0,
+        miscCost: 0,
+        vehicleMedia: [],
+        idMedia: [],
+        createdAt: Date.now()
+      };
+
+      await dbSave('bookings', bookingId, newBooking);
+      await dbSave('bookingRequests', req.id, {
+        ...req,
+        status: 'Accepted',
+        bookingId,
+        allottedPlates: scooterLines.map(l => l.plate)
+      });
+
+      closeModal('dynamic-modal');
+      showToast(`Confirmed #${bookingId} (${selectedIds.length} scooters)!`);
+      openBookingCardModal(bookingId);
+    };
+
+    window.rejectBookingRequest = async (reqId) => {
+      const req = state.bookingRequests.find(r => r.id === reqId);
+      if (!req) return;
+      await dbSave('bookingRequests', req.id, { ...req, status: 'Rejected' });
+      showToast(`Request ${req.id} rejected`);
+    };
+
+    // =========================================================================
+    // 15. CUSTOMER SELF-SERVICE BOOKING & EXTENSION PORTAL
+    // =========================================================================
+    window.switchCustomerPortalTab = (tab) => {
+      state.customerPortalTab = tab === 'extend' ? 'extend' : 'bulk';
+      renderApp();
+    };
+
+    window.onCustomerDateChange = (field, val) => {
+      if (field === 'start') state.bulkStartDate = val;
+      else state.bulkEndDate = val;
+
+      const freeVehicles = getAvailableVehiclesForWindow(state.bulkStartDate, state.bulkEndDate);
+      let adjusted = false;
+      [450, 500, 600, 700].forEach(rate => {
+        const maxAvail = freeVehicles.filter(v => Number(v.ratePerDay) === rate).length;
+        const curr = Number(state.bulkRateCounts[rate] || 0);
+        if (curr > maxAvail) {
+          state.bulkRateCounts[rate] = maxAvail;
+          adjusted = true;
+        }
+      });
+      saveCustomerDraftSession();
+      if (adjusted) {
+        showToast('Scooter quantities adjusted to match availability for new dates.');
+      }
+      renderApp();
+    };
+
+    window.adjustRateQty = (rate, delta) => {
+      const freeVehicles = getAvailableVehiclesForWindow(state.bulkStartDate, state.bulkEndDate);
+      const maxAvail = freeVehicles.filter(v => Number(v.ratePerDay) === Number(rate)).length;
+      const curr = Number(state.bulkRateCounts[rate] || 0);
+
+      if (delta > 0) {
+        if (maxAvail <= 0) {
+          showToast(`No scooters available in ₹${rate}/day range for these dates.`);
+          return;
+        }
+        if (curr >= maxAvail) {
+          showToast(`Maximum ${maxAvail} scooter(s) available in ₹${rate}/day range!`);
+          return;
+        }
+      }
+
+      state.bulkRateCounts[rate] = Math.max(0, Math.min(maxAvail, curr + delta));
+      saveCustomerDraftSession();
+      renderApp();
+    };
+
+    function renderCustomerPortalPage() {
+      const isBulk = state.customerPortalTab !== 'extend';
+      const freeVehicles = getAvailableVehiclesForWindow(state.bulkStartDate, state.bulkEndDate);
+      const days = calcRentalDays(state.bulkStartDate, state.bulkEndDate);
+
+      const rateTiers = [
+        { rate: 450, label: 'Standard Scooter', sub: 'Activa / Jupiter / Dio / Navi' },
+        { rate: 500, label: '125cc Comfort Scooter', sub: 'Access 125 / Fascino / Activa 125' },
+        { rate: 600, label: 'Premium / Sport Scooter', sub: 'Vespa / Aprilia / NTorq' },
+        { rate: 700, label: 'Cruiser / Motorcycle', sub: 'Avenger / Commuter Bike' }
+      ];
+
+      let totalSelected = 0;
+      let estRent = 0;
+      rateTiers.forEach(t => {
+        const maxAvail = freeVehicles.filter(v => Number(v.ratePerDay) === t.rate).length;
+        const clampedQty = Math.min(maxAvail, Number(state.bulkRateCounts[t.rate] || 0));
+        state.bulkRateCounts[t.rate] = clampedQty;
+        totalSelected += clampedQty;
+        estRent += clampedQty * t.rate * days;
+      });
+
+      const foundBooking = state.customerExtQuery
+        ? state.bookings.find(b =>
+            b.id.toLowerCase() === state.customerExtQuery.trim().toLowerCase() ||
+            (b.customerPhone || '').includes(state.customerExtQuery.trim())
+          )
+        : null;
+
+      return `
+        <div class="p-4 space-y-4 text-xs">
+          <!-- Mode Switcher Tabs (New/Bulk vs Extend Existing Booking) -->
+          <div class="grid grid-cols-2 gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-2xs">
+            <button type="button" onclick="switchCustomerPortalTab('bulk')" class="py-2.5 rounded-xl font-extrabold text-xs transition ${isBulk ? 'bg-slate-950 text-yellow-300 shadow-xs' : 'text-slate-600 hover:bg-slate-100'}">
+              New / Bulk Booking
+            </button>
+            <button type="button" onclick="switchCustomerPortalTab('extend')" class="py-2.5 rounded-xl font-extrabold text-xs transition ${!isBulk ? 'bg-slate-950 text-yellow-300 shadow-xs' : 'text-slate-600 hover:bg-slate-100'}">
+              Extend Existing Booking
+            </button>
+          </div>
+
+          ${isBulk ? `
+            <form onsubmit="submitCustomerBookingRequest(event)" class="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs space-y-3.5">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">Book Scooters (Solo or Group)</h2>
+                <p class="text-[11px] text-slate-500">Your entered details stay saved even if you browse other pages</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Your Full Name *</label>
+                  <input type="text" id="cb-name" required pattern="[A-Za-z]+(\s+[A-Za-z]+)*" title="Only alphabets (A-Z) are allowed" value="${escapeHtml(state.customerDraft.name)}" oninput="this.value = sanitizeNameValue(this.value); updateCustomerDraft('name', this.value)" placeholder="Full name (A–Z only)" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-slate-950" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">WhatsApp Mobile *</label>
+                  <input type="tel" id="cb-phone" inputmode="tel" required maxlength="16" pattern="^\+?[0-9]{7,15}$" title="Numbers only, optionally starting with + for country code" value="${escapeHtml(state.customerDraft.phone)}" oninput="this.value = sanitizePhoneValue(this.value); updateCustomerDraft('phone', this.value)" placeholder="+91 9840123456" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-slate-950" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Email Address (for Booking Card)</label>
+                <input type="email" id="cb-email" value="${escapeHtml(state.customerDraft.email)}" oninput="updateCustomerDraft('email', this.value)" placeholder="you@email.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-slate-950" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Pickup Date & Time *</label>
+                  <input type="datetime-local" id="cb-start" value="${state.bulkStartDate}" required onchange="onCustomerDateChange('start', this.value)" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Return Date & Time *</label>
+                  <input type="datetime-local" id="cb-end" value="${state.bulkEndDate}" required onchange="onCustomerDateChange('end', this.value)" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
+                </div>
+              </div>
+
+              <div class="bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl flex items-center justify-between">
+                <span class="font-bold text-emerald-900">Real-Time Fleet Available:</span>
+                <span class="font-extrabold text-emerald-700">${freeVehicles.length} Scooters Free</span>
+              </div>
+
+              <!-- Select Scooters by Daily Rate (Strictly Capped at Available Count per Tier) -->
+              <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-slate-900">Select Scooters by Daily Rate *</span>
+                  <span class="px-2 py-0.5 rounded-full bg-yellow-400 text-slate-950 font-extrabold text-[10px]">${totalSelected} Selected</span>
+                </div>
+
+                ${rateTiers.map(t => {
+                  const tierFree = freeVehicles.filter(v => Number(v.ratePerDay) === t.rate).length;
+                  const qty = Number(state.bulkRateCounts[t.rate] || 0);
+                  const atMax = qty >= tierFree;
+                  return `
+                    <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+                      <div>
+                        <div class="flex items-center gap-1.5">
+                          <span class="font-extrabold text-slate-900 text-sm">₹${t.rate}/day</span>
+                          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${tierFree > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                            ${tierFree} available
+                          </span>
+                        </div>
+                        <p class="text-[11px] text-slate-500">${t.label}</p>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="adjustRateQty(${t.rate}, -1)" ${qty <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-extrabold text-base">−</button>
+                        <span class="w-7 text-center font-extrabold text-sm">${qty}</span>
+                        <button type="button" onclick="adjustRateQty(${t.rate}, 1)" ${atMax ? 'disabled' : ''} class="w-8 h-8 rounded-xl bg-slate-950 text-yellow-300 disabled:opacity-35 disabled:cursor-not-allowed font-extrabold text-base">+</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+
+                <div class="bg-slate-950 text-white p-3 rounded-xl flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] text-slate-400 block">Total Scooters</span>
+                    <span class="font-extrabold text-sm text-white">${totalSelected} Scooter(s)</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-[10px] text-slate-400 block">Est. Rent (${days}d)</span>
+                    <span class="font-extrabold text-sm text-yellow-300">₹${estRent.toLocaleString('en-IN')}</span>
+                  </div>
+                </div>
+
+                <div class="text-[11px] text-slate-700 bg-yellow-50 p-2.5 rounded-xl border border-yellow-300 space-y-1 leading-relaxed">
+                  <p>1. vehicle will be allotted by the rental service.</p>
+                  <p>2. advance amount required to reserve the vehicle.</p>
+                  <p>3. while renting vehicle refundable security deposit must to pay .</p>
+                </div>
+              </div>
+
+              <!-- Mobile-Friendly Guest House Dropdown Button + Input -->
+              <div class="relative gh-selector-wrap">
+                <label class="block font-bold text-slate-700 mb-1">Guest House / Hotel Name (Google Maps List)</label>
+                <div class="relative flex items-center">
+                  <input type="text" id="cb-guesthouse" autocomplete="off" value="${escapeHtml(state.customerDraft.guestHouse)}" onfocus="openGhDropdown('cb')" oninput="updateCustomerDraft('guestHouse', this.value); filterGhDropdown('cb', this.value);" placeholder="Tap arrow or type Guest House..." class="w-full rounded-xl border border-slate-300 pl-3 pr-10 py-2 outline-none focus:border-slate-950" />
+                  <button type="button" onclick="toggleGhDropdown('cb')" aria-label="Select Guest House" class="absolute right-1.5 p-1.5 rounded-lg bg-yellow-300 hover:bg-yellow-400 text-slate-950">
+                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <div id="cb-gh-dropdown" class="hidden mt-1 max-h-48 overflow-y-auto bg-white border border-slate-300 rounded-2xl shadow-xl divide-y divide-slate-100 z-40"></div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Pickup / Drop-off Delivery Details</label>
+                <input type="text" id="cb-notes" value="${escapeHtml(state.customerDraft.notes)}" oninput="updateCustomerDraft('notes', this.value)" placeholder="e.g. Deliver at White Town hotel at 9 AM" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-slate-950" />
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-slate-600">
+                <span>By submitting, you agree to our rental rules.</span>
+                <button type="button" onclick="navigateTo('terms')" class="font-extrabold text-indigo-700 underline">Read Terms & Conditions</button>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-sm shadow-lg">
+                Submit Booking Request (${totalSelected} Scooter${totalSelected === 1 ? '' : 's'})
+              </button>
+            </form>
+          ` : `
+            <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs space-y-3.5">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">Extend Your Scooter Rental</h2>
+                <p class="text-[11px] text-slate-500">Enter your Booking ID (e.g. BK-2026-101) or Mobile Number</p>
+              </div>
+
+              <div class="flex gap-2">
+                <input type="text" id="ext-search-inp" value="${escapeHtml(state.customerExtQuery)}" oninput="state.customerExtQuery=this.value" placeholder="Booking ID or Mobile..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-bold" />
+                <button type="button" onclick="state.customerExtQuery=document.getElementById('ext-search-inp').value; renderApp();" class="px-4 py-2.5 rounded-xl bg-slate-950 text-yellow-300 font-extrabold">Find</button>
+              </div>
+
+              ${foundBooking ? `
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-slate-900">#${foundBooking.id} — ${escapeHtml(foundBooking.customerName)}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">${foundBooking.status}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-600">Current Return: <b>${formatDateTime(foundBooking.returnDate)}</b></p>
+                  <form onsubmit="confirmCustomerExtension(event, '${foundBooking.id}')" class="space-y-2.5">
+                    <div>
+                      <label class="block font-bold text-slate-700 mb-1">Add Extra Days *</label>
+                      <select id="ext-extra-days" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-bold">
+                        <option value="1">+1 Extra Day</option>
+                        <option value="2">+2 Extra Days</option>
+                        <option value="3">+3 Extra Days</option>
+                        <option value="5">+5 Extra Days</option>
+                      </select>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold">
+                      Confirm Extension & View Updated Card
+                    </button>
+                  </form>
+                </div>
+              ` : `
+                <div class="text-center py-3 text-slate-500 space-y-2">
+                  <p class="text-[11px]">Sample Booking IDs to test:</p>
+                  <div class="flex flex-wrap justify-center gap-1.5">
+                    ${state.bookings.slice(0, 2).map(b => `
+                      <button type="button" onclick="state.customerExtQuery='${b.id}'; renderApp();" class="px-2.5 py-1 rounded-full bg-yellow-100 text-slate-900 font-bold text-[11px]">
+                        #${b.id} (${escapeHtml(b.customerName)})
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              `}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    window.submitCustomerBookingRequest = async (e) => {
+      e.preventDefault();
+      const cleanName = sanitizeNameValue(document.getElementById('cb-name').value).trim();
+      const cleanPhone = sanitizePhoneValue(document.getElementById('cb-phone').value).trim();
+      if (!isValidAlphaName(cleanName)) {
+        return showToast('Full name must contain alphabets only');
+      }
+      if (!isValidPhoneNumber(cleanPhone)) {
+        return showToast('Enter a valid mobile number (digits & optional + country code)');
+      }
+
+      const rateBreakdown = Object.entries(state.bulkRateCounts)
+        .map(([rate, qty]) => ({ rate: Number(rate), qty: Number(qty) }))
+        .filter(x => x.qty > 0);
+      const totalScooters = rateBreakdown.reduce((s, x) => s + x.qty, 0);
+      if (totalScooters <= 0) {
+        return showToast('Please select at least 1 scooter');
+      }
+
+      const reqId = state.activeDraftReqId || generateDailyRequestId();
+      state.activeDraftReqId = reqId;
+
+      const reqObj = {
+        id: reqId,
+        status: 'Pending',
+        customerName: cleanName,
+        customerPhone: cleanPhone,
+        customerEmail: document.getElementById('cb-email').value.trim(),
+        totalScooters,
+        rateBreakdown,
+        startDate: document.getElementById('cb-start').value,
+        returnDate: document.getElementById('cb-end').value,
+        guestHouse: document.getElementById('cb-guesthouse').value.trim(),
+        pickupDropNotes: document.getElementById('cb-notes').value.trim(),
+        paymentPreference: 'Pending Choice',
+        payLater: false,
+        allottedPlates: [],
+        bookingId: '',
+        createdAt: Date.now()
+      };
+
+      await dbSave('bookingRequests', reqId, reqObj);
+      showToast(`Request ${reqId} created! Choose Advance QR or Pay Later.`);
+      openAdvancePaymentQrModal(reqId);
+    };
+
+    window.confirmCustomerExtension = async (e, bookingId) => {
+      e.preventDefault();
+      const b = state.bookings.find(x => x.id === bookingId);
+      if (!b) return;
+      const extraDays = Number(document.getElementById('ext-extra-days')?.value || 1);
+      const newRet = new Date(new Date(b.returnDate).getTime() + extraDays * 86400000);
+      const pad = n => String(n).padStart(2, '0');
+      const newRetIso = `${newRet.getFullYear()}-${pad(newRet.getMonth() + 1)}-${pad(newRet.getDate())}T${pad(newRet.getHours())}:00`;
+
+      const updatedLines = (b.scooterLines || []).map(l => ({
+        ...l,
+        days: Number(l.days || 1) + extraDays
+      }));
+
+      await dbSave('bookings', b.id, {
+        ...b,
+        returnDate: newRetIso,
+        scooterLines: updatedLines
+      });
+      showToast(`Extended #${b.id} by +${extraDays} day(s)!`);
+      openBookingCardModal(b.id);
+    };
+
+    // =========================================================================
+    // 16. ALL 35 SCOOTERS FLEET, REMINDERS, VAULT, UPI, TERMS, BILLING, STAFF
+    // =========================================================================
+    function renderFleetPage() {
+      const q = (state.fleetSearch || '').toLowerCase();
+      const list = state.fleet.filter(v =>
+        !q || `${v.name} ${v.plate} ${v.status}`.toLowerCase().includes(q)
+      );
+
+      return `
+        <div class="p-4 space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-slate-900">All 35 Scooters & Bikes</h2>
+            <span class="px-2.5 py-1 rounded-full bg-yellow-400 text-slate-950 font-extrabold text-[11px]">${state.fleet.length} Total</span>
+          </div>
+
+          <input type="search" value="${escapeHtml(state.fleetSearch)}" oninput="state.fleetSearch=this.value; renderApp();" placeholder="Search scooter name or plate (e.g. PY05W8743)..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none" />
+
+          <div class="space-y-2">
+            ${list.map(v => `
+              <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-extrabold text-slate-900">${escapeHtml(v.name)}</h3>
+                  <p class="font-mono text-[11px] text-slate-500">${escapeHtml(v.plate)} • <b>₹${v.ratePerDay}/day</b></p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="toggleVehicleStatus('${v.id}')" class="px-2.5 py-1 rounded-xl font-extrabold text-[10px] ${v.status === 'Available' ? 'bg-emerald-100 text-emerald-800' : v.status === 'Rented' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}">
+                    ${v.status}
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.toggleVehicleStatus = async (vid) => {
+      const v = state.fleet.find(x => x.id === vid);
+      if (!v) return;
+      const order = ['Available', 'Rented', 'Maintenance'];
+      const next = order[(order.indexOf(v.status) + 1) % order.length];
+      await dbSave('fleet', v.id, { ...v, status: next });
+      showToast(`${v.plate} → ${next}`);
+    };
+
+    function renderRemindersPage() {
+      const filtered = state.reminders.filter(r =>
+        state.reminderAudience === 'All' || r.audience === state.reminderAudience
+      );
+      return `
+        <div class="p-4 space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-slate-900">To-Do & Reminders</h2>
+            <button type="button" onclick="openAddReminderModal()" class="px-3 py-1.5 rounded-xl bg-slate-950 text-yellow-300 font-extrabold">+ Add Task</button>
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            ${['All', 'Founder / Owner', 'Staff', 'Customer'].map(aud => `
+              <button type="button" onclick="state.reminderAudience='${aud}'; renderApp();" class="px-2.5 py-1.5 rounded-xl font-bold shrink-0 ${state.reminderAudience === aud ? 'bg-yellow-400 text-slate-950' : 'bg-white border border-slate-200 text-slate-600'}">
+                ${aud}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="space-y-2">
+            ${filtered.map(r => `
+              <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-start justify-between gap-2">
+                <label class="flex items-start gap-2.5 cursor-pointer">
+                  <input type="checkbox" ${r.completed ? 'checked' : ''} onchange="dbSave('reminders','${r.id}',{...state.reminders.find(x=>x.id==='${r.id}'), completed:this.checked})" class="mt-0.5 w-4 h-4 accent-slate-950" />
+                  <div>
+                    <p class="font-extrabold ${r.completed ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHtml(r.title)}</p>
+                    <p class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(r.audience)} • Due: ${formatDateTime(r.dueDate)}</p>
+                  </div>
+                </label>
+                <button type="button" onclick="dbRemove('reminders','${r.id}')" class="text-rose-600 font-bold text-[11px]">Delete</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.openAddReminderModal = () => {
+      document.getElementById('dynamic-modal-title').textContent = 'New Reminder Task';
+      document.getElementById('dynamic-modal-body').innerHTML = `
+        <form onsubmit="saveNewReminder(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold mb-1">Task Title *</label>
+            <input type="text" id="rem-title" required placeholder="e.g. Renew insurance for PY05W8743" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold mb-1">Audience</label>
+              <select id="rem-aud" class="w-full rounded-xl border border-slate-300 px-2.5 py-2">
+                <option value="Founder / Owner">Founder / Owner</option>
+                <option value="Staff">Staff</option>
+                <option value="Customer">Customer</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Due Date & Time</label>
+              <input type="datetime-local" id="rem-due" value="${addDaysISO(1, 10)}" class="w-full rounded-xl border border-slate-300 px-2 py-2" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold">Save Reminder</button>
+        </form>
+      `;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+    };
+
+    window.saveNewReminder = async (e) => {
+      e.preventDefault();
+      const id = `REM-${Date.now()}`;
+      await dbSave('reminders', id, {
+        id,
+        title: document.getElementById('rem-title').value.trim(),
+        audience: document.getElementById('rem-aud').value,
+        dueDate: document.getElementById('rem-due').value,
+        priority: 'High',
+        completed: false
+      });
+      closeModal('dynamic-modal');
+      showToast('Reminder added!');
+    };
+
+    function renderVaultPage() {
+      const isOwner = state.role === 'owner';
+      const q = (state.vaultSearch || '').toLowerCase();
+      const list = state.fleet.filter(v =>
+        !q || `${v.name} ${v.plate}`.toLowerCase().includes(q)
+      );
+
+      return `
+        <div class="p-4 space-y-3 text-xs">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">RC & Insurance Vault</h2>
+            <p class="text-[11px] text-slate-500">${isOwner ? 'Owner Mode: Upload & manage RC / Insurance copies' : 'View-only plate lookup for RC & Insurance verification'}</p>
+          </div>
+
+          <input type="search" value="${escapeHtml(state.vaultSearch)}" oninput="state.vaultSearch=this.value; renderApp();" placeholder="Enter Vehicle Plate Number (e.g. PY05W8743)..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono font-bold outline-none" />
+
+          <div class="space-y-2">
+            ${list.slice(0, 15).map(v => `
+              <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-slate-900">${escapeHtml(v.name)}</span>
+                  <span class="font-mono font-extrabold px-2 py-0.5 rounded bg-yellow-100 text-slate-950">${escapeHtml(v.plate)}</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-600">
+                  <span>RC Valid: <b>${v.rcExpiry || '2028-06-30'}</b></span>
+                  <span>Insurance Valid: <b class="text-emerald-700">${v.insuranceExpiry || '2027-03-15'}</b></span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderUpiPage() {
+      const isOwner = state.role === 'owner';
+      return `
+        <div class="p-4 space-y-3.5 text-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-slate-900">UPI QR & Payment Accounts</h2>
+            ${isOwner ? `<button type="button" onclick="openAddUpiModal()" class="px-3 py-1.5 rounded-xl bg-slate-950 text-yellow-300 font-extrabold">+ Add UPI</button>` : ''}
+          </div>
+
+          ${state.upiAccounts.map(u => {
+            const upiUri = `upi://pay?pa=${encodeURIComponent(u.upiId)}&pn=${encodeURIComponent(u.payeeName)}&cu=INR`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+            return `
+              <div class="bg-white p-4 rounded-3xl border border-slate-200 text-center space-y-2.5 shadow-2xs">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-yellow-400 text-slate-950 font-extrabold text-[10px]">${escapeHtml(u.appTag || 'UPI QR')}</span>
+                <h3 class="font-extrabold text-slate-900 text-sm">${escapeHtml(u.label)}</h3>
+                <img src="${qrUrl}" alt="UPI QR" class="w-44 h-44 mx-auto rounded-2xl border border-slate-200 p-2" />
+                <p class="font-mono font-extrabold text-slate-900">${escapeHtml(u.upiId)}</p>
+                <div class="flex justify-center gap-2">
+                  <button type="button" onclick="copyText('${escapeHtml(u.upiId)}', 'UPI ID copied!')" class="px-4 py-2 rounded-xl bg-slate-950 text-yellow-300 font-extrabold">Copy UPI ID</button>
+                  ${isOwner && state.upiAccounts.length > 1 ? `<button type="button" onclick="dbRemove('upiAccounts','${u.id}')" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold">Remove</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    window.openAddUpiModal = () => {
+      document.getElementById('dynamic-modal-title').textContent = 'Add UPI Payment Account';
+      document.getElementById('dynamic-modal-body').innerHTML = `
+        <form onsubmit="saveNewUpi(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold mb-1">Account Label *</label>
+            <input type="text" id="upi-lbl" required placeholder="e.g. Secondary PhonePe Business" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">UPI ID *</label>
+            <input type="text" id="upi-id-inp" required placeholder="name@okaxis" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold">Save UPI QR</button>
+        </form>
+      `;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+    };
+
+    window.saveNewUpi = async (e) => {
+      e.preventDefault();
+      const id = `UPI-${Date.now()}`;
+      await dbSave('upiAccounts', id, {
+        id,
+        label: document.getElementById('upi-lbl').value.trim(),
+        upiId: document.getElementById('upi-id-inp').value.trim(),
+        payeeName: 'Rent Scooter Auroville',
+        appTag: 'GPay / PhonePe / Paytm',
+        active: true
+      });
+      closeModal('dynamic-modal');
+      showToast('UPI account saved!');
+    };
+
+    function renderTermsPage() {
+      const waTerms = encodeURIComponent(
+        `*SCOOTER & MOTORCYCLE RENTAL — Terms & Conditions (Rent Scooter Auroville)*\n` +
+        `1. Rental Charges: Old Scooters ₹400/d | Latest Scooters ₹500/d | Premium ₹650/d | Motorcycles ₹1,000/d\n` +
+        `2. Advance Booking required during weekends/holidays.\n` +
+        `3. Refundable Security Deposit: Normal ₹1,000 | Premium ₹2,000 | Motorcycles ₹5,000.\n` +
+        `4. Valid Govt ID proof, 2 contact numbers & guesthouse details required.\n` +
+        `5. 1-Day = 12 hrs | 2-Day = 36 hrs.\n` +
+        `6. 1 helmet + minimum petrol provided.\n` +
+        `7. Free delivery & pickup within 2 km radius.\n` +
+        `10. Valid Driving Licence & Helmet mandatory (No drunk driving / No triple riding).\n` +
+        `11. Do not transport alcohol from Pondicherry into Tamil Nadu.\n` +
+        `Contact: 90032 48591`
+      );
+
+      return `
+        <div class="p-4 space-y-3.5 text-xs">
+          <div class="bg-slate-950 text-white p-4 rounded-3xl border border-yellow-400/40 flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-yellow-300">SCOOTER & MOTORCYCLE RENTAL</h2>
+              <p class="text-[11px] text-slate-300">Terms & Conditions • Rent Scooter Auroville</p>
+            </div>
+            <a href="https://wa.me/?text=${waTerms}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-yellow-400 text-slate-950 font-extrabold text-[11px] shrink-0">
+              Share
+            </a>
+          </div>
+
+          <div class="bg-white p-4 rounded-3xl border border-slate-200 space-y-4 text-slate-800 leading-relaxed">
+            <div>
+              <h3 class="font-extrabold text-slate-950 text-xs mb-1">1. Rental Charges</h3>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>Normal Old model Scooters – <b>₹400/day</b></li>
+                <li>Latest Model Scooters – <b>₹500/day</b></li>
+                <li>Premium Scooters – <b>₹650/day</b></li>
+                <li>Motorcycles / Super Bikes – <b>₹1,000/day</b></li>
+              </ul>
+              <p class="mt-1 text-[11px] text-slate-600">Special Rates: Rental charges are negotiable and may be reduced for bookings of multiple days.</p>
+            </div>
+
+            <div>
+              <h3 class="font-extrabold text-slate-950 text-xs mb-1">2. Advance Booking</h3>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>During weekends, long weekends and festival seasons, advance booking is mandatory.</li>
+                <li>A small advance payment must be made to confirm and reserve your vehicle.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-extrabold text-slate-950 text-xs mb-1">3. Security Deposit</h3>
+              <p class="mb-1">A refundable security deposit is required for every rented vehicle:</p>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>Normal Scooters: <b>₹1,000</b></li>
+                <li>Premium Scooters: <b>₹2,000</b></li>
+                <li>Motorcycles / Super Bikes: <b>₹5,000</b></li>
+              </ul>
+              <p class="mt-1 text-[11px] text-slate-600">Security deposits may be negotiable depending on the booking. The rental charges will be deducted from the security deposit, and the remaining balance will be refunded when the vehicle is returned, subject to any applicable deductions for damage or other outstanding charges.</p>
+            </div>
+
+            <div>
+              <h3 class="font-extrabold text-slate-950 text-xs mb-1">4. Required Documents & Customer Details</h3>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>A soft copy or photograph of any one valid government-issued ID proof showing your current address.</li>
+                <li>A minimum of two contact numbers.</li>
+                <li>Your guesthouse/hotel name and location.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-extrabold text-slate-950 text-xs mb-1">5. Rental Duration & Timings</h3>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>One-Day Booking: Maximum usage of 12 hours.</li>
+                <li>Two-Day Booking: First day 12 Hours and second day 24 hours (36 hours).</li>
+              </ul>
+              <p class="mt-1 text-[11px] text-slate-600">Please adhere to the agreed rental period. Additional charges may apply for late returns.</p>
+            </div>
+
+            <div>
+              <h3 class="font-extrabold text-slate-950 text-xs mb-1">6. Fuel & Helmet</h3>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>One helmet will be provided with every scooter.</li>
+                <li>Each scooter will be provided with minimum of petrol.</li>
+                <li>Customers must refill the fuel required for their usage.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-extrabold text-slate-950 text-xs mb-1">7. Free Delivery & Pickup</h3>
+              <p>We provide complimentary vehicle delivery and pickup services within a 2 km radius of our rental location.</p>
+            </div>
+
+            <div>
+              <h3 class="font-extrabold text-slate-950 text-xs mb-1">8. Vehicle Responsibility & Maintenance</h3>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>We are responsible for resolving any internal mechanical issues that are not caused by customer negligence or misuse.</li>
+                <li>In case of a puncture (flat tyre), tyre damage or any physical damage caused during the rental period, the customer will be responsible for the repair or replacement costs.</li>
+                <li>Customers are responsible for the vehicle throughout the entire rental period.</li>
+                <li>Please check the vehicle's condition before taking delivery and report any existing damage immediately.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-extrabold text-slate-950 text-xs mb-1">9. Vehicle Documents</h3>
+              <p>All vehicle documents will be kept under the vehicle seat. If physical copies are unavailable, we will provide soft copies of the required documents.</p>
+            </div>
+
+            <div>
+              <h3 class="font-extrabold text-slate-950 text-xs mb-1">10. Traffic Rules & Safety Guidelines</h3>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>Drivers must have a valid driving licence; without licence driving the scooter will be ₹10,000 penalty.</li>
+                <li>No Drunk Driving: Driving while or after consuming alcohol is strictly prohibited.</li>
+                <li>No Triple Riding: Carrying more than two people on a scooter or motorcycle is strictly prohibited (fine of ₹3,000 or applicable penalties).</li>
+                <li>Helmet Is Mandatory: Always wear a helmet while riding.</li>
+                <li>Customers must follow all applicable traffic rules and regulations.</li>
+              </ul>
+            </div>
+
+            <div class="bg-rose-50 border border-rose-200 p-3 rounded-2xl">
+              <h3 class="font-extrabold text-rose-900 text-xs mb-1">11. Important Note – Alcohol Transportation</h3>
+              <p class="text-[11px] text-rose-800">Please avoid transporting alcohol purchased from Pondicherry's White Town / French Town into Tamil Nadu. As Tamil Nadu has separate liquor regulations, transporting alcohol across the state border may result in confiscation and legal penalties.</p>
+            </div>
+
+            <div>
+              <h3 class="font-extrabold text-slate-950 text-xs mb-1">12. General Terms</h3>
+              <p>By renting a scooter or motorcycle from us, customers agree to follow all the above terms and conditions. We appreciate your cooperation and wish you a safe and pleasant ride! Thank you for choosing our rental service!</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBillingPage() {
+      let totalBilled = 0;
+      let totalCollected = 0;
+      let totalDue = 0;
+      let totalDeposits = 0;
+      state.bookings.forEach(b => {
+        const t = calcBookingTotals(b);
+        totalBilled += t.grandTotal;
+        totalCollected += t.paid;
+        totalDue += t.balanceDue;
+        if (b.status !== 'Return') totalDeposits += Number(b.deposit || 0);
+      });
+
+      return `
+        <div class="p-4 space-y-3.5 text-xs">
+          <h2 class="text-base font-extrabold text-slate-900">Billing & Revenue Ledger</h2>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-slate-950 text-white p-3.5 rounded-2xl">
+              <span class="text-[10px] text-slate-400 block">Total Billed</span>
+              <span class="text-base font-extrabold text-yellow-300">₹${totalBilled.toLocaleString('en-IN')}</span>
+            </div>
+            <div class="bg-emerald-600 text-white p-3.5 rounded-2xl">
+              <span class="text-[10px] text-emerald-100 block">Collected</span>
+              <span class="text-base font-extrabold">₹${totalCollected.toLocaleString('en-IN')}</span>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+              <span class="text-[10px] text-slate-500 block">Balance Due</span>
+              <span class="text-base font-extrabold text-rose-600">₹${totalDue.toLocaleString('en-IN')}</span>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+              <span class="text-[10px] text-slate-500 block">Active Deposits Held</span>
+              <span class="text-base font-extrabold text-slate-900">₹${totalDeposits.toLocaleString('en-IN')}</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            ${state.bookings.map(b => {
+              const t = calcBookingTotals(b);
+              return `
+                <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between">
+                  <div>
+                    <h3 class="font-extrabold text-slate-900">#${b.id} — ${escapeHtml(b.customerName)}</h3>
+                    <p class="text-[11px] text-slate-500">Total ₹${t.grandTotal} • Paid ₹${t.paid} • Deposit ₹${b.deposit || 0}</p>
+                  </div>
+                  <span class="font-extrabold ${t.balanceDue > 0 ? 'text-rose-600' : 'text-emerald-700'}">
+                    ${t.balanceDue > 0 ? 'Due ₹' + t.balanceDue : 'Settled'}
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderServicingPage() {
+      return `
+        <div class="p-4 space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-slate-900">Servicing & Oil Change Records</h2>
+            <button type="button" onclick="openAddServiceModal()" class="px-3 py-1.5 rounded-xl bg-slate-950 text-yellow-300 font-extrabold">+ Log Service</button>
+          </div>
+          <div class="space-y-2">
+            ${state.fleet.slice(0, 15).map(v => {
+              const last = (v.serviceHistory || [])[0];
+              return `
+                <div class="bg-white p-3 rounded-2xl border border-slate-200">
+                  <div class="flex items-center justify-between">
+                    <h3 class="font-extrabold text-slate-900">${escapeHtml(v.name)} <span class="font-mono text-[10px] text-slate-500">(${escapeHtml(v.plate)})</span></h3>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Odo: ${v.odometer} km</span>
+                  </div>
+                  ${last ? `<p class="text-[11px] text-slate-600 mt-1">${escapeHtml(last.type)} • ${last.date} (₹${last.cost})</p>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.openAddServiceModal = () => {
+      document.getElementById('dynamic-modal-title').textContent = 'Log Scooter Service';
+      document.getElementById('dynamic-modal-body').innerHTML = `
+        <form onsubmit="saveServiceLog(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold mb-1">Select Scooter *</label>
+            <select id="srv-vid" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold">
+              ${state.fleet.map(v => `<option value="${v.id}">${escapeHtml(v.name)} (${escapeHtml(v.plate)})</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Service Type *</label>
+            <input type="text" id="srv-type" required value="Engine Oil Change & Brake Check" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold mb-1">Odometer (km)</label>
+              <input type="number" id="srv-odo" value="5500" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Cost (₹)</label>
+              <input type="number" id="srv-cost" value="450" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold">Save Service Record</button>
+        </form>
+      `;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+    };
+
+    window.saveServiceLog = async (e) => {
+      e.preventDefault();
+      const vid = document.getElementById('srv-vid').value;
+      const v = state.fleet.find(x => x.id === vid);
+      if (!v) return;
+      const rec = {
+        id: `SRV-${Date.now()}`,
+        date: new Date().toISOString().slice(0, 10),
+        type: document.getElementById('srv-type').value.trim(),
+        odometer: Number(document.getElementById('srv-odo').value || v.odometer),
+        cost: Number(document.getElementById('srv-cost').value || 0),
+        notes: ''
+      };
+      await dbSave('fleet', v.id, {
+        ...v,
+        odometer: rec.odometer,
+        serviceHistory: [rec, ...(v.serviceHistory || [])]
+      });
+      closeModal('dynamic-modal');
+      showToast('Service record logged!');
+    };
+
+    function renderOwnerDocsPage() {
+      return `
+        <div class="p-4 space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-slate-900">Owner Documents Vault</h2>
+            <button type="button" onclick="openAddOwnerDocModal()" class="px-3 py-1.5 rounded-xl bg-slate-950 text-yellow-300 font-extrabold">+ Add Doc</button>
+          </div>
+          <div class="space-y-2">
+            ${state.ownerDocs.map(d => `
+              <div class="bg-white p-3.5 rounded-2xl border border-slate-200 flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800">${escapeHtml(d.category)}</span>
+                  <h3 class="font-extrabold text-slate-900 mt-1">${escapeHtml(d.title)}</h3>
+                  <p class="text-[11px] text-slate-500">No: ${escapeHtml(d.docNumber)} • Exp: ${d.expiryDate}</p>
+                </div>
+                <button type="button" onclick="dbRemove('ownerDocs','${d.id}')" class="text-rose-600 font-bold">Delete</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.openAddOwnerDocModal = () => {
+      document.getElementById('dynamic-modal-title').textContent = 'Add Private Owner Document';
+      document.getElementById('dynamic-modal-body').innerHTML = `
+        <form onsubmit="saveOwnerDoc(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold mb-1">Document Title *</label>
+            <input type="text" id="od-title" required placeholder="e.g. GST / Trade License" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold mb-1">Document Number</label>
+              <input type="text" id="od-num" placeholder="Ref No." class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Expiry Date</label>
+              <input type="date" id="od-exp" value="2029-12-31" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold">Save Document</button>
+        </form>
+      `;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+    };
+
+    window.saveOwnerDoc = async (e) => {
+      e.preventDefault();
+      const id = `DOC-${Date.now()}`;
+      await dbSave('ownerDocs', id, {
+        id,
+        title: document.getElementById('od-title').value.trim(),
+        category: 'Business Permit',
+        docNumber: document.getElementById('od-num').value.trim(),
+        expiryDate: document.getElementById('od-exp').value
+      });
+      closeModal('dynamic-modal');
+      showToast('Owner document saved!');
+    };
+
+    function renderAutoSyncPage() {
+      return `
+        <div class="p-4 space-y-3.5 text-xs">
+          <h2 class="text-base font-extrabold text-slate-900">Daily Email Auto-Sync & Backup</h2>
+          <form onsubmit="saveSyncSettings(event)" class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3">
+            <div>
+              <label class="block font-bold mb-1">Owner Report Email *</label>
+              <input type="email" id="sync-email" required value="${escapeHtml(state.syncSettings.email)}" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Daily Auto-Sync Time</label>
+              <input type="time" id="sync-time" value="${state.syncSettings.syncTime || '21:00'}" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold">Save Auto-Sync Settings</button>
+          </form>
+
+          <button type="button" onclick="downloadJsonBackup()" class="w-full py-3 rounded-2xl bg-slate-950 text-yellow-300 font-extrabold">
+            Download Full JSON Backup Now
+          </button>
+        </div>
+      `;
+    }
+
+    window.saveSyncSettings = async (e) => {
+      e.preventDefault();
+      await dbSave('syncSettings', 'main-sync', {
+        ...state.syncSettings,
+        email: document.getElementById('sync-email').value.trim(),
+        syncTime: document.getElementById('sync-time').value
+      });
+      showToast('Auto-Sync settings saved!');
+    };
+
+    window.downloadJsonBackup = () => {
+      const dataStr = JSON.stringify({
+        fleet: state.fleet,
+        bookings: state.bookings,
+        bookingRequests: state.bookingRequests,
+        reminders: state.reminders,
+        upiAccounts: state.upiAccounts,
+        ownerDocs: state.ownerDocs,
+        staffList: state.staffList
+      }, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rent-scooter-auroville-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('JSON backup downloaded!');
+    };
+
+    function renderStaffPage() {
+      const isOwner = state.role === 'owner';
+      return `
+        <div class="p-4 space-y-3.5 text-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-slate-900">Staff & PIN Security</h2>
+            ${isOwner ? `<button type="button" onclick="openAddStaffModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold">+ Add Staff</button>` : ''}
+          </div>
+
+          ${isOwner ? `
+            <form onsubmit="saveRolePins(event)" class="bg-slate-950 text-white p-4 rounded-2xl border border-yellow-400/40 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-extrabold text-yellow-300 text-xs">Private Mode Security PINs</h3>
+                  <p class="text-[11px] text-slate-300">Customer Mode is always public default; Owner & Staff require PIN</p>
+                </div>
+                <i data-lucide="lock" class="w-4 h-4 text-yellow-400"></i>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-300 mb-1">Owner 4-Digit PIN *</label>
+                  <input type="text" id="pin-owner-inp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required value="${escapeHtml(state.syncSettings?.ownerPin || '1234')}" class="w-full rounded-xl bg-white text-slate-950 px-3 py-2 font-mono font-extrabold text-center tracking-widest" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-300 mb-1">Staff 4-Digit PIN *</label>
+                  <input type="text" id="pin-staff-inp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required value="${escapeHtml(state.syncSettings?.staffPin || '5678')}" class="w-full rounded-xl bg-white text-slate-950 px-3 py-2 font-mono font-extrabold text-center tracking-widest" />
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold">Update Security PINs</button>
+            </form>
+          ` : ''}
+
+          <div class="space-y-2">
+            ${state.staffList.map(st => `
+              <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between">
+                <div>
+                  <h3 class="font-extrabold text-slate-900">${escapeHtml(st.name)}</h3>
+                  <p class="text-slate-500">${escapeHtml(st.role)} • ${escapeHtml(st.phone)}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${isOwner ? `<button type="button" onclick="dbRemove('staffList','${st.id}')" class="text-red-600 font-bold">Remove</button>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.saveRolePins = async (e) => {
+      e.preventDefault();
+      if (state.role !== 'owner') return showToast('Owner access only');
+      const ownerPin = (document.getElementById('pin-owner-inp')?.value || '').trim();
+      const staffPin = (document.getElementById('pin-staff-inp')?.value || '').trim();
+      if (!/^\d{4}$/.test(ownerPin) || !/^\d{4}$/.test(staffPin)) {
+        return showToast('Both PINs must be 4 digits');
+      }
+      await dbSave('syncSettings', 'main-sync', { ...state.syncSettings, ownerPin, staffPin });
+      showToast('Owner & Staff PINs updated!');
+    };
+
+    window.openAddStaffModal = () => {
+      document.getElementById('dynamic-modal-title').textContent = 'Add Staff Member';
+      document.getElementById('dynamic-modal-body').innerHTML = `
+        <form onsubmit="saveNewStaff(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold mb-1">Staff Name *</label>
+            <input type="text" id="st-name" required pattern="[A-Za-z]+(\s+[A-Za-z]+)*" title="Only alphabets (A-Z) are allowed" oninput="this.value = sanitizeNameValue(this.value)" placeholder="Full Name (A–Z only)" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Mobile Number *</label>
+            <input type="tel" id="st-phone" inputmode="tel" required maxlength="16" pattern="^\+?[0-9]{7,15}$" title="Numbers only, optionally starting with + for country code" oninput="this.value = sanitizePhoneValue(this.value)" placeholder="+91 9840123456" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold">Add Staff</button>
+        </form>
+      `;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+    };
+
+    window.saveNewStaff = async (e) => {
+      e.preventDefault();
+      const cleanName = sanitizeNameValue(document.getElementById('st-name').value).trim();
+      const cleanPhone = sanitizePhoneValue(document.getElementById('st-phone').value).trim();
+      if (!isValidAlphaName(cleanName)) {
+        return showToast('Staff name must contain alphabets only');
+      }
+      if (!isValidPhoneNumber(cleanPhone)) {
+        return showToast('Enter a valid mobile number (digits & optional + country code)');
+      }
+
+      const id = `ST-${Date.now()}`;
+      await dbSave('staffList', id, {
+        id,
+        name: cleanName,
+        role: 'Staff',
+        phone: cleanPhone,
+        active: true
+      });
+      closeModal('dynamic-modal');
+      showToast('Staff member added!');
+    };
+
+    // =========================================================================
+    // 17. INITIALIZATION & URL HASH ROUTING
+    // =========================================================================
+    function checkUrlHashForExtension() {
+      state.role = 'customer';
+      if (window.location.hash.startsWith('#bulk-book')) {
+        state.isExternalCustomerLink = true;
+        state.activePage = 'customerportal';
+        state.customerPortalTab = 'bulk';
+        state.navHistory = ['home', 'customerportal'];
+        return;
+      }
+      const match = window.location.hash.match(/#extend=([A-Za-z0-9\-]+)/);
+      if (match && match[1]) {
+        state.isExternalCustomerLink = true;
+        state.customerExtBookingId = match[1];
+        state.customerExtQuery = match[1];
+        state.activePage = 'customerportal';
+        state.customerPortalTab = 'extend';
+        state.navHistory = ['home', 'customerportal'];
+        return;
+      }
+      state.activePage = 'home';
+      state.navHistory = ['home'];
+    }
+
+    window.addEventListener('click', (e) => {
+      if (!e.target.closest('#role-pill') && !e.target.closest('#role-dropdown')) {
+        document.getElementById('role-dropdown')?.classList.add('hidden');
+      }
+      if (!e.target.closest('[onclick="toggleThemeDropdown()"]') && !e.target.closest('#theme-dropdown')) {
+        document.getElementById('theme-dropdown')?.classList.add('hidden');
+      }
+      if (!e.target.closest('.gh-selector-wrap')) {
+        document.getElementById('cb-gh-dropdown')?.classList.add('hidden');
+        document.getElementById('bf-gh-dropdown')?.classList.add('hidden');
+      }
+    });
+
+    window.onload = async () => {
+      ['booking-modal', 'camera-modal', 'dynamic-modal'].forEach(closeModal);
+      loadLocalCache();
+      loadCustomerDraftSession();
+      applyThemeColor(state.themeColor);
+      checkUrlHashForExtension();
+      renderApp();
+      await initFirebase();
+    };
+  </script>
+</body>
+</html>
