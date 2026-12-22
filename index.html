@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Rent Scooter Auroville — Scooter Rental & Bulk Fleet Manager</title>
+  <title>Rent Scooter Auroville — Scooters at Your Door Step</title>
+  <meta name="description" content="Rent scooters and bikes in Auroville and Pondicherry with doorstep delivery. Easy solo and group booking, quick WhatsApp confirmation, and affordable daily rates." />
+  <meta name="google-site-verification" content="ouqcjJrvFQE-Rw1fTBSlvVLW2dkBax0MyzXtKwrOOYE" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -90,7 +92,7 @@
     <header id="app-header" class="sticky top-0 z-30 bg-slate-950 text-white border-b border-yellow-400/30 px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <!-- Global Back Button (Visible on all subpages) -->
-        <button id="header-back-btn" type="button" onclick="goBack()" title="Go Back" class="hidden p-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold transition active:scale-95 shrink-0">
+        <button id="header-back-btn" data-testid="header-back-btn" type="button" onclick="goBack()" title="Go Back" class="hidden p-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold transition active:scale-95 shrink-0">
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
         </button>
 
@@ -149,22 +151,22 @@
 
         <!-- Role Switcher Pill (Customer Default + PIN-Protected Owner/Staff) -->
         <div class="relative">
-          <button type="button" onclick="handleRolePillClick()" id="role-pill" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-yellow-400 text-slate-950 text-xs font-extrabold shadow-xs">
+          <button type="button" data-testid="role-pill" onclick="handleRolePillClick()" id="role-pill" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-yellow-400 text-slate-950 text-xs font-extrabold shadow-xs">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-slate-900"></i>
             <span id="role-pill-text">Customer</span>
             <i id="role-pill-chevron" data-lucide="chevron-down" class="w-3 h-3 opacity-80"></i>
           </button>
           <div id="role-dropdown" class="hidden absolute right-0 mt-1.5 w-52 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs text-slate-900">
             <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Select Access Mode</div>
-            <button type="button" onclick="setRole('customer')" class="w-full text-left px-3 py-2 hover:bg-yellow-50 flex items-center justify-between font-semibold text-slate-800">
+            <button type="button" data-testid="role-opt-customer" onclick="setRole('customer')" class="w-full text-left px-3 py-2 hover:bg-yellow-50 flex items-center justify-between font-semibold text-slate-800">
               <span>Customer Portal</span>
               <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Public</span>
             </button>
-            <button type="button" onclick="setRole('staff')" class="w-full text-left px-3 py-2 hover:bg-yellow-50 flex items-center justify-between font-semibold text-slate-800">
+            <button type="button" data-testid="role-opt-staff" onclick="setRole('staff')" class="w-full text-left px-3 py-2 hover:bg-yellow-50 flex items-center justify-between font-semibold text-slate-800">
               <span class="flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 text-amber-600"></i> Staff Access</span>
               <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">PIN</span>
             </button>
-            <button type="button" onclick="setRole('owner')" class="w-full text-left px-3 py-2 hover:bg-yellow-50 flex items-center justify-between font-semibold text-slate-800">
+            <button type="button" data-testid="role-opt-owner" onclick="setRole('owner')" class="w-full text-left px-3 py-2 hover:bg-yellow-50 flex items-center justify-between font-semibold text-slate-800">
               <span class="flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 text-rose-600"></i> Founder / Owner</span>
               <span class="text-[10px] px-1.5 py-0.5 rounded bg-yellow-300 text-slate-950 font-bold">PIN</span>
             </button>
@@ -186,7 +188,7 @@
     <main id="main-content" class="flex-1 overflow-y-auto"></main>
 
     <!-- Floating Action Button (New Booking / Quick Add) -->
-    <button id="fab-btn" type="button" onclick="openBookingModal()" class="fixed bottom-20 right-4 sm:right-[calc(50%-210px)] z-30 flex items-center gap-2 px-4 py-3 rounded-full bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-xs shadow-lg shadow-slate-950/25 border border-yellow-500 transition active:scale-95">
+    <button id="fab-btn" data-testid="fab-new-booking" type="button" onclick="openBookingModal()" class="fixed bottom-20 right-4 sm:right-[calc(50%-210px)] z-30 flex items-center gap-2 px-4 py-3 rounded-full bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-xs shadow-lg shadow-slate-950/25 border border-yellow-500 transition active:scale-95">
       <i data-lucide="plus" class="w-4 h-4"></i>
       <span>New Booking</span>
     </button>
@@ -195,9 +197,9 @@
     <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5 grid grid-cols-5 gap-1"></nav>
 
     <!-- Toast Notification Banner -->
-    <div id="toast-box" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 max-w-[90vw]">
+    <div id="toast-box" data-testid="toast-box" role="status" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 max-w-[90vw]">
       <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-      <span id="toast-text" class="truncate">Saved</span>
+      <span id="toast-text" data-testid="toast-text" class="truncate">Saved</span>
     </div>
   </div>
 
@@ -238,15 +240,18 @@
         </div>
 
         <!-- Date & Timing Dropdown Calendar -->
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Booking Date & Time *</label>
-            <input type="datetime-local" id="bf-start" required onchange="recalcBookingPreview()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs focus:border-indigo-500 outline-none" />
+        <div class="space-y-1.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Booking Date & Time *</label>
+              <input type="datetime-local" id="bf-start" data-testid="bf-start" required onchange="onBookingFormDateChange()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs focus:border-indigo-500 outline-none" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Return Date & Time *</label>
+              <input type="datetime-local" id="bf-return" data-testid="bf-return" required onchange="onBookingFormDateChange()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs focus:border-indigo-500 outline-none" />
+            </div>
           </div>
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Return Date & Time *</label>
-            <input type="datetime-local" id="bf-return" required onchange="recalcBookingPreview()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs focus:border-indigo-500 outline-none" />
-          </div>
+          <p id="bf-date-error" data-testid="bf-date-error" class="hidden text-[11px] font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2.5 py-1.5 rounded-xl">Return date &amp; time must be after pickup date &amp; time.</p>
         </div>
 
         <!-- Mobile-Friendly Guest House Dropdown Selector -->
@@ -276,16 +281,22 @@
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block font-bold text-slate-700 mb-1">Customer Name *</label>
-            <input type="text" id="bf-cust-name" required pattern="[A-Za-z]+(\s+[A-Za-z]+)*" title="Only alphabets (A-Z) are allowed" oninput="this.value = sanitizeNameValue(this.value)" placeholder="Full name (A–Z only)" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-indigo-500 outline-none" />
+            <input type="text" id="bf-cust-name" data-testid="bf-cust-name" required pattern="[A-Za-z]+(\s+[A-Za-z]+)*" title="Only alphabets (A-Z) are allowed" oninput="this.value = sanitizeNameValue(this.value)" onblur="this.value = this.value.trim()" placeholder="Full name (A–Z only)" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-indigo-500 outline-none" />
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">Customer Mobile *</label>
-            <input type="tel" id="bf-cust-phone" inputmode="tel" required maxlength="16" pattern="^\+?[0-9]{7,15}$" title="Numbers only, optionally starting with + for country code" oninput="this.value = sanitizePhoneValue(this.value)" placeholder="+91 9840123456" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-indigo-500 outline-none" />
+            <input type="tel" id="bf-cust-phone" data-testid="bf-cust-phone" inputmode="tel" required maxlength="16" pattern="^\+?[0-9]{7,15}$" title="Numbers only, optionally starting with + for country code" oninput="this.value = sanitizePhoneValue(this.value)" placeholder="+919840123456" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-indigo-500 outline-none" />
           </div>
         </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Customer Email (for Booking Card)</label>
-          <input type="email" id="bf-cust-email" placeholder="customer@email.com (optional)" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-indigo-500 outline-none" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Alt. Mobile (Optional)</label>
+            <input type="tel" id="bf-cust-alt-phone" data-testid="bf-cust-alt-phone" inputmode="tel" maxlength="16" pattern="^\+?[0-9]{7,15}$" title="Numbers only, optionally starting with + for country code" oninput="this.value = sanitizePhoneValue(this.value)" placeholder="+919876543210" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-indigo-500 outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Customer Email (Optional)</label>
+            <input type="email" id="bf-cust-email" data-testid="bf-cust-email" placeholder="customer@email.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-indigo-500 outline-none" />
+          </div>
         </div>
 
         <!-- SEPARATE BILLING LINES FOR DIFFERENT RATE SCOOTERS -->
@@ -307,7 +318,7 @@
           <h3 class="font-extrabold text-slate-900 text-xs">Billing, Deposit & Extra Charges (₹)</h3>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Security Deposit (₹)</label>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Deposit (₹1,000 each, excl. rent)</label>
               <input type="number" id="bf-deposit" value="1000" min="0" oninput="recalcBookingPreview()" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5" />
             </div>
             <div>
@@ -333,7 +344,7 @@
           </div>
 
           <!-- Live Bill Summary Bar -->
-          <div id="bf-live-summary" class="mt-2 p-2.5 rounded-xl bg-slate-900 text-white flex items-center justify-between text-[11px]"></div>
+          <div id="bf-live-summary" data-testid="bf-live-summary" class="mt-2 p-2.5 rounded-xl bg-slate-900 text-white space-y-1 text-[11px]"></div>
         </div>
 
         <!-- Vehicle Photo / Video Attachment Menu -->
@@ -380,7 +391,7 @@
           <div id="bf-id-media-list" class="flex gap-2 overflow-x-auto py-1"></div>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-2xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-yellow-500/25">
+        <button type="submit" id="bf-submit-btn" data-testid="bf-submit-btn" class="w-full py-3 rounded-2xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-yellow-500/25 disabled:opacity-40">
           Save Booking & Send Card
         </button>
       </form>
@@ -470,23 +481,61 @@
       'Service Required': { bg: 'bg-red-100',     text: 'text-red-800',     border: 'border-red-200',     banner: 'bg-red-600 text-white',     hex: '#dc2626' }
     };
 
-    const GUEST_HOUSES = [
+    const DEFAULT_GUEST_HOUSES = [
       'Villa Shanti (White Town, Puducherry)',
       'La Villa (Rue Surcouf, White Town)',
       'Palais de Mahe (Bussy Street, Puducherry)',
       'Promenade Hotel (Goubert Ave, Beach Rd)',
       'Gratitude Heritage (Rue Romain Rolland)',
       'Villa Helena (Rue Suffren, White Town)',
-      'Auroville Guest House (Auroville Main Rd)',
-      'Tanto Far Beach Retreat (Auroville)',
-      'Serenity Beach Guest House (Kottakuppam)',
-      'Ananda Inn (SV Patel Salai, Puducherry)',
-      'Dumas Guest House (Rue Dumas, White Town)',
+      'Dumas Guest House (36, Dumas St, White Town)',
+      'Le Clarisse Guest House (31, Dumas St, White Town)',
+      '1521 Guest house (1, Dumas St, Puducherry)',
+      'Sea Side Guest House (14, Goubert Ave, Puducherry)',
+      'White Villa Guest House Pondicherry (Gingee Salai, White Town)',
+      'RVS Chalet, White Town (Rue Kamatchi Amman Koil St)',
+      'Seaa Breeze- White Town (95, SV Patel Salai)',
+      'The Bull Boutique Hotel (25, Vysial St, White Town)',
+      'HOTEL DE LUX SPLENDID (Rue Debassyns De Richemont, White Town)',
+      'Galaxy inn homestay Whitetown (Mullah St / Bussy St Corner)',
       'Casa Blanca (White Town, Puducherry)',
       'Le Dupleix (Rue de la Caserne, White Town)',
-      'Sharnga Guest House (Auroville)',
+      'Ananda Inn (SV Patel Salai, Puducherry)',
+      'La Ruelle Guest House (36, H.M. Kassim Salai, Puducherry)',
+      'L\'Ocean Guest House (170, H.M. Kassim Salai, MG Road Area)',
+      'PP White Town Rooms (49, Canteen St, Heritage Town)',
+      'Rebel De Pondicherry (60, Perumal Koil St, Heritage Town)',
+      'Pink Guest House (opp. Mission St, Heritage Town)',
+      'Heritage guest house (3, Sri Aurobindo St, Heritage Town)',
+      'ELF Guest house (213, SV Patel Salai, Heritage Town)',
+      'Mouni Guest House (5, Zamindar Gardens Rd, Ponnaiyapet)',
+      'VH Home StaY (30, St Theresa St, MG Road Area)',
+      'Pondicherry Bus Stand / Railway Station',
+      'Auroville Guest House (Auroville Main Rd)',
       'Auroville Visitors Centre / Matrimandir',
-      'Pondicherry Bus Stand / Railway Station'
+      'Auroville Center GH (Center Field, Irumbai, Auroville)',
+      'Atithi Griha Guest House, Bharati Nivas (Auroville)',
+      'Abundance Guest House - Auroville (Douceur, Kuilapalayam)',
+      'Goodness Guest House (Visitor\'s Centre, Auroville Rd)',
+      'Sincerity Guest House (Irumbai, Auroville)',
+      'Sky Blue guest House (Auroville Rd, Edayanchavadi)',
+      'BoomiValar Guest House (Auroville Rd, Bommayapalayam)',
+      'BOOMERANG COMMUNITY (New Creation Field, Kuilapalayam)',
+      'YAZH HOME STAY AUROVILLE (Old Auroville Rd, Kuilapalayam)',
+      'Nila Homestay Auroville (Kuilapalayam Main Rd)',
+      'Sita Nivas Homestay (Aspiration Community, Auroville)',
+      'Isai Ambalam Guest House (Isai Ambalam St, Auroville)',
+      'Harmony Guest House (Mother Garden St, Kottakarai Rd, Auroville)',
+      'Sharnga Guest House (Auroville)',
+      'Tanto Far Beach Retreat (Auroville)',
+      'Serenity Beach Guest House (Kottakuppam)',
+      'Family Tree Guest House (Kottakuppam)',
+      'MRS Guest House (Mettu St, Chinna Mudaliarchavadi)',
+      'Mukti guest house (SH 49, Kottakuppam)',
+      'VRS GUEST HOUSE (Chinna Kottakuppam)',
+      'AP Guest House (44, ECR Main Rd, Chinna Mudaliarchavadi)',
+      'Auro Ghar Guest house (Kottakuppam)',
+      'AURO BEACH STAYS (4, Auroville Rd, Periyamudaliyarchavady)'
     ];
 
     const PAGE_TITLES = {
@@ -501,7 +550,7 @@
       billing: 'Billing & Revenue',
       servicing: 'Servicing Records',
       ownerdocs: 'Owner Documents',
-      autosync: 'Daily Auto-Sync',
+      autosync: 'Backup & Email Settings',
       staff: 'Staff & PIN Security'
     };
 
@@ -660,13 +709,14 @@
       upiAccounts: [],
       ownerDocs: [],
       staffList: [],
+      guestHouses: [],
       syncSettings: {
         id: 'main-sync',
-        email: 'owner@rentscooterauroville.in',
-        enabled: true,
+        email: 'rentscootersbikes@gmail.com',
+        enabled: false,
         syncTime: '21:00',
         webhookUrl: '',
-        publicAppUrl: 'https://verdant-peony-cd4987.netlify.app',
+        publicAppUrl: 'https://rent-scooter-auroville.netlify.app',
         ownerPin: '1234',
         staffPin: '5678',
         lastSynced: null,
@@ -678,21 +728,23 @@
       bookingSearch: '',
       reqFilter: 'Pending',
       fleetSearch: '',
-      reminderView: 'Today',
+      reminderView: 'All',
       reminderAudience: 'All',
       servicingSearch: '',
       servicingFilter: 'All',
       vaultSearch: '',
       billSearch: '',
+      billingFilter: 'All',
       customerPortalTab: 'bulk', // 'bulk' | 'extend'
       customerExtQuery: '',
       customerExtBookingId: '',
       bulkStartDate: addDaysISO(1, 9),
-      bulkEndDate: addDaysISO(3, 9),
+      bulkEndDate: addDaysISO(2, 21),
       bulkRateCounts: { 450: 0, 500: 0, 600: 0, 700: 0 },
       customerDraft: {
         name: '',
         phone: '',
+        altPhone: '',
         email: '',
         guestHouse: '',
         notes: ''
@@ -738,6 +790,11 @@
       return /^\+?[0-9]{7,15}$/.test(String(phone || '').trim());
     }
 
+    function getLocalDateStr(d = new Date()) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
     function addDaysISO(daysOffset, hour = 9) {
       const d = new Date();
       d.setDate(d.getDate() + daysOffset);
@@ -753,12 +810,62 @@
       return d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true });
     }
 
-    function calcRentalDays(startIso, endIso) {
-      if (!startIso || !endIso) return 1;
+    function isValidDateRange(startIso, endIso) {
+      if (!startIso || !endIso) return false;
       const s = new Date(startIso).getTime();
       const e = new Date(endIso).getTime();
-      if (isNaN(s) || isNaN(e) || e <= s) return 1;
-      return Math.max(1, Math.ceil((e - s) / (1000 * 60 * 60 * 24)));
+      return !isNaN(s) && !isNaN(e) && e > s;
+    }
+
+    const HOUR_MS = 3600000;
+    const DAY_1_MS = 12 * HOUR_MS;
+    const DAY_MS = 24 * HOUR_MS;
+
+    function calcRentalHours(startIso, endIso) {
+      if (!isValidDateRange(startIso, endIso)) return 0;
+      const diffMs = new Date(endIso).getTime() - new Date(startIso).getTime();
+      return Math.round((diffMs / HOUR_MS) * 10) / 10;
+    }
+
+    function calcRentalDays(startIso, endIso) {
+      if (!isValidDateRange(startIso, endIso)) return 0;
+      const diffMs = new Date(endIso).getTime() - new Date(startIso).getTime();
+      if (diffMs <= DAY_1_MS) return 1;
+      return 1 + Math.ceil((diffMs - DAY_1_MS) / DAY_MS);
+    }
+
+    function formatDurationLabel(startIso, endIso) {
+      if (!isValidDateRange(startIso, endIso)) return 'Invalid dates';
+      const d = calcRentalDays(startIso, endIso);
+      const h = calcRentalHours(startIso, endIso);
+      return `${d}d • ${h} hrs`;
+    }
+
+    const FIXED_DEPOSIT_PER_VEHICLE = 1000;
+
+    function calcDepositForRate() {
+      return FIXED_DEPOSIT_PER_VEHICLE;
+    }
+
+    function generateBookingId() {
+      const yr = new Date().getFullYear();
+      const prefix = `BK-${yr}-`;
+      let max = 100;
+      state.bookings.forEach(b => {
+        if (typeof b.id === 'string' && b.id.startsWith(prefix)) {
+          const n = parseInt(b.id.slice(prefix.length), 10);
+          if (!isNaN(n) && n > max) max = n;
+        }
+      });
+      return `${prefix}${max + 1}`;
+    }
+
+    function hasRoleAccess(allowedRoles) {
+      if (!allowedRoles.includes(state.role)) {
+        showToast('Access denied for current mode.');
+        return false;
+      }
+      return true;
     }
 
     // Generate daily sequential Request ID: REQ_DD_MM_NN (e.g., REQ_09_12_03)
@@ -779,7 +886,7 @@
         }
         return false;
       });
-      let maxSeq = todayRequests.length;
+      let maxSeq = 0;
       todayRequests.forEach(r => {
         if (typeof r.id === 'string' && r.id.startsWith(prefix)) {
           const num = parseInt(r.id.slice(prefix.length), 10);
@@ -824,6 +931,16 @@
 
     window.copyText = (text, label = 'Copied to clipboard!') => {
       if (!text) return showToast('Nothing to copy');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(label);
+        }).catch(() => fallbackCopyText(text, label));
+        return;
+      }
+      fallbackCopyText(text, label);
+    };
+
+    function fallbackCopyText(text, label) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -837,6 +954,100 @@
         showToast('Unable to copy');
       }
       document.body.removeChild(ta);
+    }
+
+    window.copyFromData = (el) => {
+      if (!el) return;
+      copyText(el.dataset.copy || '', el.dataset.label || 'Copied to clipboard!');
+    };
+
+    window.selectGhBtn = (el) => {
+      if (!el) return;
+      selectGhItem(el.dataset.prefix || 'cb', el.dataset.gh || '');
+    };
+
+    window.setBookingFilterBtn = (el) => {
+      if (!el) return;
+      state.bookingFilterStatus = el.dataset.status || 'All';
+      renderApp();
+    };
+
+    window.setReqFilterBtn = (el) => {
+      if (!el) return;
+      state.reqFilter = el.dataset.reqFilter || 'Pending';
+      renderApp();
+    };
+
+    window.setReminderAudienceBtn = (el) => {
+      if (!el) return;
+      state.reminderAudience = el.dataset.audience || 'All';
+      renderApp();
+    };
+
+    window.setReminderViewBtn = (el) => {
+      if (!el) return;
+      state.reminderView = el.dataset.view || 'All';
+      renderApp();
+    };
+
+    window.setBillingFilterBtn = (el) => {
+      if (!el) return;
+      state.billingFilter = el.dataset.filter || 'All';
+      renderApp();
+    };
+
+    window.setServicingFilterBtn = (el) => {
+      if (!el) return;
+      state.servicingFilter = el.dataset.filter || 'All';
+      renderApp();
+    };
+
+    window.deleteBookingRequest = async (reqId) => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
+      await dbRemove('bookingRequests', reqId);
+      showToast(`Request ${reqId} deleted`);
+    };
+
+    window.setExtSampleBtn = (el) => {
+      if (!el) return;
+      state.customerExtQuery = el.dataset.bookingId || '';
+      renderApp();
+    };
+
+    window.toggleReminderComplete = async (el) => {
+      if (!hasRoleAccess(['owner', 'staff'])) {
+        if (el) el.checked = !el.checked;
+        return;
+      }
+      const id = el?.dataset?.id;
+      const r = state.reminders.find(x => x.id === id);
+      if (!r) return;
+      await dbSave('reminders', id, { ...r, completed: !!el.checked });
+    };
+
+    window.deleteReminder = async (id) => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
+      await dbRemove('reminders', id);
+      showToast('Reminder deleted');
+    };
+
+    window.deleteUpiAccount = async (id) => {
+      if (!hasRoleAccess(['owner'])) return;
+      if (state.upiAccounts.length <= 1) return showToast('Keep at least 1 UPI account');
+      await dbRemove('upiAccounts', id);
+      showToast('UPI account removed');
+    };
+
+    window.deleteOwnerDoc = async (id) => {
+      if (!hasRoleAccess(['owner'])) return;
+      await dbRemove('ownerDocs', id);
+      showToast('Document deleted');
+    };
+
+    window.deleteStaff = async (id) => {
+      if (!hasRoleAccess(['owner'])) return;
+      await dbRemove('staffList', id);
+      showToast('Staff member removed');
     };
 
     window.closeModal = (id) => {
@@ -908,16 +1119,21 @@
       const dd = document.getElementById(`${prefix}-gh-dropdown`);
       if (!dd) return;
       const q = (query || '').trim().toLowerCase();
-      const matches = GUEST_HOUSES.filter(g => !q || g.toLowerCase().includes(q));
+      const sourceList = Array.isArray(state.guestHouses) ? state.guestHouses : [];
+      const matches = sourceList.filter(g => !q || g.toLowerCase().includes(q));
       const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent((query || 'guest house') + ' Puducherry Auroville')}`;
+      const canManage = state.role === 'owner' || state.role === 'staff';
 
       dd.innerHTML = `
-        <div class="px-3 py-1.5 bg-slate-50 flex items-center justify-between text-[10px] font-bold text-slate-500">
-          <span>Tap to select Guest House (${matches.length})</span>
-          <a href="${mapsUrl}" target="_blank" rel="noopener" class="text-indigo-600 underline">Google Maps ↗</a>
+        <div class="px-3 py-1.5 bg-slate-50 flex items-center justify-between gap-2 text-[10px] font-bold text-slate-500">
+          <span>Tap to select (${matches.length})</span>
+          <div class="flex items-center gap-2 shrink-0">
+            ${canManage ? `<button type="button" data-testid="gh-manage-btn" onclick="openGuestHouseManagerModal()" class="text-rose-600 underline font-extrabold">Manage</button>` : ''}
+            <a href="${mapsUrl}" target="_blank" rel="noopener" class="text-indigo-600 underline">Google Maps ↗</a>
+          </div>
         </div>
         ${matches.length ? matches.map(g => `
-          <button type="button" onclick="selectGhItem('${prefix}', '${escapeHtml(g)}')" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-slate-800 hover:bg-yellow-50 active:bg-yellow-100 flex items-center gap-2">
+          <button type="button" data-prefix="${escapeHtml(prefix)}" data-gh="${escapeHtml(g)}" onclick="selectGhBtn(this)" class="w-full text-left px-3 py-2.5 text-xs font-semibold text-slate-800 hover:bg-yellow-50 active:bg-yellow-100 flex items-center gap-2">
             <span class="text-amber-500">📍</span>
             <span class="truncate">${escapeHtml(g)}</span>
           </button>
@@ -928,6 +1144,69 @@
         `}
       `;
     }
+
+    window.openGuestHouseManagerModal = () => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
+      document.getElementById('cb-gh-dropdown')?.classList.add('hidden');
+      document.getElementById('bf-gh-dropdown')?.classList.add('hidden');
+      const list = Array.isArray(state.guestHouses) ? state.guestHouses : [];
+      document.getElementById('dynamic-modal-title').textContent = `Manage Guest Houses (${list.length})`;
+      document.getElementById('dynamic-modal-body').innerHTML = `
+        <div class="space-y-3 text-xs">
+          <form onsubmit="addGuestHouseItem(event)" class="flex gap-1.5">
+            <input type="text" id="gh-add-input" data-testid="gh-add-input" required placeholder="Add guest house name & area..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            <button type="submit" data-testid="gh-add-btn" class="px-3 py-2 rounded-xl bg-yellow-400 text-slate-950 font-extrabold shrink-0">+ Add</button>
+          </form>
+          <p class="text-[10px] text-slate-500">Customers can also type any unlisted stay name or tap Google Maps directly inside the dropdown.</p>
+          <div class="max-h-72 overflow-y-auto space-y-1.5 border border-slate-200 rounded-2xl p-2 bg-slate-50" data-testid="gh-manage-list">
+            ${list.length ? list.map((g, i) => `
+              <div class="flex items-center justify-between gap-2 bg-white px-2.5 py-2 rounded-xl border border-slate-200">
+                <span class="truncate text-[11px] font-semibold text-slate-800">${escapeHtml(g)}</span>
+                <button type="button" data-gh-idx="${i}" onclick="removeGuestHouseItem(Number(this.dataset.ghIdx))" class="text-rose-600 font-bold text-[10px] shrink-0 px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100">Remove</button>
+              </div>
+            `).join('') : `<p class="text-center text-slate-500 py-4 text-[11px]">Guest house list is empty.</p>`}
+          </div>
+          <button type="button" onclick="resetGuestHousesDefault()" class="w-full py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold text-[11px]">
+            Reset to Default Google Maps List (${DEFAULT_GUEST_HOUSES.length})
+          </button>
+        </div>
+      `;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    window.addGuestHouseItem = (e) => {
+      e.preventDefault();
+      if (!hasRoleAccess(['owner', 'staff'])) return;
+      const inp = document.getElementById('gh-add-input');
+      const val = (inp?.value || '').trim();
+      if (!val) return;
+      if (state.guestHouses.some(g => g.toLowerCase() === val.toLowerCase())) {
+        return showToast('Guest house already in list.');
+      }
+      state.guestHouses.unshift(val);
+      saveLocalCache();
+      showToast('Guest house added!');
+      openGuestHouseManagerModal();
+    };
+
+    window.removeGuestHouseItem = (idx) => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
+      if (idx < 0 || idx >= state.guestHouses.length) return;
+      const removed = state.guestHouses[idx];
+      state.guestHouses.splice(idx, 1);
+      saveLocalCache();
+      showToast(`Removed: ${removed}`);
+      openGuestHouseManagerModal();
+    };
+
+    window.resetGuestHousesDefault = () => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
+      state.guestHouses = [...DEFAULT_GUEST_HOUSES];
+      saveLocalCache();
+      showToast('Guest house list restored!');
+      openGuestHouseManagerModal();
+    };
 
     window.selectGhItem = (prefix, val) => {
       const inp = document.getElementById(`${prefix}-guesthouse`);
@@ -964,6 +1243,7 @@
           state.customerDraft = { ...state.customerDraft, ...parsed.customerDraft };
           state.customerDraft.name = sanitizeNameValue(state.customerDraft.name);
           state.customerDraft.phone = sanitizePhoneValue(state.customerDraft.phone);
+          state.customerDraft.altPhone = sanitizePhoneValue(state.customerDraft.altPhone || '');
         }
         if (parsed.bulkStartDate) state.bulkStartDate = parsed.bulkStartDate;
         if (parsed.bulkEndDate) state.bulkEndDate = parsed.bulkEndDate;
@@ -973,7 +1253,7 @@
 
     window.updateCustomerDraft = (field, val) => {
       if (field === 'name') val = sanitizeNameValue(val);
-      if (field === 'phone') val = sanitizePhoneValue(val);
+      if (field === 'phone' || field === 'altPhone') val = sanitizePhoneValue(val);
       state.customerDraft[field] = val;
       saveCustomerDraftSession();
     };
@@ -1027,16 +1307,16 @@
 
           <div>
             <label class="block font-bold text-slate-700 mb-1">4-Digit Security PIN *</label>
-            <input type="password" id="role-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" required autofocus placeholder="••••" class="w-full rounded-2xl border-2 border-slate-300 focus:border-slate-950 px-4 py-3 text-center font-mono text-xl font-extrabold tracking-[0.5em] outline-none" />
-            <p id="role-pin-error" class="hidden text-red-600 font-bold text-[11px] mt-1.5 text-center">Incorrect PIN. Access denied.</p>
+            <input type="password" id="role-pin-input" data-testid="role-pin-input" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autofocus placeholder="••••" class="w-full rounded-2xl border-2 border-slate-300 focus:border-slate-950 px-4 py-3 text-center font-mono text-xl font-extrabold tracking-[0.5em] outline-none" />
+            <p id="role-pin-error" data-testid="role-pin-error" class="hidden text-red-600 font-bold text-[11px] mt-1.5 text-center">Incorrect PIN. Access denied.</p>
           </div>
 
-          <button type="submit" class="w-full py-3 rounded-2xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-sm shadow-md">
+          <button type="submit" data-testid="role-pin-submit" class="w-full py-3 rounded-2xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-sm shadow-md">
             Unlock ${isOwnerTarget ? 'Owner' : 'Staff'} Dashboard
           </button>
 
           <p class="text-[10px] text-center text-slate-400">
-            Default Owner PIN: <b>1234</b> • Staff PIN: <b>5678</b> (Changeable inside Owner Settings)
+            Contact the owner if you do not have the ${isOwnerTarget ? 'Owner' : 'Staff'} PIN.
           </p>
         </form>
       `;
@@ -1156,10 +1436,11 @@
           staffRef: 'Ravi Kumar (Staff)',
           customerName: 'Arjun Mehta',
           customerPhone: '9840123456',
+          customerAltPhone: '',
           customerEmail: 'arjun.mehta@example.com',
           idProofType: 'Driving License',
           scooterLines: [
-            { vehicleId: 'VH-01', vehicleName: 'ACCESS DARK BLUE', plate: 'PY05W8743', ratePerDay: 500, days: 2 }
+            { vehicleId: 'VH-01', vehicleName: 'ACCESS DARK BLUE', plate: 'PY05W8743', ratePerDay: 500, days: 3 }
           ],
           deposit: 1000,
           paid: 1500,
@@ -1175,17 +1456,18 @@
           id: 'BK-2026-102',
           status: 'Confirm Booking',
           startDate: addDaysISO(0, 10),
-          returnDate: addDaysISO(3, 10),
+          returnDate: addDaysISO(2, 18),
           guestHouse: 'Auroville Guest House (Auroville Main Rd)',
           staffRef: 'Karthik (Delivery)',
           customerName: 'Priya Nair',
           customerPhone: '9840654321',
+          customerAltPhone: '',
           customerEmail: 'priya.nair@example.com',
           idProofType: 'Aadhaar Card',
           scooterLines: [
             { vehicleId: 'VH-13', vehicleName: 'APRILIA GREY', plate: 'PY01CR1568', ratePerDay: 600, days: 3 }
           ],
-          deposit: 2000,
+          deposit: 1000,
           paid: 2000,
           damageCost: 0,
           deliveryCost: 0,
@@ -1208,8 +1490,10 @@
           status: 'Pending',
           customerName: 'Vikramaditya & Group (10 Pax)',
           customerPhone: '9840998877',
+          customerAltPhone: '',
           customerEmail: 'vikram.group@example.com',
           totalScooters: 10,
+          deposit: 10000,
           rateBreakdown: [
             { rate: 450, qty: 4 },
             { rate: 500, qty: 4 },
@@ -1301,6 +1585,7 @@
         if (savedTheme && THEME_PALETTES[savedTheme]) state.themeColor = savedTheme;
 
         const raw = localStorage.getItem('rsa_app_data_v1');
+        const hasSavedCache = !!raw;
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.fleet) && parsed.fleet.length) state.fleet = parsed.fleet;
@@ -1309,18 +1594,27 @@
           if (Array.isArray(parsed.reminders)) state.reminders = parsed.reminders;
           if (Array.isArray(parsed.upiAccounts) && parsed.upiAccounts.length) state.upiAccounts = parsed.upiAccounts;
           if (Array.isArray(parsed.ownerDocs)) state.ownerDocs = parsed.ownerDocs;
-          if (Array.isArray(parsed.staffList) && parsed.staffList.length) state.staffList = parsed.staffList;
+          if (Array.isArray(parsed.staffList)) state.staffList = parsed.staffList;
+          if (Array.isArray(parsed.guestHouses)) state.guestHouses = parsed.guestHouses;
           if (parsed.syncSettings) state.syncSettings = { ...state.syncSettings, ...parsed.syncSettings };
         }
-      } catch (e) {}
+        if (!hasSavedCache) {
+          state.bookings = buildInitialBookings();
+          state.bookingRequests = buildInitialBookingRequests();
+          state.reminders = buildInitialReminders();
+          state.ownerDocs = buildInitialOwnerDocs();
+          state.staffList = buildInitialStaff();
+          state.guestHouses = [...DEFAULT_GUEST_HOUSES];
+        } else if (!Array.isArray(state.guestHouses) || (!raw.includes('"guestHouses"'))) {
+          state.guestHouses = [...DEFAULT_GUEST_HOUSES];
+        }
+      } catch (e) {
+        if (!state.guestHouses.length) state.guestHouses = [...DEFAULT_GUEST_HOUSES];
+      }
 
       if (!state.fleet.length) state.fleet = buildInitialFleet();
-      if (!state.bookings.length) state.bookings = buildInitialBookings();
-      if (!state.bookingRequests.length) state.bookingRequests = buildInitialBookingRequests();
-      if (!state.reminders.length) state.reminders = buildInitialReminders();
       if (!state.upiAccounts.length) state.upiAccounts = buildInitialUpiAccounts();
-      if (!state.ownerDocs.length) state.ownerDocs = buildInitialOwnerDocs();
-      if (!state.staffList.length) state.staffList = buildInitialStaff();
+      if (!Array.isArray(state.guestHouses)) state.guestHouses = [...DEFAULT_GUEST_HOUSES];
     }
 
     function saveLocalCache() {
@@ -1333,6 +1627,7 @@
           upiAccounts: state.upiAccounts,
           ownerDocs: state.ownerDocs,
           staffList: state.staffList,
+          guestHouses: state.guestHouses,
           syncSettings: state.syncSettings
         };
         localStorage.setItem('rsa_app_data_v1', JSON.stringify(payload));
@@ -1458,16 +1753,18 @@
       return { scooterTotal, extras, grandTotal, paid, balanceDue };
     }
 
-    function getAvailableVehiclesForWindow(startIso, endIso) {
+    function getAvailableVehiclesForWindow(startIso, endIso, excludeBookingId = '') {
+      if (!isValidDateRange(startIso, endIso)) return [];
       const reqStart = new Date(startIso).getTime();
       const reqEnd = new Date(endIso).getTime();
       const busyIds = new Set();
 
       state.bookings.forEach((b) => {
-        if (b.status === 'Return' || b.status === 'Service Required') return;
+        if (excludeBookingId && b.id === excludeBookingId) return;
+        if (b.status === 'Return' || b.status === 'Service Required' || b.status === 'Booking Enquiry') return;
         const bStart = new Date(b.startDate).getTime();
         const bEnd = new Date(b.returnDate).getTime();
-        const overlaps = isNaN(reqStart) || isNaN(reqEnd) || isNaN(bStart) || isNaN(bEnd)
+        const overlaps = isNaN(bStart) || isNaN(bEnd)
           ? true
           : (reqStart < bEnd && reqEnd > bStart);
         if (overlaps && Array.isArray(b.scooterLines)) {
@@ -1478,6 +1775,38 @@
       });
 
       return state.fleet.filter(v => v.status !== 'Maintenance' && !busyIds.has(v.id));
+    }
+
+    async function syncVehicleStatusesFromBookings(vehicleIds, forcedMaintenanceIds = []) {
+      const uniqueIds = Array.from(new Set(vehicleIds.filter(Boolean)));
+      const forcedSet = new Set(forcedMaintenanceIds.filter(Boolean));
+
+      for (const vid of uniqueIds) {
+        const v = state.fleet.find(x => x.id === vid);
+        if (!v) continue;
+
+        let nextStatus = v.status;
+        if (forcedSet.has(vid)) {
+          nextStatus = 'Maintenance';
+        } else {
+          const hasActiveBooking = state.bookings.some(b =>
+            b.status !== 'Return' &&
+            b.status !== 'Service Required' &&
+            b.status !== 'Booking Enquiry' &&
+            Array.isArray(b.scooterLines) &&
+            b.scooterLines.some(l => l.vehicleId === vid)
+          );
+          if (hasActiveBooking) {
+            nextStatus = 'Rented';
+          } else if (v.status !== 'Maintenance') {
+            nextStatus = 'Available';
+          }
+        }
+
+        if (nextStatus !== v.status) {
+          await dbSave('fleet', v.id, { ...v, status: nextStatus });
+        }
+      }
     }
 
     // =========================================================================
@@ -1546,12 +1875,29 @@
       const mainEl = document.getElementById('main-content');
       if (!mainEl) return;
 
-      switch (state.activePage) {
+      const customerAllowed = ['home', 'customerportal', 'vault', 'upi', 'terms'];
+      const staffRestricted = ['ownerdocs', 'autosync', 'staff'];
+      let targetPage = state.activePage;
+      if (state.role === 'customer' && !customerAllowed.includes(targetPage)) {
+        targetPage = 'home';
+        state.activePage = 'home';
+        if (subBar) subBar.classList.add('hidden');
+        if (headerBack) headerBack.classList.add('hidden');
+        if (fabBtn) fabBtn.classList.add('hidden');
+      } else if (state.role === 'staff' && staffRestricted.includes(targetPage)) {
+        targetPage = 'home';
+        state.activePage = 'home';
+        if (subBar) subBar.classList.add('hidden');
+        if (headerBack) headerBack.classList.add('hidden');
+        if (fabBtn) fabBtn.classList.add('hidden');
+      }
+
+      switch (targetPage) {
         case 'home':
           mainEl.innerHTML = renderFrontMenuPage();
           break;
         case 'bookings':
-          mainEl.innerHTML = state.role === 'customer' ? renderCustomerPortalPage() : renderBookingsPage();
+          mainEl.innerHTML = renderBookingsPage();
           break;
         case 'customerportal':
           mainEl.innerHTML = renderCustomerPortalPage();
@@ -1578,10 +1924,10 @@
           mainEl.innerHTML = renderServicingPage();
           break;
         case 'ownerdocs':
-          mainEl.innerHTML = state.role === 'owner' ? renderOwnerDocsPage() : renderFrontMenuPage();
+          mainEl.innerHTML = renderOwnerDocsPage();
           break;
         case 'autosync':
-          mainEl.innerHTML = state.role === 'owner' ? renderAutoSyncPage() : renderFrontMenuPage();
+          mainEl.innerHTML = renderAutoSyncPage();
           break;
         case 'staff':
           mainEl.innerHTML = renderStaffPage();
@@ -1715,9 +2061,9 @@
             action: "navigateTo('ownerdocs');"
           },
           {
-            title: 'Daily Email Auto-Sync',
-            sub: 'Backup JSON & configure owner daily report',
-            icon: 'mail-check',
+            title: 'Backup & Email Settings',
+            sub: 'Manual JSON backup • Auto-email paused',
+            icon: 'download',
             accent: 'bg-slate-950 text-yellow-300',
             action: "navigateTo('autosync');"
           },
@@ -1761,9 +2107,14 @@
               <div class="min-w-0">
                 <h2 class="text-lg font-extrabold text-yellow-300 leading-tight">Rent Scooter Auroville</h2>
                 <p class="text-xs font-semibold text-slate-200 mt-0.5">Scooters at your door step</p>
-                <a href="tel:9003248591" class="inline-flex items-center gap-1.5 mt-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-yellow-300 font-extrabold text-xs">
-                  <i data-lucide="phone" class="w-3.5 h-3.5"></i> 90032 48591
-                </a>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                  <a href="tel:9003248591" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-yellow-300 font-extrabold text-xs">
+                    <i data-lucide="phone" class="w-3.5 h-3.5"></i> 90032 48591
+                  </a>
+                  <a href="mailto:rentscootersbikes@gmail.com" data-testid="hero-email-link" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-[10px] truncate max-w-full">
+                    <i data-lucide="mail" class="w-3 h-3 text-yellow-300 shrink-0"></i> rentscootersbikes@gmail.com
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -1817,15 +2168,184 @@
     // =========================================================================
     // 11. BOOKINGS & INCOMING CUSTOMER REQUESTS DASHBOARD (OWNER & STAFF)
     // =========================================================================
-    function renderBookingsPage() {
-      const pendingReqs = state.bookingRequests.filter(r => r.status === 'Pending');
-      const q = (state.bookingSearch || '').toLowerCase();
+    function getBookingRequestsHtml() {
+      const filter = state.reqFilter || 'Pending';
+      const filteredReqs = state.bookingRequests.filter(r =>
+        filter === 'All' || r.status === filter
+      );
 
+      if (filteredReqs.length === 0) {
+        return `<p class="text-[11px] text-slate-500 bg-white/80 p-3 rounded-xl border border-amber-200">No ${escapeHtml(filter.toLowerCase())} self-service requests right now.</p>`;
+      }
+
+      return filteredReqs.map(req => {
+        const freeVehicles = getAvailableVehiclesForWindow(req.startDate, req.returnDate);
+        const rateSummary = (req.rateBreakdown || []).map(rb => `${rb.qty}× ₹${rb.rate}/day`).join(', ');
+        const isPayLater = req.payLater || req.paymentPreference === 'Pay Later';
+        const cleanTel = (req.customerPhone || '').replace(/\D/g, '');
+        const isPending = req.status === 'Pending';
+        const validDates = isValidDateRange(req.startDate, req.returnDate);
+        const statusBadgeClass = req.status === 'Accepted'
+          ? 'bg-emerald-100 text-emerald-800'
+          : req.status === 'Rejected'
+            ? 'bg-rose-100 text-rose-800'
+            : 'bg-amber-100 text-amber-900';
+
+        return `
+          <div class="bg-white p-3 rounded-2xl border ${isPayLater && isPending ? 'border-rose-300 ring-1 ring-rose-200' : 'border-amber-200'} shadow-2xs space-y-2" data-testid="request-card-${escapeHtml(req.id)}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full ${statusBadgeClass}">${escapeHtml(req.id)} • ${Number(req.totalScooters || 0)} Scooter(s)</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${statusBadgeClass}">${escapeHtml(req.status)}</span>
+                  ${isPayLater ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-600 text-white">PAY LATER</span>` : ''}
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-sm mt-1">${escapeHtml(req.customerName)}</h3>
+                <p class="text-[11px] text-slate-600">${escapeHtml(req.customerPhone)}${req.customerAltPhone ? ' • Alt: ' + escapeHtml(req.customerAltPhone) : ''}${req.customerEmail ? ' • ' + escapeHtml(req.customerEmail) : ''}</p>
+              </div>
+              ${isPending ? `
+                <span class="text-[10px] font-extrabold px-2 py-1 rounded-xl shrink-0 ${validDates && freeVehicles.length >= req.totalScooters ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                  ${validDates ? `${freeVehicles.length} / ${state.fleet.length} Free` : 'Invalid Dates'}
+                </span>
+              ` : ''}
+            </div>
+
+            ${isPayLater && isPending ? `
+              <div class="bg-rose-50 border border-rose-200 p-2.5 rounded-xl flex items-center justify-between gap-2 text-rose-950">
+                <div class="text-[11px]">
+                  <p class="font-extrabold text-rose-800">Pay Later Requested by Customer</p>
+                  <p class="text-[10px] text-rose-700">${escapeHtml(req.payLaterNote || 'Call customer to confirm advance payment & negotiate rates.')}</p>
+                </div>
+                ${cleanTel ? `
+                  <a href="tel:${escapeHtml(cleanTel)}" class="px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-[11px] shrink-0 flex items-center gap-1">
+                    <i data-lucide="phone" class="w-3 h-3"></i> Call
+                  </a>
+                ` : ''}
+              </div>
+            ` : ''}
+
+            <div class="bg-slate-50 p-2 rounded-xl text-[11px] space-y-1">
+              <p><b>Trip:</b> ${formatDateTime(req.startDate)} → ${formatDateTime(req.returnDate)} <span class="text-slate-500">(${formatDurationLabel(req.startDate, req.returnDate)})</span></p>
+              <p><b>Requested Tiers:</b> <span class="font-bold text-indigo-700">${escapeHtml(rateSummary || req.totalScooters + ' Scooters')}</span></p>
+              <p><b>Fixed Deposit (Excl. rent):</b> <span class="font-bold text-slate-900">₹${(Number(req.deposit ?? (Number(req.totalScooters || 0) * FIXED_DEPOSIT_PER_VEHICLE))).toLocaleString('en-IN')}</span> <span class="text-slate-500">(₹1,000 × ${Number(req.totalScooters || 0)})</span></p>
+              ${req.guestHouse ? `<p><b>Guest House:</b> ${escapeHtml(req.guestHouse)}</p>` : ''}
+              ${req.pickupDropNotes ? `<p><b>Notes:</b> ${escapeHtml(req.pickupDropNotes)}</p>` : ''}
+              ${req.bookingId ? `<p><b>Booking ID:</b> <span class="font-mono font-bold text-emerald-700">#${escapeHtml(req.bookingId)}</span></p>` : ''}
+              ${Array.isArray(req.allottedPlates) && req.allottedPlates.length ? `<p><b>Allotted Plates:</b> <span class="font-mono">${escapeHtml(req.allottedPlates.join(', '))}</span></p>` : ''}
+            </div>
+
+            ${isPending ? `
+              <div class="grid grid-cols-4 gap-1.5 pt-1">
+                <button type="button" data-req-id="${escapeHtml(req.id)}" onclick="openAllocateRequestModal(this.dataset.reqId)" class="col-span-2 py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] flex items-center justify-center gap-1">
+                  <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Allot
+                </button>
+                <button type="button" data-req-id="${escapeHtml(req.id)}" onclick="rejectBookingRequest(this.dataset.reqId)" class="py-2 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-[11px] border border-amber-200">
+                  Reject
+                </button>
+                <button type="button" data-testid="req-delete-${escapeHtml(req.id)}" data-req-id="${escapeHtml(req.id)}" onclick="deleteBookingRequest(this.dataset.reqId)" class="py-2 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] border border-rose-200">
+                  Delete
+                </button>
+              </div>
+            ` : `
+              <div class="flex justify-end pt-1">
+                <button type="button" data-testid="req-delete-${escapeHtml(req.id)}" data-req-id="${escapeHtml(req.id)}" onclick="deleteBookingRequest(this.dataset.reqId)" class="py-1.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] border border-rose-200">
+                  Delete Request
+                </button>
+              </div>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getBookingsListHtml() {
+      const q = (state.bookingSearch || '').toLowerCase();
       const filteredBookings = state.bookings.filter(b => {
         const statusOk = state.bookingFilterStatus === 'All' || b.status === state.bookingFilterStatus;
-        const text = `${b.id} ${b.customerName} ${b.customerPhone} ${b.guestHouse} ${(b.scooterLines || []).map(l => `${l.vehicleName} ${l.plate}`).join(' ')}`.toLowerCase();
+        const text = `${b.id} ${b.customerName} ${b.customerPhone} ${b.customerAltPhone || ''} ${b.guestHouse} ${(b.scooterLines || []).map(l => `${l.vehicleName} ${l.plate}`).join(' ')}`.toLowerCase();
         return statusOk && (!q || text.includes(q));
       });
+
+      if (filteredBookings.length === 0) {
+        return `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500">No bookings match this filter.</div>`;
+      }
+
+      return filteredBookings.map(b => {
+        const cfg = STATUS_CONFIG[b.status] || STATUS_CONFIG['Confirm Booking'];
+        const totals = calcBookingTotals(b);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden" data-testid="booking-card-${escapeHtml(b.id)}">
+            <!-- 1st Line Status Banner -->
+            <div class="${cfg.banner} px-3.5 py-1.5 flex items-center justify-between text-[11px] font-extrabold">
+              <span>${escapeHtml(String(b.status || '').toUpperCase())}</span>
+              <span>#${escapeHtml(b.id)}</span>
+            </div>
+
+            <div class="p-3.5 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-extrabold text-slate-900 text-sm">${escapeHtml(b.customerName)}</h3>
+                  <p class="text-[11px] text-slate-600">${escapeHtml(b.customerPhone)}${b.customerAltPhone ? ' • Alt: ' + escapeHtml(b.customerAltPhone) : ''}${b.guestHouse ? ' • ' + escapeHtml(b.guestHouse) : ''}</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] font-bold text-slate-400 block">Grand Total</span>
+                  <span class="font-extrabold text-slate-900 text-sm">₹${totals.grandTotal.toLocaleString('en-IN')}</span>
+                </div>
+              </div>
+
+              <div class="text-[11px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-xl flex items-center justify-between">
+                <span>${formatDateTime(b.startDate)}</span>
+                <span class="font-bold text-slate-400">→</span>
+                <span>${formatDateTime(b.returnDate)}</span>
+              </div>
+
+              <!-- Separate Scooter Rate Lines -->
+              <div class="space-y-1">
+                ${(b.scooterLines || []).map(l => `
+                  <div class="flex items-center justify-between text-[11px] bg-yellow-50/70 px-2.5 py-1.5 rounded-lg border border-yellow-200">
+                    <span class="font-bold text-slate-800">${escapeHtml(l.vehicleName)} <span class="font-mono text-[10px] text-slate-500">(${escapeHtml(l.plate)})</span></span>
+                    <span class="font-extrabold text-slate-900">₹${Number(l.ratePerDay)} × ${Number(l.days)}d = ₹${Number(l.ratePerDay) * Number(l.days)}</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Payment & Deposit Strip -->
+              <div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-100">
+                <span>Deposit (excl.): <b>₹${Number(b.deposit || 0)}</b></span>
+                <span>Paid: <b class="text-emerald-700">₹${totals.paid}</b></span>
+                <span>Due: <b class="${totals.balanceDue > 0 ? 'text-rose-600' : 'text-emerald-700'}">₹${totals.balanceDue}</b></span>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="grid grid-cols-3 gap-1.5 pt-1">
+                <button type="button" data-booking-id="${escapeHtml(b.id)}" onclick="openBookingCardModal(this.dataset.bookingId)" class="py-2 px-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-[11px] flex items-center justify-center gap-1">
+                  <i data-lucide="image" class="w-3.5 h-3.5"></i> Send Card
+                </button>
+                <button type="button" data-booking-id="${escapeHtml(b.id)}" onclick="openBookingModal(this.dataset.bookingId)" class="py-2 px-2 rounded-xl bg-slate-900 text-white font-bold text-[11px] flex items-center justify-center gap-1">
+                  <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
+                </button>
+                <button type="button" data-booking-id="${escapeHtml(b.id)}" onclick="deleteBooking(this.dataset.bookingId)" class="py-2 px-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]">
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.onBookingSearch = (val) => {
+      state.bookingSearch = val;
+      const el = document.getElementById('bookings-list-container');
+      if (el) {
+        el.innerHTML = getBookingsListHtml();
+        if (window.lucide) window.lucide.createIcons();
+      }
+    };
+
+    function renderBookingsPage() {
+      const pendingReqs = state.bookingRequests.filter(r => r.status === 'Pending');
+      const currentReqFilter = state.reqFilter || 'Pending';
 
       return `
         <div class="p-4 space-y-4 text-xs">
@@ -1845,148 +2365,37 @@
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
-                <h2 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider">Booking Requests (${pendingReqs.length})</h2>
+                <h2 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider">Booking Requests (${pendingReqs.length} Pending)</h2>
               </div>
-              <span class="text-[10px] font-bold text-amber-900">Owner / Staff Allotment Only</span>
+              <span class="text-[10px] font-bold text-amber-900">Owner / Staff</span>
             </div>
 
-            ${pendingReqs.length === 0 ? `
-              <p class="text-[11px] text-slate-500 bg-white/80 p-3 rounded-xl border border-amber-200">No pending self-service requests right now.</p>
-            ` : pendingReqs.map(req => {
-              const freeVehicles = getAvailableVehiclesForWindow(req.startDate, req.returnDate);
-              const rateSummary = (req.rateBreakdown || []).map(rb => `${rb.qty}× ₹${rb.rate}/day`).join(', ');
-              const isPayLater = req.payLater || req.paymentPreference === 'Pay Later';
-              const cleanTel = (req.customerPhone || '').replace(/\D/g, '');
-              return `
-                <div class="bg-white p-3 rounded-2xl border ${isPayLater ? 'border-rose-300 ring-1 ring-rose-200' : 'border-amber-200'} shadow-2xs space-y-2">
-                  <div class="flex items-start justify-between gap-2">
-                    <div>
-                      <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">${escapeHtml(req.id)} • ${req.totalScooters} Scooter(s)</span>
-                        ${isPayLater ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-600 text-white">PAY LATER</span>` : ''}
-                      </div>
-                      <h3 class="font-extrabold text-slate-900 text-sm mt-1">${escapeHtml(req.customerName)}</h3>
-                      <p class="text-[11px] text-slate-600">${escapeHtml(req.customerPhone)} ${req.customerEmail ? '• ' + escapeHtml(req.customerEmail) : ''}</p>
-                    </div>
-                    <span class="text-[10px] font-extrabold px-2 py-1 rounded-xl shrink-0 ${freeVehicles.length >= req.totalScooters ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-                      ${freeVehicles.length} / ${state.fleet.length} Free
-                    </span>
-                  </div>
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              ${['Pending', 'Accepted', 'Rejected', 'All'].map(rf => `
+                <button type="button" data-req-filter="${rf}" onclick="setReqFilterBtn(this)" class="px-2.5 py-1 rounded-xl text-[10px] font-bold shrink-0 border ${currentReqFilter === rf ? 'bg-slate-950 text-yellow-300 border-slate-950' : 'bg-white text-slate-700 border-amber-200'}">
+                  ${rf}
+                </button>
+              `).join('')}
+            </div>
 
-                  ${isPayLater ? `
-                    <div class="bg-rose-50 border border-rose-200 p-2.5 rounded-xl flex items-center justify-between gap-2 text-rose-950">
-                      <div class="text-[11px]">
-                        <p class="font-extrabold text-rose-800">Pay Later Requested by Customer</p>
-                        <p class="text-[10px] text-rose-700">${escapeHtml(req.payLaterNote || 'Call customer to confirm advance payment & negotiate rates.')}</p>
-                      </div>
-                      ${cleanTel ? `
-                        <a href="tel:${cleanTel}" class="px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-[11px] shrink-0 flex items-center gap-1">
-                          <i data-lucide="phone" class="w-3 h-3"></i> Call
-                        </a>
-                      ` : ''}
-                    </div>
-                  ` : ''}
-
-                  <div class="bg-slate-50 p-2 rounded-xl text-[11px] space-y-1">
-                    <p><b>Trip:</b> ${formatDateTime(req.startDate)} → ${formatDateTime(req.returnDate)}</p>
-                    <p><b>Requested Tiers:</b> <span class="font-bold text-indigo-700">${rateSummary || req.totalScooters + ' Scooters'}</span></p>
-                    ${req.guestHouse ? `<p><b>Guest House:</b> ${escapeHtml(req.guestHouse)}</p>` : ''}
-                    ${req.pickupDropNotes ? `<p><b>Notes:</b> ${escapeHtml(req.pickupDropNotes)}</p>` : ''}
-                  </div>
-
-                  <div class="grid grid-cols-3 gap-1.5 pt-1">
-                    <button type="button" onclick="openAllocateRequestModal('${req.id}')" class="col-span-2 py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] flex items-center justify-center gap-1">
-                      <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Accept & Allot Quotas
-                    </button>
-                    <button type="button" onclick="rejectBookingRequest('${req.id}')" class="py-2 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] border border-rose-200">
-                      Reject
-                    </button>
-                  </div>
-                </div>
-              `;
-            }).join('')}
+            ${getBookingRequestsHtml()}
           </div>
 
           <!-- Search & Status Filter Chips -->
           <div class="space-y-2">
-            <input type="search" value="${escapeHtml(state.bookingSearch)}" oninput="state.bookingSearch=this.value; renderApp();" placeholder="Search customer, plate, booking ID, guest house..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-slate-900" />
+            <input type="search" id="bookings-search-input" data-testid="bookings-search-input" value="${escapeHtml(state.bookingSearch)}" oninput="onBookingSearch(this.value)" placeholder="Search customer, plate, booking ID, guest house..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-slate-900" />
             <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
               ${['All', ...STATUS_LIST].map(st => `
-                <button type="button" onclick="state.bookingFilterStatus='${st}'; renderApp();" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 border ${state.bookingFilterStatus === st ? 'bg-slate-950 text-yellow-300 border-slate-950' : 'bg-white text-slate-700 border-slate-200'}">
-                  ${st}
+                <button type="button" data-status="${escapeHtml(st)}" onclick="setBookingFilterBtn(this)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 border ${state.bookingFilterStatus === st ? 'bg-slate-950 text-yellow-300 border-slate-950' : 'bg-white text-slate-700 border-slate-200'}">
+                  ${escapeHtml(st)}
                 </button>
               `).join('')}
             </div>
           </div>
 
           <!-- Confirmed & Active Bookings List -->
-          <div class="space-y-3">
-            ${filteredBookings.length === 0 ? `
-              <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-slate-500">
-                No bookings match this filter.
-              </div>
-            ` : filteredBookings.map(b => {
-              const cfg = STATUS_CONFIG[b.status] || STATUS_CONFIG['Confirm Booking'];
-              const totals = calcBookingTotals(b);
-              return `
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-                  <!-- 1st Line Status Banner -->
-                  <div class="${cfg.banner} px-3.5 py-1.5 flex items-center justify-between text-[11px] font-extrabold">
-                    <span>${b.status.toUpperCase()}</span>
-                    <span>#${b.id}</span>
-                  </div>
-
-                  <div class="p-3.5 space-y-2.5">
-                    <div class="flex items-start justify-between gap-2">
-                      <div>
-                        <h3 class="font-extrabold text-slate-900 text-sm">${escapeHtml(b.customerName)}</h3>
-                        <p class="text-[11px] text-slate-600">${escapeHtml(b.customerPhone)} ${b.guestHouse ? '• ' + escapeHtml(b.guestHouse) : ''}</p>
-                      </div>
-                      <div class="text-right">
-                        <span class="text-[10px] font-bold text-slate-400 block">Grand Total</span>
-                        <span class="font-extrabold text-slate-900 text-sm">₹${totals.grandTotal.toLocaleString('en-IN')}</span>
-                      </div>
-                    </div>
-
-                    <div class="text-[11px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-xl flex items-center justify-between">
-                      <span>${formatDateTime(b.startDate)}</span>
-                      <span class="font-bold text-slate-400">→</span>
-                      <span>${formatDateTime(b.returnDate)}</span>
-                    </div>
-
-                    <!-- Separate Scooter Rate Lines -->
-                    <div class="space-y-1">
-                      ${(b.scooterLines || []).map(l => `
-                        <div class="flex items-center justify-between text-[11px] bg-yellow-50/70 px-2.5 py-1.5 rounded-lg border border-yellow-200">
-                          <span class="font-bold text-slate-800">${escapeHtml(l.vehicleName)} <span class="font-mono text-[10px] text-slate-500">(${escapeHtml(l.plate)})</span></span>
-                          <span class="font-extrabold text-slate-900">₹${l.ratePerDay} × ${l.days}d = ₹${Number(l.ratePerDay) * Number(l.days)}</span>
-                        </div>
-                      `).join('')}
-                    </div>
-
-                    <!-- Payment & Deposit Strip -->
-                    <div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-100">
-                      <span>Deposit: <b>₹${Number(b.deposit || 0)}</b></span>
-                      <span>Paid: <b class="text-emerald-700">₹${totals.paid}</b></span>
-                      <span>Due: <b class="${totals.balanceDue > 0 ? 'text-rose-600' : 'text-emerald-700'}">₹${totals.balanceDue}</b></span>
-                    </div>
-
-                    <!-- Action Buttons -->
-                    <div class="grid grid-cols-3 gap-1.5 pt-1">
-                      <button type="button" onclick="openBookingCardModal('${b.id}')" class="py-2 px-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-[11px] flex items-center justify-center gap-1">
-                        <i data-lucide="image" class="w-3.5 h-3.5"></i> Send Card
-                      </button>
-                      <button type="button" onclick="openBookingModal('${b.id}')" class="py-2 px-2 rounded-xl bg-slate-900 text-white font-bold text-[11px] flex items-center justify-center gap-1">
-                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
-                      </button>
-                      <button type="button" onclick="deleteBooking('${b.id}')" class="py-2 px-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]">
-                        Delete
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
+          <div id="bookings-list-container" class="space-y-3">
+            ${getBookingsListHtml()}
           </div>
         </div>
       `;
@@ -1996,18 +2405,25 @@
     // 12. BOOKING MODAL (CREATE / EDIT + SEPARATE RATE LINES + LIVE CAMERA)
     // =========================================================================
     window.openBookingModal = (bookingId = '') => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
       const existing = bookingId ? state.bookings.find(b => b.id === bookingId) : null;
+      document.getElementById('bf-date-error')?.classList.add('hidden');
+      const bfSubmitBtn = document.getElementById('bf-submit-btn');
+      if (bfSubmitBtn) bfSubmitBtn.disabled = false;
       document.getElementById('booking-modal-title').textContent = existing ? `Edit Booking #${existing.id}` : 'New Scooter Booking';
       document.getElementById('bf-id').value = existing ? existing.id : '';
       document.getElementById('bf-status').value = existing ? existing.status : 'Confirm Booking';
-      document.getElementById('bf-start').value = existing ? existing.startDate : addDaysISO(0, 9);
-      document.getElementById('bf-return').value = existing ? existing.returnDate : addDaysISO(2, 9);
+      const defaultStart = existing ? existing.startDate : addDaysISO(0, 9);
+      const defaultReturn = existing ? existing.returnDate : addDaysISO(1, 21);
+      document.getElementById('bf-start').value = defaultStart;
+      document.getElementById('bf-return').value = defaultReturn;
       document.getElementById('bf-guesthouse').value = existing ? (existing.guestHouse || '') : '';
       document.getElementById('bf-staff-ref').value = existing ? (existing.staffRef || '') : '';
       document.getElementById('bf-cust-name').value = existing ? existing.customerName : '';
       document.getElementById('bf-cust-phone').value = existing ? existing.customerPhone : '';
+      document.getElementById('bf-cust-alt-phone').value = existing ? (existing.customerAltPhone || '') : '';
       document.getElementById('bf-cust-email').value = existing ? (existing.customerEmail || '') : '';
-      document.getElementById('bf-deposit').value = existing ? (existing.deposit ?? 1000) : 1000;
+      document.getElementById('bf-deposit').value = existing ? (existing.deposit ?? FIXED_DEPOSIT_PER_VEHICLE) : FIXED_DEPOSIT_PER_VEHICLE;
       document.getElementById('bf-paid').value = existing ? (existing.paid ?? 0) : 0;
       document.getElementById('bf-damage').value = existing ? (existing.damageCost ?? 0) : 0;
       document.getElementById('bf-delivery').value = existing ? (existing.deliveryCost ?? 0) : 0;
@@ -2020,9 +2436,10 @@
       linesContainer.innerHTML = '';
       const lines = existing && Array.isArray(existing.scooterLines) && existing.scooterLines.length
         ? existing.scooterLines
-        : [{ vehicleId: state.fleet[0]?.id || '', vehicleName: state.fleet[0]?.name || '', plate: state.fleet[0]?.plate || '', ratePerDay: state.fleet[0]?.ratePerDay || 500, days: 2 }];
+        : [{ vehicleId: state.fleet[0]?.id || '', vehicleName: state.fleet[0]?.name || '', plate: state.fleet[0]?.plate || '', ratePerDay: state.fleet[0]?.ratePerDay || 500, days: Math.max(1, calcRentalDays(defaultStart, defaultReturn)) }];
 
-      lines.forEach(l => addScooterLineRow(l));
+      lines.forEach(l => addScooterLineRow(l, false));
+      if (!existing) syncBookingFormDeposit();
 
       state.tempVehicleMedia = existing && Array.isArray(existing.vehicleMedia) ? [...existing.vehicleMedia] : [];
       state.tempIdMedia = existing && Array.isArray(existing.idMedia) ? [...existing.idMedia] : [];
@@ -2040,10 +2457,22 @@
       a.href = `https://www.google.com/maps/search/${q}`;
     };
 
-    window.addScooterLineRow = (lineData = null) => {
+    function syncBookingFormDeposit() {
+      const count = document.querySelectorAll('#bf-scooter-lines .scooter-line-row').length;
+      const depEl = document.getElementById('bf-deposit');
+      if (depEl) depEl.value = count * FIXED_DEPOSIT_PER_VEHICLE;
+    }
+
+    window.removeScooterLineRow = (btn) => {
+      btn?.closest('.scooter-line-row')?.remove();
+      syncBookingFormDeposit();
+      recalcBookingPreview();
+    };
+
+    window.addScooterLineRow = (lineData = null, autoUpdateDeposit = true) => {
       const container = document.getElementById('bf-scooter-lines');
       if (!container) return;
-      const defaultDays = calcRentalDays(document.getElementById('bf-start')?.value, document.getElementById('bf-return')?.value);
+      const defaultDays = Math.max(1, calcRentalDays(document.getElementById('bf-start')?.value, document.getElementById('bf-return')?.value));
       const v0 = lineData?.vehicleId ? state.fleet.find(v => v.id === lineData.vehicleId) : state.fleet[0];
 
       const row = document.createElement('div');
@@ -2052,19 +2481,19 @@
         <div class="flex items-center justify-between gap-2">
           <select onchange="onSelectLineVehicle(this)" class="line-vehicle flex-1 rounded-lg border border-slate-300 px-2 py-1.5 text-[11px] font-bold">
             ${state.fleet.map(v => `
-              <option value="${v.id}" data-rate="${v.ratePerDay}" data-name="${v.name}" data-plate="${v.plate}" ${(lineData?.vehicleId || v0?.id) === v.id ? 'selected' : ''}>
-                ${v.name} (${v.plate}) — ₹${v.ratePerDay}/d [${v.status}]
+              <option value="${escapeHtml(v.id)}" data-rate="${Number(v.ratePerDay)}" data-name="${escapeHtml(v.name)}" data-plate="${escapeHtml(v.plate)}" ${(lineData?.vehicleId || v0?.id) === v.id ? 'selected' : ''}>
+                ${escapeHtml(v.name)} (${escapeHtml(v.plate)}) — ₹${Number(v.ratePerDay)}/d [${escapeHtml(v.status)}]
               </option>
             `).join('')}
           </select>
-          <button type="button" onclick="this.closest('.scooter-line-row').remove(); recalcBookingPreview();" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">
+          <button type="button" onclick="removeScooterLineRow(this)" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
           </button>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block text-[10px] font-semibold text-slate-500">Rate / Day (₹)</label>
-            <input type="number" value="${lineData?.ratePerDay ?? v0?.ratePerDay ?? 500}" oninput="recalcBookingPreview()" class="line-rate w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold" />
+            <input type="number" min="0" value="${lineData?.ratePerDay ?? v0?.ratePerDay ?? 500}" oninput="recalcBookingPreview()" class="line-rate w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold" />
           </div>
           <div>
             <label class="block text-[10px] font-semibold text-slate-500">Days</label>
@@ -2073,6 +2502,7 @@
         </div>
       `;
       container.appendChild(row);
+      if (autoUpdateDeposit) syncBookingFormDeposit();
       if (window.lucide) window.lucide.createIcons();
       recalcBookingPreview();
     };
@@ -2082,6 +2512,23 @@
       const row = sel.closest('.scooter-line-row');
       if (opt && row) {
         row.querySelector('.line-rate').value = opt.dataset.rate || 500;
+      }
+      recalcBookingPreview();
+    };
+
+    window.onBookingFormDateChange = () => {
+      const startIso = document.getElementById('bf-start')?.value || '';
+      const endIso = document.getElementById('bf-return')?.value || '';
+      const errEl = document.getElementById('bf-date-error');
+      const submitBtn = document.getElementById('bf-submit-btn');
+      const valid = isValidDateRange(startIso, endIso);
+      if (errEl) errEl.classList.toggle('hidden', valid);
+      if (submitBtn) submitBtn.disabled = !valid;
+      if (valid) {
+        const autoDays = calcRentalDays(startIso, endIso);
+        document.querySelectorAll('#bf-scooter-lines .line-days').forEach(inp => {
+          inp.value = autoDays;
+        });
       }
       recalcBookingPreview();
     };
@@ -2100,15 +2547,23 @@
         Number(document.getElementById('bf-fuel')?.value || 0) +
         Number(document.getElementById('bf-misc')?.value || 0);
       const grand = scooterSum + extras;
+      const deposit = Math.max(0, Number(document.getElementById('bf-deposit')?.value || 0));
       const paid = Number(document.getElementById('bf-paid')?.value || 0);
       const due = Math.max(0, grand - paid);
+      const durLabel = formatDurationLabel(document.getElementById('bf-start')?.value, document.getElementById('bf-return')?.value);
 
       const bar = document.getElementById('bf-live-summary');
       if (bar) {
         bar.innerHTML = `
-          <span>Total Rent: <b class="text-yellow-300">₹${grand}</b></span>
-          <span>Paid: <b class="text-emerald-400">₹${paid}</b></span>
-          <span>Due: <b class="text-rose-300">₹${due}</b></span>
+          <div class="flex items-center justify-between">
+            <span>Total Rent: <b class="text-yellow-300">₹${grand}</b></span>
+            <span>Paid: <b class="text-emerald-400">₹${paid}</b></span>
+            <span>Due: <b class="text-rose-300">₹${due}</b></span>
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-slate-300 pt-1 border-t border-white/10">
+            <span>Deposit (excl. rent): <b class="text-white">₹${deposit}</b> (₹1,000 × ${rows.length})</span>
+            <span>${durLabel}</span>
+          </div>
         `;
       }
     };
@@ -2235,78 +2690,130 @@
 
     window.saveBookingForm = async (e) => {
       e.preventDefault();
+      if (!hasRoleAccess(['owner', 'staff'])) return;
+
       const cleanName = sanitizeNameValue(document.getElementById('bf-cust-name').value).trim();
       const cleanPhone = sanitizePhoneValue(document.getElementById('bf-cust-phone').value).trim();
+      const cleanAltPhone = sanitizePhoneValue(document.getElementById('bf-cust-alt-phone').value).trim();
       if (!isValidAlphaName(cleanName)) {
         return showToast('Customer name must contain alphabets only');
       }
       if (!isValidPhoneNumber(cleanPhone)) {
         return showToast('Enter a valid mobile number (digits & optional + country code)');
       }
+      if (cleanAltPhone && !isValidPhoneNumber(cleanAltPhone)) {
+        return showToast('Enter a valid alternate mobile number (or leave blank)');
+      }
+
+      const startDate = document.getElementById('bf-start').value;
+      const returnDate = document.getElementById('bf-return').value;
+      const dateErrEl = document.getElementById('bf-date-error');
+      if (!isValidDateRange(startDate, returnDate)) {
+        if (dateErrEl) dateErrEl.classList.remove('hidden');
+        return showToast('Return date & time must be after pickup date & time.');
+      }
+      if (dateErrEl) dateErrEl.classList.add('hidden');
 
       const existingId = document.getElementById('bf-id').value;
-      const id = existingId || `BK-2026-${Math.floor(100 + Math.random() * 900)}`;
+      const existing = existingId ? state.bookings.find(b => b.id === existingId) : null;
+      const id = existingId || generateBookingId();
       const status = document.getElementById('bf-status').value;
 
       const rows = Array.from(document.querySelectorAll('#bf-scooter-lines .scooter-line-row'));
-      const scooterLines = rows.map(r => {
+      if (!rows.length) {
+        return showToast('Please add at least 1 scooter line.');
+      }
+
+      const seenIds = new Set();
+      const scooterLines = [];
+      for (const r of rows) {
         const sel = r.querySelector('.line-vehicle');
         const opt = sel.options[sel.selectedIndex];
-        return {
-          vehicleId: sel.value,
+        const vid = sel.value;
+        if (seenIds.has(vid)) {
+          return showToast(`Duplicate scooter selected (${opt?.dataset?.plate || vid}). Remove duplicate line.`);
+        }
+        seenIds.add(vid);
+        const ratePerDay = Number(r.querySelector('.line-rate').value);
+        const days = Number(r.querySelector('.line-days').value);
+        if (isNaN(ratePerDay) || ratePerDay < 0 || isNaN(days) || days < 1) {
+          return showToast('Enter a valid non-negative rate and at least 1 day.');
+        }
+        scooterLines.push({
+          vehicleId: vid,
           vehicleName: opt?.dataset?.name || 'Scooter',
           plate: opt?.dataset?.plate || '',
-          ratePerDay: Number(r.querySelector('.line-rate').value || 500),
-          days: Number(r.querySelector('.line-days').value || 1)
-        };
-      });
+          ratePerDay,
+          days: Math.round(days)
+        });
+      }
+
+      const deposit = Math.max(0, Number(document.getElementById('bf-deposit').value || 0));
+      const paid = Math.max(0, Number(document.getElementById('bf-paid').value || 0));
+      const damageCost = Math.max(0, Number(document.getElementById('bf-damage').value || 0));
+      const deliveryCost = Math.max(0, Number(document.getElementById('bf-delivery').value || 0));
+      const fuelCost = Math.max(0, Number(document.getElementById('bf-fuel').value || 0));
+      const miscCost = Math.max(0, Number(document.getElementById('bf-misc').value || 0));
+
+      // Overlap & maintenance check for confirmed/active bookings (Booking Enquiry does NOT hold stock)
+      if (status !== 'Return' && status !== 'Service Required' && status !== 'Booking Enquiry') {
+        const availIds = new Set(getAvailableVehiclesForWindow(startDate, returnDate, existingId).map(v => v.id));
+        for (const l of scooterLines) {
+          const v = state.fleet.find(x => x.id === l.vehicleId);
+          if (v && v.status === 'Maintenance') {
+            return showToast(`${v.plate} is currently under Maintenance.`);
+          }
+          if (!availIds.has(l.vehicleId)) {
+            return showToast(`${l.plate || l.vehicleName} is already booked during these dates!`);
+          }
+        }
+      }
+
+      const previousVehicleIds = existing && Array.isArray(existing.scooterLines)
+        ? existing.scooterLines.map(l => l.vehicleId)
+        : [];
+      const newVehicleIds = scooterLines.map(l => l.vehicleId);
 
       const bookingObj = {
         id,
         status,
-        startDate: document.getElementById('bf-start').value,
-        returnDate: document.getElementById('bf-return').value,
+        startDate,
+        returnDate,
         guestHouse: document.getElementById('bf-guesthouse').value.trim(),
         staffRef: document.getElementById('bf-staff-ref').value.trim(),
         customerName: cleanName,
         customerPhone: cleanPhone,
+        customerAltPhone: cleanAltPhone,
         customerEmail: document.getElementById('bf-cust-email').value.trim(),
         idProofType: document.getElementById('bf-id-type').value,
         scooterLines,
-        deposit: Number(document.getElementById('bf-deposit').value || 0),
-        paid: Number(document.getElementById('bf-paid').value || 0),
-        damageCost: Number(document.getElementById('bf-damage').value || 0),
-        deliveryCost: Number(document.getElementById('bf-delivery').value || 0),
-        fuelCost: Number(document.getElementById('bf-fuel').value || 0),
-        miscCost: Number(document.getElementById('bf-misc').value || 0),
+        deposit,
+        paid,
+        damageCost,
+        deliveryCost,
+        fuelCost,
+        miscCost,
         vehicleMedia: state.tempVehicleMedia,
         idMedia: state.tempIdMedia,
-        createdAt: Date.now()
+        createdAt: existing ? (existing.createdAt || Date.now()) : Date.now()
       };
 
-      for (const l of scooterLines) {
-        const v = state.fleet.find(x => x.id === l.vehicleId);
-        if (v) {
-          const nextStatus = status === 'Return' ? 'Available' : status === 'Service Required' ? 'Maintenance' : 'Rented';
-          await dbSave('fleet', v.id, { ...v, status: nextStatus });
-        }
-      }
-
       await dbSave('bookings', id, bookingObj);
+      await syncVehicleStatusesFromBookings(
+        [...previousVehicleIds, ...newVehicleIds],
+        status === 'Service Required' ? newVehicleIds : []
+      );
       closeModal('booking-modal');
       showToast(`Booking #${id} saved!`);
       openBookingCardModal(id);
     };
 
     window.deleteBooking = async (bookingId) => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
       const b = state.bookings.find(x => x.id === bookingId);
-      if (b && Array.isArray(b.scooterLines)) {
-        for (const l of b.scooterLines) {
-          const v = state.fleet.find(x => x.id === l.vehicleId);
-          if (v) await dbSave('fleet', v.id, { ...v, status: 'Available' });
-        }
-      }
+      const affectedIds = b && Array.isArray(b.scooterLines) ? b.scooterLines.map(l => l.vehicleId) : [];
       await dbRemove('bookings', bookingId);
+      await syncVehicleStatusesFromBookings(affectedIds);
       showToast(`Booking #${bookingId} deleted`);
     };
 
@@ -2333,8 +2840,8 @@
       ctx.font = 'bold 26px Inter, sans-serif';
       ctx.fillText('RENT SCOOTER AUROVILLE', 28, 44);
       ctx.fillStyle = '#e2e8f0';
-      ctx.font = '15px Inter, sans-serif';
-      ctx.fillText('Scooters at your door step • Ph: 90032 48591', 28, 72);
+      ctx.font = '14px Inter, sans-serif';
+      ctx.fillText('Scooters at your door step • Ph: 90032 48591 • rentscootersbikes@gmail.com', 28, 72);
 
       ctx.fillStyle = cfg.hex || '#059669';
       ctx.fillRect(0, 96, 720, 44);
@@ -2346,14 +2853,16 @@
       let y = 178;
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 20px Inter, sans-serif';
-      ctx.fillText(`Customer: ${b.customerName} (${b.customerPhone})`, 28, y);
+      const clipLine = (txt, max = 56) => String(txt || '').length > max ? String(txt).slice(0, max - 1) + '…' : String(txt || '');
+      const phoneDisplay = b.customerAltPhone ? `${b.customerPhone} / ${b.customerAltPhone}` : b.customerPhone;
+      ctx.fillText(`Customer: ${clipLine(b.customerName, 28)} (${phoneDisplay})`, 28, y);
       y += 28;
       ctx.fillStyle = '#334155';
       ctx.font = '15px Inter, sans-serif';
       ctx.fillText(`Pickup: ${formatDateTime(b.startDate)}   |   Return: ${formatDateTime(b.returnDate)}`, 28, y);
       y += 26;
       if (b.guestHouse) {
-        ctx.fillText(`Guest House: ${b.guestHouse}`, 28, y);
+        ctx.fillText(`Guest House: ${clipLine(b.guestHouse, 52)}`, 28, y);
         y += 28;
       }
 
@@ -2367,7 +2876,7 @@
       lines.forEach(l => {
         ctx.fillStyle = '#1e293b';
         ctx.font = '15px Inter, sans-serif';
-        ctx.fillText(`• ${l.vehicleName} (${l.plate})`, 36, y);
+        ctx.fillText(`• ${clipLine(l.vehicleName, 28)} (${l.plate})`, 36, y);
         ctx.font = 'bold 15px Inter, sans-serif';
         ctx.fillText(`₹${l.ratePerDay} × ${l.days}d = ₹${Number(l.ratePerDay) * Number(l.days)}`, 480, y);
         y += 34;
@@ -2386,7 +2895,7 @@
 
       ctx.fillStyle = '#cbd5e1';
       ctx.font = '14px Inter, sans-serif';
-      ctx.fillText(`Refundable Security Deposit: ₹${Number(b.deposit || 0)}  |  Thank you for riding with Rent Scooter Auroville!`, 40, y + 68);
+      ctx.fillText(`Refundable Deposit (Excl. rent): ₹${Number(b.deposit || 0)}  |  Thank you for riding with Rent Scooter Auroville!`, 40, y + 68);
 
       return canvas.toDataURL('image/png');
     }
@@ -2402,7 +2911,9 @@
         `Status: *${b.status}*\n` +
         `Customer: ${b.customerName}\n` +
         `Trip: ${formatDateTime(b.startDate)} to ${formatDateTime(b.returnDate)}\n` +
-        `Grand Total: ₹${totals.grandTotal} | Paid: ₹${totals.paid} | Due: ₹${totals.balanceDue}\n` +
+        `Grand Total (Rent): ₹${totals.grandTotal} | Paid: ₹${totals.paid} | Due: ₹${totals.balanceDue}\n` +
+        `Refundable Deposit (Excl. rent): ₹${Number(b.deposit || 0)}\n` +
+        `Contact: 90032 48591 | rentscootersbikes@gmail.com\n` +
         (extUrl ? `Extend Booking: ${extUrl}` : '')
       );
       const rawPhone = (b.customerPhone || '').trim();
@@ -2475,10 +2986,10 @@
             </div>
             <p class="font-mono font-bold text-xs text-slate-200">${escapeHtml(upi.upiId)}</p>
             <div class="flex justify-center gap-2">
-              <button type="button" onclick="copyText('${escapeHtml(upi.upiId)}', 'UPI ID copied!')" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-yellow-300 font-bold text-[11px]">
+              <button type="button" data-copy="${escapeHtml(upi.upiId)}" data-label="UPI ID copied!" onclick="copyFromData(this)" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-yellow-300 font-bold text-[11px]">
                 Copy UPI ID
               </button>
-              <a href="${waShareUrl}" target="_blank" rel="noopener" onclick="markRequestAdvancePaid('${req.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] flex items-center gap-1">
+              <a href="${waShareUrl}" target="_blank" rel="noopener" data-req-id="${escapeHtml(req.id)}" onclick="markRequestAdvancePaid(this.dataset.reqId)" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] flex items-center gap-1">
                 <i data-lucide="send" class="w-3.5 h-3.5"></i> Send Payment Screenshot
               </a>
             </div>
@@ -2486,6 +2997,7 @@
 
           <div class="bg-yellow-50 p-2.5 rounded-2xl border border-yellow-300 text-slate-800 space-y-0.5 text-[11px]">
             <p class="font-bold">Please share the screenshot of your payment to the rental service to confirm your reservation.</p>
+            <p class="font-semibold text-slate-700">Ph: <b>90032 48591</b> • Email: <b>rentscootersbikes@gmail.com</b></p>
             <p class="font-extrabold text-slate-950">Thanks for renting with our service.</p>
           </div>
 
@@ -2498,7 +3010,7 @@
             <p class="text-[11px] text-rose-950 font-semibold leading-relaxed">
               Prefer to pay later or negotiate multi-day rates first? Submit with <b>Pay Later</b> and our owner will call you shortly to discuss payment & confirm your scooters.
             </p>
-            <button type="button" onclick="submitPayLaterOption('${req.id}')" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5">
+            <button type="button" data-req-id="${escapeHtml(req.id)}" data-testid="pay-later-submit-btn" onclick="submitPayLaterOption(this.dataset.reqId)" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5">
               <i data-lucide="phone-call" class="w-4 h-4"></i> Pay Later — Send Request to Owner
             </button>
           </div>
@@ -2510,7 +3022,7 @@
 
     window.markRequestAdvancePaid = async (reqId) => {
       const req = state.bookingRequests.find(r => r.id === reqId);
-      if (!req) return;
+      if (!req || req.status !== 'Pending') return;
       await dbSave('bookingRequests', req.id, {
         ...req,
         paymentPreference: 'Advance Paid / Screenshot Sent',
@@ -2521,7 +3033,7 @@
 
     window.submitPayLaterOption = async (reqId) => {
       const req = state.bookingRequests.find(r => r.id === reqId);
-      if (!req) return;
+      if (!req || req.status !== 'Pending') return showToast('This request is already processed.');
       const updatedReq = {
         ...req,
         paymentPreference: 'Pay Later',
@@ -2546,6 +3058,7 @@
             </p>
           </div>
 
+          <p class="text-[11px] text-slate-600">Email: <a href="mailto:rentscootersbikes@gmail.com" class="font-bold text-indigo-700 underline">rentscootersbikes@gmail.com</a></p>
           <div class="grid grid-cols-2 gap-2">
             <a href="tel:9003248591" class="py-2.5 px-3 rounded-xl bg-slate-950 text-yellow-300 font-extrabold flex items-center justify-center gap-1.5">
               <i data-lucide="phone" class="w-4 h-4"></i> Call Owner Now
@@ -2560,7 +3073,7 @@
     };
 
     function clearCustomerDraft() {
-      state.customerDraft = { name: '', phone: '', email: '', guestHouse: '', notes: '' };
+      state.customerDraft = { name: '', phone: '', altPhone: '', email: '', guestHouse: '', notes: '' };
       state.bulkRateCounts = { 450: 0, 500: 0, 600: 0, 700: 0 };
       state.activeDraftReqId = '';
       saveCustomerDraftSession();
@@ -2602,8 +3115,8 @@
             <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-2xl space-y-2">
               <p class="font-extrabold text-emerald-900">Your Live Customer Self-Service Link:</p>
               <div class="flex items-center gap-1.5">
-                <input type="text" readonly value="${liveLink}" class="flex-1 rounded-xl border border-emerald-300 bg-white px-2.5 py-2 font-mono text-[11px]" />
-                <button type="button" onclick="copyText('${liveLink}', 'Customer link copied!')" class="px-3 py-2 rounded-xl bg-slate-900 text-yellow-300 font-bold">Copy</button>
+                <input type="text" readonly value="${escapeHtml(liveLink)}" class="flex-1 rounded-xl border border-emerald-300 bg-white px-2.5 py-2 font-mono text-[11px]" />
+                <button type="button" data-copy="${escapeHtml(liveLink)}" data-label="Customer link copied!" onclick="copyFromData(this)" class="px-3 py-2 rounded-xl bg-slate-900 text-yellow-300 font-bold">Copy</button>
               </div>
               <a href="https://wa.me/?text=${waMsg}" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-center">
                 Send Booking Link on WhatsApp
@@ -2629,7 +3142,11 @@
     };
 
     window.savePublicAppUrl = async () => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
       const val = (document.getElementById('public-url-input')?.value || '').trim();
+      if (val && !/^https?:\/\//i.test(val)) {
+        return showToast('URL must start with https:// or http://');
+      }
       await dbSave('syncSettings', 'main-sync', { ...state.syncSettings, publicAppUrl: val });
       showToast('Live website URL saved!');
       openShareBulkLinkModal();
@@ -2659,11 +3176,19 @@
     };
 
     window.openAllocateRequestModal = (reqId) => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
       const req = state.bookingRequests.find(r => r.id === reqId);
       if (!req) return;
+      if (req.status !== 'Pending') return showToast('Request is already processed.');
+      if (!isValidDateRange(req.startDate, req.returnDate)) {
+        return showToast('Cannot allot: return date must be after pickup date.');
+      }
+
       const freeVehicles = getAvailableVehiclesForWindow(req.startDate, req.returnDate);
       const days = calcRentalDays(req.startDate, req.returnDate);
+      const hours = calcRentalHours(req.startDate, req.returnDate);
       const rateSummary = (req.rateBreakdown || []).map(rb => `${rb.qty}× ₹${rb.rate}/day`).join(', ');
+      const fixedDep = Number(req.totalScooters || 0) * FIXED_DEPOSIT_PER_VEHICLE;
 
       document.getElementById('dynamic-modal-title').textContent = `Allot Quotas — ${req.id}`;
       document.getElementById('dynamic-modal-body').innerHTML = `
@@ -2671,39 +3196,41 @@
           <div class="bg-slate-950 text-white p-3 rounded-2xl space-y-1">
             <div class="flex items-center justify-between">
               <span class="font-extrabold text-yellow-300">${escapeHtml(req.customerName)}</span>
-              <span class="px-2 py-0.5 rounded-full bg-yellow-400 text-slate-950 font-extrabold text-[10px]">Need ${req.totalScooters} Scooters</span>
+              <span class="px-2 py-0.5 rounded-full bg-yellow-400 text-slate-950 font-extrabold text-[10px]">Need ${Number(req.totalScooters)} Scooters</span>
             </div>
-            <p class="text-[11px] text-slate-300">Requested Rates: <b>${rateSummary}</b> (${days} day(s))</p>
+            <p class="text-[11px] text-slate-300">Requested Rates: <b>${escapeHtml(rateSummary)}</b> (${days}d • ${hours} hrs)</p>
+            <p class="text-[11px] text-emerald-300">Fixed Deposit (Excl. rent): <b>₹${fixedDep.toLocaleString('en-IN')}</b> (₹1,000 × ${Number(req.totalScooters)})</p>
           </div>
 
           <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-700">Selected: <b id="allot-count-label" class="text-indigo-700">0</b> / ${req.totalScooters}</span>
-            <button type="button" onclick="autoPickBestScooters('${req.id}')" class="px-3 py-1.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold text-[11px]">
-              Auto-Allot Best ${req.totalScooters}
+            <span class="font-bold text-slate-700">Selected: <b id="allot-count-label" class="text-indigo-700">0</b> / ${Number(req.totalScooters)}</span>
+            <button type="button" data-req-id="${escapeHtml(req.id)}" onclick="autoPickBestScooters(this.dataset.reqId)" class="px-3 py-1.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold text-[11px]">
+              Auto-Allot Best ${Number(req.totalScooters)}
             </button>
           </div>
 
           <div id="allot-vehicle-list" class="max-h-60 overflow-y-auto space-y-1.5 border border-slate-200 rounded-2xl p-2 bg-slate-50">
-            ${freeVehicles.map(v => `
+            ${freeVehicles.length ? freeVehicles.map(v => `
               <label class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-yellow-50">
                 <div class="flex items-center gap-2">
-                  <input type="checkbox" value="${v.id}" data-rate="${v.ratePerDay}" onchange="updateAllotCounter()" class="allot-vh-cb w-4 h-4 accent-slate-900" />
+                  <input type="checkbox" value="${escapeHtml(v.id)}" data-rate="${Number(v.ratePerDay)}" onchange="updateAllotCounter()" class="allot-vh-cb w-4 h-4 accent-slate-900" />
                   <div>
                     <p class="font-extrabold text-slate-900">${escapeHtml(v.name)}</p>
                     <p class="text-[10px] font-mono text-slate-500">${escapeHtml(v.plate)}</p>
                   </div>
                 </div>
-                <span class="font-extrabold text-slate-800">₹${v.ratePerDay}/d</span>
+                <span class="font-extrabold text-slate-800">₹${Number(v.ratePerDay)}/d</span>
               </label>
-            `).join('')}
+            `).join('') : `<p class="text-center text-rose-600 font-bold py-4">No scooters available for this date range.</p>`}
           </div>
 
-          <button type="button" onclick="confirmAllotRequest('${req.id}')" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">
+          <button type="button" data-req-id="${escapeHtml(req.id)}" onclick="confirmAllotRequest(this.dataset.reqId)" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">
             Confirm Booking & Send Card
           </button>
         </div>
       `;
       document.getElementById('dynamic-modal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
       autoPickBestScooters(reqId);
     };
 
@@ -2745,10 +3272,26 @@
     };
 
     window.confirmAllotRequest = async (reqId) => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
       const req = state.bookingRequests.find(r => r.id === reqId);
       if (!req) return;
+      if (req.status !== 'Pending') return showToast('This request has already been processed.');
+      if (!isValidDateRange(req.startDate, req.returnDate)) {
+        return showToast('Invalid date range on request.');
+      }
+
       const selectedIds = Array.from(document.querySelectorAll('.allot-vh-cb:checked')).map(cb => cb.value);
-      if (!selectedIds.length) return showToast('Select at least 1 scooter to allot');
+      if (selectedIds.length !== Number(req.totalScooters)) {
+        return showToast(`Please select exactly ${req.totalScooters} scooter(s) (currently ${selectedIds.length}).`);
+      }
+
+      const availIds = new Set(getAvailableVehiclesForWindow(req.startDate, req.returnDate).map(v => v.id));
+      for (const vid of selectedIds) {
+        if (!availIds.has(vid)) {
+          const v = state.fleet.find(x => x.id === vid);
+          return showToast(`${v?.plate || vid} is no longer available for these dates.`);
+        }
+      }
 
       const days = calcRentalDays(req.startDate, req.returnDate);
       const scooterLines = selectedIds.map(vid => {
@@ -2762,12 +3305,8 @@
         };
       });
 
-      for (const vid of selectedIds) {
-        const v = state.fleet.find(x => x.id === vid);
-        if (v) await dbSave('fleet', v.id, { ...v, status: 'Rented' });
-      }
-
-      const bookingId = `BK-2026-${Math.floor(100 + Math.random() * 900)}`;
+      const totalDeposit = scooterLines.reduce((sum, l) => sum + calcDepositForRate(l.ratePerDay), 0);
+      const bookingId = generateBookingId();
       const newBooking = {
         id: bookingId,
         status: 'Confirm Booking',
@@ -2777,10 +3316,11 @@
         staffRef: `Allotted by ${state.role === 'owner' ? 'Owner' : 'Staff'}`,
         customerName: req.customerName,
         customerPhone: req.customerPhone,
+        customerAltPhone: req.customerAltPhone || '',
         customerEmail: req.customerEmail || '',
         idProofType: 'Driving License',
         scooterLines,
-        deposit: selectedIds.length * 1000,
+        deposit: totalDeposit,
         paid: 0,
         damageCost: 0,
         deliveryCost: 0,
@@ -2792,6 +3332,7 @@
       };
 
       await dbSave('bookings', bookingId, newBooking);
+      await syncVehicleStatusesFromBookings(selectedIds);
       await dbSave('bookingRequests', req.id, {
         ...req,
         status: 'Accepted',
@@ -2805,8 +3346,9 @@
     };
 
     window.rejectBookingRequest = async (reqId) => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
       const req = state.bookingRequests.find(r => r.id === reqId);
-      if (!req) return;
+      if (!req || req.status !== 'Pending') return;
       await dbSave('bookingRequests', req.id, { ...req, status: 'Rejected' });
       showToast(`Request ${req.id} rejected`);
     };
@@ -2822,6 +3364,13 @@
     window.onCustomerDateChange = (field, val) => {
       if (field === 'start') state.bulkStartDate = val;
       else state.bulkEndDate = val;
+
+      if (!isValidDateRange(state.bulkStartDate, state.bulkEndDate)) {
+        saveCustomerDraftSession();
+        showToast('Return date & time must be after pickup date & time.');
+        renderApp();
+        return;
+      }
 
       const freeVehicles = getAvailableVehiclesForWindow(state.bulkStartDate, state.bulkEndDate);
       let adjusted = false;
@@ -2841,6 +3390,10 @@
     };
 
     window.adjustRateQty = (rate, delta) => {
+      if (!isValidDateRange(state.bulkStartDate, state.bulkEndDate)) {
+        showToast('Select a valid return date & time after pickup first.');
+        return;
+      }
       const freeVehicles = getAvailableVehiclesForWindow(state.bulkStartDate, state.bulkEndDate);
       const maxAvail = freeVehicles.filter(v => Number(v.ratePerDay) === Number(rate)).length;
       const curr = Number(state.bulkRateCounts[rate] || 0);
@@ -2861,10 +3414,37 @@
       renderApp();
     };
 
+    function findBookingForExtension(queryRaw) {
+      const q = String(queryRaw || '').trim();
+      if (!q) return null;
+      const qLower = q.toLowerCase();
+      const qDigits = q.replace(/\D/g, '');
+      return state.bookings.find(b => {
+        if ((b.id || '').toLowerCase() === qLower) return true;
+        if (qDigits.length >= 7) {
+          for (const rawNum of [b.customerPhone, b.customerAltPhone]) {
+            const bDigits = String(rawNum || '').replace(/\D/g, '');
+            if (!bDigits) continue;
+            if (bDigits === qDigits) return true;
+            if (qDigits.length >= 10 && bDigits.length >= 10 && qDigits.slice(-10) === bDigits.slice(-10)) return true;
+          }
+        }
+        return false;
+      }) || null;
+    }
+
+    window.searchCustomerExtension = (e) => {
+      if (e) e.preventDefault();
+      state.customerExtQuery = (document.getElementById('ext-search-inp')?.value || '').trim();
+      renderApp();
+    };
+
     function renderCustomerPortalPage() {
       const isBulk = state.customerPortalTab !== 'extend';
-      const freeVehicles = getAvailableVehiclesForWindow(state.bulkStartDate, state.bulkEndDate);
-      const days = calcRentalDays(state.bulkStartDate, state.bulkEndDate);
+      const validDates = isValidDateRange(state.bulkStartDate, state.bulkEndDate);
+      const freeVehicles = validDates ? getAvailableVehiclesForWindow(state.bulkStartDate, state.bulkEndDate) : [];
+      const days = validDates ? calcRentalDays(state.bulkStartDate, state.bulkEndDate) : 0;
+      const hours = validDates ? calcRentalHours(state.bulkStartDate, state.bulkEndDate) : 0;
 
       const rateTiers = [
         { rate: 450, label: 'Standard Scooter', sub: 'Activa / Jupiter / Dio / Navi' },
@@ -2876,34 +3456,36 @@
       let totalSelected = 0;
       let estRent = 0;
       rateTiers.forEach(t => {
-        const maxAvail = freeVehicles.filter(v => Number(v.ratePerDay) === t.rate).length;
-        const clampedQty = Math.min(maxAvail, Number(state.bulkRateCounts[t.rate] || 0));
-        state.bulkRateCounts[t.rate] = clampedQty;
-        totalSelected += clampedQty;
-        estRent += clampedQty * t.rate * days;
+        const rawQty = Number(state.bulkRateCounts[t.rate] || 0);
+        if (validDates) {
+          const maxAvail = freeVehicles.filter(v => Number(v.ratePerDay) === t.rate).length;
+          const clampedQty = Math.min(maxAvail, rawQty);
+          state.bulkRateCounts[t.rate] = clampedQty;
+          totalSelected += clampedQty;
+          estRent += clampedQty * t.rate * days;
+        } else {
+          totalSelected += rawQty;
+        }
       });
 
-      const foundBooking = state.customerExtQuery
-        ? state.bookings.find(b =>
-            b.id.toLowerCase() === state.customerExtQuery.trim().toLowerCase() ||
-            (b.customerPhone || '').includes(state.customerExtQuery.trim())
-          )
-        : null;
+      const extQueryTrimmed = String(state.customerExtQuery || '').trim();
+      const foundBooking = extQueryTrimmed ? findBookingForExtension(extQueryTrimmed) : null;
+      const canExtendFound = foundBooking && foundBooking.status !== 'Return' && foundBooking.status !== 'Service Required' && foundBooking.status !== 'Booking Enquiry';
 
       return `
         <div class="p-4 space-y-4 text-xs">
           <!-- Mode Switcher Tabs (New/Bulk vs Extend Existing Booking) -->
           <div class="grid grid-cols-2 gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-2xs">
-            <button type="button" onclick="switchCustomerPortalTab('bulk')" class="py-2.5 rounded-xl font-extrabold text-xs transition ${isBulk ? 'bg-slate-950 text-yellow-300 shadow-xs' : 'text-slate-600 hover:bg-slate-100'}">
+            <button type="button" data-testid="tab-bulk" onclick="switchCustomerPortalTab('bulk')" class="py-2.5 rounded-xl font-extrabold text-xs transition ${isBulk ? 'bg-slate-950 text-yellow-300 shadow-xs' : 'text-slate-600 hover:bg-slate-100'}">
               New / Bulk Booking
             </button>
-            <button type="button" onclick="switchCustomerPortalTab('extend')" class="py-2.5 rounded-xl font-extrabold text-xs transition ${!isBulk ? 'bg-slate-950 text-yellow-300 shadow-xs' : 'text-slate-600 hover:bg-slate-100'}">
+            <button type="button" data-testid="tab-extend" onclick="switchCustomerPortalTab('extend')" class="py-2.5 rounded-xl font-extrabold text-xs transition ${!isBulk ? 'bg-slate-950 text-yellow-300 shadow-xs' : 'text-slate-600 hover:bg-slate-100'}">
               Extend Existing Booking
             </button>
           </div>
 
           ${isBulk ? `
-            <form onsubmit="submitCustomerBookingRequest(event)" class="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs space-y-3.5">
+            <form onsubmit="submitCustomerBookingRequest(event)" data-testid="cb-form" class="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs space-y-3.5">
               <div>
                 <h2 class="text-base font-extrabold text-slate-900">Book Scooters (Solo or Group)</h2>
                 <p class="text-[11px] text-slate-500">Your entered details stay saved even if you browse other pages</p>
@@ -2912,81 +3494,100 @@
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
                   <label class="block font-bold text-slate-700 mb-1">Your Full Name *</label>
-                  <input type="text" id="cb-name" required pattern="[A-Za-z]+(\s+[A-Za-z]+)*" title="Only alphabets (A-Z) are allowed" value="${escapeHtml(state.customerDraft.name)}" oninput="this.value = sanitizeNameValue(this.value); updateCustomerDraft('name', this.value)" placeholder="Full name (A–Z only)" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-slate-950" />
+                  <input type="text" id="cb-name" data-testid="cb-name" required pattern="[A-Za-z]+(\\s+[A-Za-z]+)*" title="Only alphabets (A-Z) are allowed" value="${escapeHtml(state.customerDraft.name)}" oninput="this.value = sanitizeNameValue(this.value); updateCustomerDraft('name', this.value)" onblur="this.value = this.value.trim(); updateCustomerDraft('name', this.value)" placeholder="Full name (A–Z only)" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-slate-950" />
                 </div>
                 <div>
                   <label class="block font-bold text-slate-700 mb-1">WhatsApp Mobile *</label>
-                  <input type="tel" id="cb-phone" inputmode="tel" required maxlength="16" pattern="^\+?[0-9]{7,15}$" title="Numbers only, optionally starting with + for country code" value="${escapeHtml(state.customerDraft.phone)}" oninput="this.value = sanitizePhoneValue(this.value); updateCustomerDraft('phone', this.value)" placeholder="+91 9840123456" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-slate-950" />
+                  <input type="tel" id="cb-phone" data-testid="cb-phone" inputmode="tel" required maxlength="16" pattern="^\\+?[0-9]{7,15}$" title="Numbers only, optionally starting with + for country code" value="${escapeHtml(state.customerDraft.phone)}" oninput="this.value = sanitizePhoneValue(this.value); updateCustomerDraft('phone', this.value)" placeholder="+919840123456" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-slate-950" />
                 </div>
               </div>
 
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Email Address (for Booking Card)</label>
-                <input type="email" id="cb-email" value="${escapeHtml(state.customerDraft.email)}" oninput="updateCustomerDraft('email', this.value)" placeholder="you@email.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-slate-950" />
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Alt. Mobile (Optional)</label>
+                  <input type="tel" id="cb-alt-phone" data-testid="cb-alt-phone" inputmode="tel" maxlength="16" pattern="^\\+?[0-9]{7,15}$" title="Numbers only, optionally starting with + for country code" value="${escapeHtml(state.customerDraft.altPhone || '')}" oninput="this.value = sanitizePhoneValue(this.value); updateCustomerDraft('altPhone', this.value)" placeholder="+919876543210" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-slate-950" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Email Address (Optional)</label>
+                  <input type="email" id="cb-email" data-testid="cb-email" value="${escapeHtml(state.customerDraft.email)}" oninput="updateCustomerDraft('email', this.value)" placeholder="you@email.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-slate-950" />
+                </div>
               </div>
 
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
                   <label class="block font-bold text-slate-700 mb-1">Pickup Date & Time *</label>
-                  <input type="datetime-local" id="cb-start" value="${state.bulkStartDate}" required onchange="onCustomerDateChange('start', this.value)" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
+                  <input type="datetime-local" id="cb-start" data-testid="cb-start" value="${escapeHtml(state.bulkStartDate)}" required onchange="onCustomerDateChange('start', this.value)" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
                 </div>
                 <div>
                   <label class="block font-bold text-slate-700 mb-1">Return Date & Time *</label>
-                  <input type="datetime-local" id="cb-end" value="${state.bulkEndDate}" required onchange="onCustomerDateChange('end', this.value)" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
+                  <input type="datetime-local" id="cb-end" data-testid="cb-end" value="${escapeHtml(state.bulkEndDate)}" required onchange="onCustomerDateChange('end', this.value)" class="w-full rounded-xl border ${validDates ? 'border-slate-300' : 'border-rose-400 bg-rose-50'} px-2.5 py-2 text-xs" />
                 </div>
               </div>
 
-              <div class="bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl flex items-center justify-between">
-                <span class="font-bold text-emerald-900">Real-Time Fleet Available:</span>
-                <span class="font-extrabold text-emerald-700">${freeVehicles.length} Scooters Free</span>
-              </div>
+              ${!validDates ? `
+                <div data-testid="cb-date-error" class="bg-rose-50 border border-rose-300 text-rose-800 px-3 py-2 rounded-xl text-[11px] font-bold">
+                  Return date &amp; time must be after pickup date &amp; time.
+                </div>
+              ` : `
+                <div class="bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl flex items-center justify-between">
+                  <span class="font-bold text-emerald-900">Real-Time Fleet Available:</span>
+                  <span class="font-extrabold text-emerald-700" data-testid="cb-avail-count">${freeVehicles.length} Scooters Free</span>
+                </div>
+              `}
 
               <!-- Select Scooters by Daily Rate (Strictly Capped at Available Count per Tier) -->
               <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2.5">
                 <div class="flex items-center justify-between">
                   <span class="font-extrabold text-slate-900">Select Scooters by Daily Rate *</span>
-                  <span class="px-2 py-0.5 rounded-full bg-yellow-400 text-slate-950 font-extrabold text-[10px]">${totalSelected} Selected</span>
+                  <span class="px-2 py-0.5 rounded-full bg-yellow-400 text-slate-950 font-extrabold text-[10px]" data-testid="cb-total-selected">${totalSelected} Selected</span>
                 </div>
 
                 ${rateTiers.map(t => {
-                  const tierFree = freeVehicles.filter(v => Number(v.ratePerDay) === t.rate).length;
+                  const tierFree = validDates ? freeVehicles.filter(v => Number(v.ratePerDay) === t.rate).length : 0;
                   const qty = Number(state.bulkRateCounts[t.rate] || 0);
-                  const atMax = qty >= tierFree;
+                  const atMax = !validDates || qty >= tierFree;
                   return `
                     <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
                       <div>
                         <div class="flex items-center gap-1.5">
                           <span class="font-extrabold text-slate-900 text-sm">₹${t.rate}/day</span>
-                          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${tierFree > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-                            ${tierFree} available
+                          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${validDates && tierFree > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                            ${validDates ? `${tierFree} available` : '—'}
                           </span>
                         </div>
                         <p class="text-[11px] text-slate-500">${t.label}</p>
                       </div>
                       <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="adjustRateQty(${t.rate}, -1)" ${qty <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-extrabold text-base">−</button>
-                        <span class="w-7 text-center font-extrabold text-sm">${qty}</span>
-                        <button type="button" onclick="adjustRateQty(${t.rate}, 1)" ${atMax ? 'disabled' : ''} class="w-8 h-8 rounded-xl bg-slate-950 text-yellow-300 disabled:opacity-35 disabled:cursor-not-allowed font-extrabold text-base">+</button>
+                        <button type="button" data-testid="qty-minus-${t.rate}" onclick="adjustRateQty(${t.rate}, -1)" ${!validDates || qty <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-extrabold text-base">−</button>
+                        <span class="w-7 text-center font-extrabold text-sm" data-testid="qty-val-${t.rate}">${qty}</span>
+                        <button type="button" data-testid="qty-plus-${t.rate}" onclick="adjustRateQty(${t.rate}, 1)" ${atMax ? 'disabled' : ''} class="w-8 h-8 rounded-xl bg-slate-950 text-yellow-300 disabled:opacity-35 disabled:cursor-not-allowed font-extrabold text-base">+</button>
                       </div>
                     </div>
                   `;
                 }).join('')}
 
-                <div class="bg-slate-950 text-white p-3 rounded-xl flex items-center justify-between">
-                  <div>
-                    <span class="text-[10px] text-slate-400 block">Total Scooters</span>
-                    <span class="font-extrabold text-sm text-white">${totalSelected} Scooter(s)</span>
+                <div class="bg-slate-950 text-white p-3 rounded-xl space-y-2">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <span class="text-[10px] text-slate-400 block">Total Scooters</span>
+                      <span class="font-extrabold text-sm text-white">${totalSelected} Scooter(s)</span>
+                    </div>
+                    <div class="text-right">
+                      <span class="text-[10px] text-slate-400 block">Est. Rent (${validDates ? `${days}d • ${hours} hrs` : '—'})</span>
+                      <span class="font-extrabold text-sm text-yellow-300" data-testid="cb-est-rent">₹${estRent.toLocaleString('en-IN')}</span>
+                    </div>
                   </div>
-                  <div class="text-right">
-                    <span class="text-[10px] text-slate-400 block">Est. Rent (${days}d)</span>
-                    <span class="font-extrabold text-sm text-yellow-300">₹${estRent.toLocaleString('en-IN')}</span>
+                  <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+                    <span class="text-slate-300">Fixed Deposit (Excl. rent • ₹1,000 × ${totalSelected})</span>
+                    <span class="font-extrabold text-emerald-300" data-testid="cb-total-deposit">₹${(totalSelected * FIXED_DEPOSIT_PER_VEHICLE).toLocaleString('en-IN')}</span>
                   </div>
                 </div>
 
                 <div class="text-[11px] text-slate-700 bg-yellow-50 p-2.5 rounded-xl border border-yellow-300 space-y-1 leading-relaxed">
-                  <p>1. vehicle will be allotted by the rental service.</p>
-                  <p>2. advance amount required to reserve the vehicle.</p>
-                  <p>3. while renting vehicle refundable security deposit must to pay .</p>
+                  <p>1. Vehicle will be allotted by the rental service.</p>
+                  <p>2. Advance amount required to reserve the vehicle.</p>
+                  <p>3. Fixed refundable security deposit: <b>₹1,000 per scooter</b> (excluded from rental price).</p>
+                  <p>4. Duration rule: Day 1 = up to 12 hrs | 2 Days = 36 hrs (12h + 24h) | +24 hrs per extra day.</p>
                 </div>
               </div>
 
@@ -2994,7 +3595,7 @@
               <div class="relative gh-selector-wrap">
                 <label class="block font-bold text-slate-700 mb-1">Guest House / Hotel Name (Google Maps List)</label>
                 <div class="relative flex items-center">
-                  <input type="text" id="cb-guesthouse" autocomplete="off" value="${escapeHtml(state.customerDraft.guestHouse)}" onfocus="openGhDropdown('cb')" oninput="updateCustomerDraft('guestHouse', this.value); filterGhDropdown('cb', this.value);" placeholder="Tap arrow or type Guest House..." class="w-full rounded-xl border border-slate-300 pl-3 pr-10 py-2 outline-none focus:border-slate-950" />
+                  <input type="text" id="cb-guesthouse" data-testid="cb-guesthouse" autocomplete="off" value="${escapeHtml(state.customerDraft.guestHouse)}" onfocus="openGhDropdown('cb')" oninput="updateCustomerDraft('guestHouse', this.value); filterGhDropdown('cb', this.value);" placeholder="Tap arrow or type Guest House..." class="w-full rounded-xl border border-slate-300 pl-3 pr-10 py-2 outline-none focus:border-slate-950" />
                   <button type="button" onclick="toggleGhDropdown('cb')" aria-label="Select Guest House" class="absolute right-1.5 p-1.5 rounded-lg bg-yellow-300 hover:bg-yellow-400 text-slate-950">
                     <i data-lucide="chevron-down" class="w-4 h-4"></i>
                   </button>
@@ -3004,7 +3605,7 @@
 
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Pickup / Drop-off Delivery Details</label>
-                <input type="text" id="cb-notes" value="${escapeHtml(state.customerDraft.notes)}" oninput="updateCustomerDraft('notes', this.value)" placeholder="e.g. Deliver at White Town hotel at 9 AM" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-slate-950" />
+                <input type="text" id="cb-notes" data-testid="cb-notes" value="${escapeHtml(state.customerDraft.notes)}" oninput="updateCustomerDraft('notes', this.value)" placeholder="e.g. Deliver at White Town hotel at 9 AM" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-slate-950" />
               </div>
 
               <div class="flex items-center justify-between text-[11px] text-slate-600">
@@ -3012,7 +3613,7 @@
                 <button type="button" onclick="navigateTo('terms')" class="font-extrabold text-indigo-700 underline">Read Terms & Conditions</button>
               </div>
 
-              <button type="submit" class="w-full py-3.5 rounded-2xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-sm shadow-lg">
+              <button type="submit" data-testid="cb-submit-btn" ${!validDates ? 'disabled' : ''} class="w-full py-3.5 rounded-2xl bg-yellow-400 hover:bg-yellow-500 disabled:opacity-40 text-slate-950 font-extrabold text-sm shadow-lg">
                 Submit Booking Request (${totalSelected} Scooter${totalSelected === 1 ? '' : 's'})
               </button>
             </form>
@@ -3020,43 +3621,54 @@
             <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs space-y-3.5">
               <div>
                 <h2 class="text-base font-extrabold text-slate-900">Extend Your Scooter Rental</h2>
-                <p class="text-[11px] text-slate-500">Enter your Booking ID (e.g. BK-2026-101) or Mobile Number</p>
+                <p class="text-[11px] text-slate-500">Enter your exact Booking ID (e.g. BK-2026-101) or full Mobile Number</p>
               </div>
 
-              <div class="flex gap-2">
-                <input type="text" id="ext-search-inp" value="${escapeHtml(state.customerExtQuery)}" oninput="state.customerExtQuery=this.value" placeholder="Booking ID or Mobile..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-bold" />
-                <button type="button" onclick="state.customerExtQuery=document.getElementById('ext-search-inp').value; renderApp();" class="px-4 py-2.5 rounded-xl bg-slate-950 text-yellow-300 font-extrabold">Find</button>
-              </div>
+              <form onsubmit="searchCustomerExtension(event)" class="flex gap-2">
+                <input type="text" id="ext-search-inp" data-testid="ext-search-inp" value="${escapeHtml(state.customerExtQuery)}" oninput="state.customerExtQuery=this.value" placeholder="Booking ID or full Mobile..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-bold" />
+                <button type="submit" data-testid="ext-find-btn" class="px-4 py-2.5 rounded-xl bg-slate-950 text-yellow-300 font-extrabold">Find</button>
+              </form>
 
               ${foundBooking ? `
-                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-3">
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-3" data-testid="ext-result-card">
                   <div class="flex items-center justify-between">
-                    <span class="font-extrabold text-slate-900">#${foundBooking.id} — ${escapeHtml(foundBooking.customerName)}</span>
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">${foundBooking.status}</span>
+                    <span class="font-extrabold text-slate-900">#${escapeHtml(foundBooking.id)} — ${escapeHtml(foundBooking.customerName)}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">${escapeHtml(foundBooking.status)}</span>
                   </div>
                   <p class="text-[11px] text-slate-600">Current Return: <b>${formatDateTime(foundBooking.returnDate)}</b></p>
-                  <form onsubmit="confirmCustomerExtension(event, '${foundBooking.id}')" class="space-y-2.5">
-                    <div>
-                      <label class="block font-bold text-slate-700 mb-1">Add Extra Days *</label>
-                      <select id="ext-extra-days" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-bold">
-                        <option value="1">+1 Extra Day</option>
-                        <option value="2">+2 Extra Days</option>
-                        <option value="3">+3 Extra Days</option>
-                        <option value="5">+5 Extra Days</option>
-                      </select>
+                  ${canExtendFound ? `
+                    <form data-booking-id="${escapeHtml(foundBooking.id)}" onsubmit="confirmCustomerExtension(event, this.dataset.bookingId)" class="space-y-2.5">
+                      <div>
+                        <label class="block font-bold text-slate-700 mb-1">Add Extra Days *</label>
+                        <select id="ext-extra-days" data-testid="ext-extra-days" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-bold">
+                          <option value="1">+1 Extra Day</option>
+                          <option value="2">+2 Extra Days</option>
+                          <option value="3">+3 Extra Days</option>
+                          <option value="5">+5 Extra Days</option>
+                        </select>
+                      </div>
+                      <p id="ext-error" data-testid="ext-error" class="hidden text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 p-2 rounded-xl"></p>
+                      <button type="submit" data-testid="ext-confirm-btn" class="w-full py-3 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold">
+                        Confirm Extension & View Updated Card
+                      </button>
+                    </form>
+                  ` : `
+                    <div data-testid="ext-error" class="bg-amber-50 border border-amber-200 text-amber-900 p-2.5 rounded-xl text-[11px] font-bold">
+                      This booking is marked <b>${escapeHtml(foundBooking.status)}</b> and cannot be extended online. Please call 90032 48591.
                     </div>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold">
-                      Confirm Extension & View Updated Card
-                    </button>
-                  </form>
+                  `}
+                </div>
+              ` : extQueryTrimmed ? `
+                <div data-testid="ext-not-found" class="bg-rose-50 border border-rose-200 text-rose-800 p-3 rounded-2xl text-[11px] font-bold text-center">
+                  No booking found for "${escapeHtml(extQueryTrimmed)}". Enter the exact Booking ID or full mobile number.
                 </div>
               ` : `
                 <div class="text-center py-3 text-slate-500 space-y-2">
                   <p class="text-[11px]">Sample Booking IDs to test:</p>
                   <div class="flex flex-wrap justify-center gap-1.5">
                     ${state.bookings.slice(0, 2).map(b => `
-                      <button type="button" onclick="state.customerExtQuery='${b.id}'; renderApp();" class="px-2.5 py-1 rounded-full bg-yellow-100 text-slate-900 font-bold text-[11px]">
-                        #${b.id} (${escapeHtml(b.customerName)})
+                      <button type="button" data-booking-id="${escapeHtml(b.id)}" onclick="setExtSampleBtn(this)" class="px-2.5 py-1 rounded-full bg-yellow-100 text-slate-900 font-bold text-[11px]">
+                        #${escapeHtml(b.id)} (${escapeHtml(b.customerName)})
                       </button>
                     `).join('')}
                   </div>
@@ -3072,19 +3684,36 @@
       e.preventDefault();
       const cleanName = sanitizeNameValue(document.getElementById('cb-name').value).trim();
       const cleanPhone = sanitizePhoneValue(document.getElementById('cb-phone').value).trim();
+      const cleanAltPhone = sanitizePhoneValue(document.getElementById('cb-alt-phone')?.value || '').trim();
       if (!isValidAlphaName(cleanName)) {
         return showToast('Full name must contain alphabets only');
       }
       if (!isValidPhoneNumber(cleanPhone)) {
         return showToast('Enter a valid mobile number (digits & optional + country code)');
       }
+      if (cleanAltPhone && !isValidPhoneNumber(cleanAltPhone)) {
+        return showToast('Enter a valid alternate mobile number (or leave blank)');
+      }
 
+      const startDate = document.getElementById('cb-start').value;
+      const returnDate = document.getElementById('cb-end').value;
+      if (!isValidDateRange(startDate, returnDate)) {
+        return showToast('Return date & time must be after pickup date & time.');
+      }
+
+      const freeVehicles = getAvailableVehiclesForWindow(startDate, returnDate);
       const rateBreakdown = Object.entries(state.bulkRateCounts)
         .map(([rate, qty]) => ({ rate: Number(rate), qty: Number(qty) }))
         .filter(x => x.qty > 0);
       const totalScooters = rateBreakdown.reduce((s, x) => s + x.qty, 0);
       if (totalScooters <= 0) {
         return showToast('Please select at least 1 scooter');
+      }
+      for (const rb of rateBreakdown) {
+        const tierFree = freeVehicles.filter(v => Number(v.ratePerDay) === rb.rate).length;
+        if (rb.qty > tierFree) {
+          return showToast(`Only ${tierFree} scooter(s) available in ₹${rb.rate}/day range for these dates.`);
+        }
       }
 
       const reqId = state.activeDraftReqId || generateDailyRequestId();
@@ -3095,11 +3724,13 @@
         status: 'Pending',
         customerName: cleanName,
         customerPhone: cleanPhone,
+        customerAltPhone: cleanAltPhone,
         customerEmail: document.getElementById('cb-email').value.trim(),
         totalScooters,
+        deposit: totalScooters * FIXED_DEPOSIT_PER_VEHICLE,
         rateBreakdown,
-        startDate: document.getElementById('cb-start').value,
-        returnDate: document.getElementById('cb-end').value,
+        startDate,
+        returnDate,
         guestHouse: document.getElementById('cb-guesthouse').value.trim(),
         pickupDropNotes: document.getElementById('cb-notes').value.trim(),
         paymentPreference: 'Pending Choice',
@@ -3117,13 +3748,45 @@
     window.confirmCustomerExtension = async (e, bookingId) => {
       e.preventDefault();
       const b = state.bookings.find(x => x.id === bookingId);
-      if (!b) return;
-      const extraDays = Number(document.getElementById('ext-extra-days')?.value || 1);
-      const newRet = new Date(new Date(b.returnDate).getTime() + extraDays * 86400000);
-      const pad = n => String(n).padStart(2, '0');
-      const newRetIso = `${newRet.getFullYear()}-${pad(newRet.getMonth() + 1)}-${pad(newRet.getDate())}T${pad(newRet.getHours())}:00`;
+      const errEl = document.getElementById('ext-error');
+      const showExtErr = (msg) => {
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.classList.remove('hidden');
+        }
+        showToast(msg);
+      };
+      if (!b) return showExtErr('Booking not found.');
+      if (b.status === 'Return' || b.status === 'Service Required' || b.status === 'Booking Enquiry') {
+        return showExtErr(`Booking is marked ${b.status} and cannot be extended online.`);
+      }
+      if (!Array.isArray(b.scooterLines) || !b.scooterLines.length) {
+        return showExtErr('No scooters attached to this booking. Please call 90032 48591.');
+      }
 
-      const updatedLines = (b.scooterLines || []).map(l => ({
+      const extraDays = Number(document.getElementById('ext-extra-days')?.value || 1);
+      if (!Number.isInteger(extraDays) || extraDays < 1 || extraDays > 30) {
+        return showExtErr('Please choose between 1 and 30 extra days.');
+      }
+
+      const curRetDate = new Date(b.returnDate);
+      if (isNaN(curRetDate.getTime())) {
+        return showExtErr('Invalid existing return date. Please call 90032 48591.');
+      }
+      const newRet = new Date(curRetDate.getTime() + extraDays * 86400000);
+      const pad = n => String(n).padStart(2, '0');
+      const newRetIso = `${newRet.getFullYear()}-${pad(newRet.getMonth() + 1)}-${pad(newRet.getDate())}T${pad(newRet.getHours())}:${pad(newRet.getMinutes())}`;
+
+      // Check availability during the extra extension window (excluding this booking)
+      const availForExt = new Set(getAvailableVehiclesForWindow(b.returnDate, newRetIso, b.id).map(v => v.id));
+      for (const l of b.scooterLines) {
+        if (l.vehicleId && !availForExt.has(l.vehicleId)) {
+          return showExtErr(`Sorry, ${l.plate || l.vehicleName} is already booked for the extended dates. Call 90032 48591.`);
+        }
+      }
+
+      if (errEl) errEl.classList.add('hidden');
+      const updatedLines = b.scooterLines.map(l => ({
         ...l,
         days: Number(l.days || 1) + extraDays
       }));
@@ -3140,41 +3803,62 @@
     // =========================================================================
     // 16. ALL 35 SCOOTERS FLEET, REMINDERS, VAULT, UPI, TERMS, BILLING, STAFF
     // =========================================================================
-    function renderFleetPage() {
+    function getFleetListHtml() {
       const q = (state.fleetSearch || '').toLowerCase();
       const list = state.fleet.filter(v =>
         !q || `${v.name} ${v.plate} ${v.status}`.toLowerCase().includes(q)
       );
+      if (!list.length) {
+        return `<div class="bg-white p-5 rounded-2xl border border-slate-200 text-center text-slate-500">No scooters match "${escapeHtml(state.fleetSearch)}".</div>`;
+      }
+      return list.map(v => `
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between gap-2" data-testid="fleet-card-${escapeHtml(v.plate)}">
+          <div>
+            <h3 class="font-extrabold text-slate-900">${escapeHtml(v.name)}</h3>
+            <p class="font-mono text-[11px] text-slate-500">${escapeHtml(v.plate)} • <b>₹${Number(v.ratePerDay)}/day</b></p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-vid="${escapeHtml(v.id)}" onclick="toggleVehicleStatus(this.dataset.vid)" class="px-2.5 py-1 rounded-xl font-extrabold text-[10px] ${v.status === 'Available' ? 'bg-emerald-100 text-emerald-800' : v.status === 'Rented' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}">
+              ${escapeHtml(v.status)}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
 
+    window.onFleetSearch = (val) => {
+      state.fleetSearch = val;
+      const el = document.getElementById('fleet-list-container');
+      const countEl = document.getElementById('fleet-count-badge');
+      if (el) el.innerHTML = getFleetListHtml();
+      if (countEl) {
+        const q = val.toLowerCase();
+        const cnt = state.fleet.filter(v => !q || `${v.name} ${v.plate} ${v.status}`.toLowerCase().includes(q)).length;
+        countEl.textContent = `${cnt} / ${state.fleet.length}`;
+      }
+    };
+
+    function renderFleetPage() {
+      const q = (state.fleetSearch || '').toLowerCase();
+      const cnt = state.fleet.filter(v => !q || `${v.name} ${v.plate} ${v.status}`.toLowerCase().includes(q)).length;
       return `
         <div class="p-4 space-y-3 text-xs">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-extrabold text-slate-900">All 35 Scooters & Bikes</h2>
-            <span class="px-2.5 py-1 rounded-full bg-yellow-400 text-slate-950 font-extrabold text-[11px]">${state.fleet.length} Total</span>
+            <span id="fleet-count-badge" class="px-2.5 py-1 rounded-full bg-yellow-400 text-slate-950 font-extrabold text-[11px]">${cnt} / ${state.fleet.length}</span>
           </div>
 
-          <input type="search" value="${escapeHtml(state.fleetSearch)}" oninput="state.fleetSearch=this.value; renderApp();" placeholder="Search scooter name or plate (e.g. PY05W8743)..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none" />
+          <input type="search" id="fleet-search-input" data-testid="fleet-search-input" value="${escapeHtml(state.fleetSearch)}" oninput="onFleetSearch(this.value)" placeholder="Search scooter name or plate (e.g. PY05W8743)..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none" />
 
-          <div class="space-y-2">
-            ${list.map(v => `
-              <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between gap-2">
-                <div>
-                  <h3 class="font-extrabold text-slate-900">${escapeHtml(v.name)}</h3>
-                  <p class="font-mono text-[11px] text-slate-500">${escapeHtml(v.plate)} • <b>₹${v.ratePerDay}/day</b></p>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="toggleVehicleStatus('${v.id}')" class="px-2.5 py-1 rounded-xl font-extrabold text-[10px] ${v.status === 'Available' ? 'bg-emerald-100 text-emerald-800' : v.status === 'Rented' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}">
-                    ${v.status}
-                  </button>
-                </div>
-              </div>
-            `).join('')}
+          <div id="fleet-list-container" class="space-y-2">
+            ${getFleetListHtml()}
           </div>
         </div>
       `;
     }
 
     window.toggleVehicleStatus = async (vid) => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
       const v = state.fleet.find(x => x.id === vid);
       if (!v) return;
       const order = ['Available', 'Rented', 'Maintenance'];
@@ -3183,44 +3867,101 @@
       showToast(`${v.plate} → ${next}`);
     };
 
+    function getReminderBucket(r) {
+      if (r.completed) return 'Completed';
+      const due = new Date(r.dueDate);
+      if (isNaN(due.getTime())) return 'Upcoming';
+      const now = new Date();
+      const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const endToday = startToday + 86400000 - 1;
+      const t = due.getTime();
+      if (t < now.getTime()) return 'Overdue';
+      if (t >= startToday && t <= endToday) return 'Today';
+      return 'Upcoming';
+    }
+
     function renderRemindersPage() {
-      const filtered = state.reminders.filter(r =>
-        state.reminderAudience === 'All' || r.audience === state.reminderAudience
-      );
+      const view = state.reminderView || 'All';
+      const aud = state.reminderAudience || 'All';
+
+      const filtered = state.reminders.filter(r => {
+        const audOk = aud === 'All' || r.audience === aud;
+        if (!audOk) return false;
+        if (view === 'All') return true;
+        if (view === 'Completed') return !!r.completed;
+        if (r.completed) return false;
+        const bucket = getReminderBucket(r);
+        if (view === 'Today') {
+          const d = new Date(r.dueDate);
+          const now = new Date();
+          return !isNaN(d.getTime()) &&
+            d.getFullYear() === now.getFullYear() &&
+            d.getMonth() === now.getMonth() &&
+            d.getDate() === now.getDate();
+        }
+        return bucket === view;
+      });
+
       return `
         <div class="p-4 space-y-3 text-xs">
           <div class="flex items-center justify-between">
-            <h2 class="text-base font-extrabold text-slate-900">To-Do & Reminders</h2>
+            <h2 class="text-base font-extrabold text-slate-900">To-Do & Reminders (${filtered.length})</h2>
             <button type="button" onclick="openAddReminderModal()" class="px-3 py-1.5 rounded-xl bg-slate-950 text-yellow-300 font-extrabold">+ Add Task</button>
           </div>
 
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-            ${['All', 'Founder / Owner', 'Staff', 'Customer'].map(aud => `
-              <button type="button" onclick="state.reminderAudience='${aud}'; renderApp();" class="px-2.5 py-1.5 rounded-xl font-bold shrink-0 ${state.reminderAudience === aud ? 'bg-yellow-400 text-slate-950' : 'bg-white border border-slate-200 text-slate-600'}">
-                ${aud}
+            ${['All', 'Today', 'Upcoming', 'Overdue', 'Completed'].map(v => `
+              <button type="button" data-testid="rem-view-${v.toLowerCase()}" data-view="${v}" onclick="setReminderViewBtn(this)" class="px-2.5 py-1.5 rounded-xl font-bold shrink-0 border ${view === v ? 'bg-slate-950 text-yellow-300 border-slate-950' : 'bg-white border-slate-200 text-slate-600'}">
+                ${v}
               </button>
             `).join('')}
           </div>
 
-          <div class="space-y-2">
-            ${filtered.map(r => `
-              <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-start justify-between gap-2">
-                <label class="flex items-start gap-2.5 cursor-pointer">
-                  <input type="checkbox" ${r.completed ? 'checked' : ''} onchange="dbSave('reminders','${r.id}',{...state.reminders.find(x=>x.id==='${r.id}'), completed:this.checked})" class="mt-0.5 w-4 h-4 accent-slate-950" />
-                  <div>
-                    <p class="font-extrabold ${r.completed ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHtml(r.title)}</p>
-                    <p class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(r.audience)} • Due: ${formatDateTime(r.dueDate)}</p>
-                  </div>
-                </label>
-                <button type="button" onclick="dbRemove('reminders','${r.id}')" class="text-rose-600 font-bold text-[11px]">Delete</button>
-              </div>
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            ${['All', 'Founder / Owner', 'Staff', 'Customer'].map(a => `
+              <button type="button" data-audience="${escapeHtml(a)}" onclick="setReminderAudienceBtn(this)" class="px-2.5 py-1 rounded-xl font-bold text-[11px] shrink-0 ${aud === a ? 'bg-yellow-400 text-slate-950' : 'bg-white border border-slate-200 text-slate-600'}">
+                ${escapeHtml(a)}
+              </button>
             `).join('')}
+          </div>
+
+          <div class="space-y-2" data-testid="reminders-list-container">
+            ${filtered.length === 0 ? `
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center text-slate-500">
+                No reminders match this filter.
+              </div>
+            ` : filtered.map(r => {
+              const bucket = getReminderBucket(r);
+              const badgeCls = r.completed
+                ? 'bg-emerald-100 text-emerald-800'
+                : bucket === 'Overdue'
+                  ? 'bg-rose-100 text-rose-800'
+                  : bucket === 'Today'
+                    ? 'bg-amber-100 text-amber-900'
+                    : 'bg-sky-100 text-sky-800';
+              return `
+                <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-start justify-between gap-2">
+                  <label class="flex items-start gap-2.5 cursor-pointer">
+                    <input type="checkbox" data-id="${escapeHtml(r.id)}" ${r.completed ? 'checked' : ''} onchange="toggleReminderComplete(this)" class="mt-0.5 w-4 h-4 accent-slate-950" />
+                    <div>
+                      <p class="font-extrabold ${r.completed ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHtml(r.title)}</p>
+                      <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${badgeCls}">${bucket}</span>
+                        <span class="text-[10px] text-slate-500">${escapeHtml(r.audience)} • Due: ${formatDateTime(r.dueDate)}</span>
+                      </div>
+                    </div>
+                  </label>
+                  <button type="button" data-id="${escapeHtml(r.id)}" onclick="deleteReminder(this.dataset.id)" class="text-rose-600 font-bold text-[11px] shrink-0">Delete</button>
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
       `;
     }
 
     window.openAddReminderModal = () => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
       document.getElementById('dynamic-modal-title').textContent = 'New Reminder Task';
       document.getElementById('dynamic-modal-body').innerHTML = `
         <form onsubmit="saveNewReminder(event)" class="space-y-3 text-xs">
@@ -3246,10 +3987,14 @@
         </form>
       `;
       document.getElementById('dynamic-modal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
     };
 
     window.saveNewReminder = async (e) => {
       e.preventDefault();
+      if (!hasRoleAccess(['owner', 'staff'])) return;
+      const title = document.getElementById('rem-title').value.trim();
+      if (!title) return showToast('Enter a task title');
       const id = `REM-${Date.now()}`;
       await dbSave('reminders', id, {
         id,
@@ -3263,35 +4008,59 @@
       showToast('Reminder added!');
     };
 
-    function renderVaultPage() {
-      const isOwner = state.role === 'owner';
+    function getVaultListHtml() {
       const q = (state.vaultSearch || '').toLowerCase();
       const list = state.fleet.filter(v =>
         !q || `${v.name} ${v.plate}`.toLowerCase().includes(q)
       );
+      if (!list.length) {
+        return `<div class="bg-white p-5 rounded-2xl border border-slate-200 text-center text-slate-500">No vehicle found for "${escapeHtml(state.vaultSearch)}".</div>`;
+      }
+      return list.map(v => `
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-1.5" data-testid="vault-card-${escapeHtml(v.plate)}">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-900">${escapeHtml(v.name)}</span>
+            <span class="font-mono font-extrabold px-2 py-0.5 rounded bg-yellow-100 text-slate-950">${escapeHtml(v.plate)}</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-600">
+            <span>RC Valid: <b>${escapeHtml(v.rcExpiry || '2028-06-30')}</b></span>
+            <span>Insurance Valid: <b class="text-emerald-700">${escapeHtml(v.insuranceExpiry || '2027-03-15')}</b></span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.onVaultSearch = (val) => {
+      state.vaultSearch = val;
+      const el = document.getElementById('vault-list-container');
+      const countEl = document.getElementById('vault-count-badge');
+      if (el) el.innerHTML = getVaultListHtml();
+      if (countEl) {
+        const q = val.toLowerCase();
+        const cnt = state.fleet.filter(v => !q || `${v.name} ${v.plate}`.toLowerCase().includes(q)).length;
+        countEl.textContent = `${cnt} / ${state.fleet.length}`;
+      }
+    };
+
+    function renderVaultPage() {
+      const isOwner = state.role === 'owner';
+      const q = (state.vaultSearch || '').toLowerCase();
+      const cnt = state.fleet.filter(v => !q || `${v.name} ${v.plate}`.toLowerCase().includes(q)).length;
 
       return `
         <div class="p-4 space-y-3 text-xs">
-          <div>
-            <h2 class="text-base font-extrabold text-slate-900">RC & Insurance Vault</h2>
-            <p class="text-[11px] text-slate-500">${isOwner ? 'Owner Mode: Upload & manage RC / Insurance copies' : 'View-only plate lookup for RC & Insurance verification'}</p>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">RC & Insurance Vault</h2>
+              <p class="text-[11px] text-slate-500">${isOwner ? 'Owner Mode: Manage RC / Insurance records' : 'View-only plate lookup for RC & Insurance verification'}</p>
+            </div>
+            <span id="vault-count-badge" class="px-2.5 py-1 rounded-full bg-yellow-400 text-slate-950 font-extrabold text-[11px] shrink-0">${cnt} / ${state.fleet.length}</span>
           </div>
 
-          <input type="search" value="${escapeHtml(state.vaultSearch)}" oninput="state.vaultSearch=this.value; renderApp();" placeholder="Enter Vehicle Plate Number (e.g. PY05W8743)..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono font-bold outline-none" />
+          <input type="search" id="vault-search-input" data-testid="vault-search-input" value="${escapeHtml(state.vaultSearch)}" oninput="onVaultSearch(this.value)" placeholder="Enter Vehicle Plate Number (e.g. PY05W8743)..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono font-bold outline-none" />
 
-          <div class="space-y-2">
-            ${list.slice(0, 15).map(v => `
-              <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="font-extrabold text-slate-900">${escapeHtml(v.name)}</span>
-                  <span class="font-mono font-extrabold px-2 py-0.5 rounded bg-yellow-100 text-slate-950">${escapeHtml(v.plate)}</span>
-                </div>
-                <div class="flex items-center justify-between text-[11px] text-slate-600">
-                  <span>RC Valid: <b>${v.rcExpiry || '2028-06-30'}</b></span>
-                  <span>Insurance Valid: <b class="text-emerald-700">${v.insuranceExpiry || '2027-03-15'}</b></span>
-                </div>
-              </div>
-            `).join('')}
+          <div id="vault-list-container" class="space-y-2">
+            ${getVaultListHtml()}
           </div>
         </div>
       `;
@@ -3316,8 +4085,8 @@
                 <img src="${qrUrl}" alt="UPI QR" class="w-44 h-44 mx-auto rounded-2xl border border-slate-200 p-2" />
                 <p class="font-mono font-extrabold text-slate-900">${escapeHtml(u.upiId)}</p>
                 <div class="flex justify-center gap-2">
-                  <button type="button" onclick="copyText('${escapeHtml(u.upiId)}', 'UPI ID copied!')" class="px-4 py-2 rounded-xl bg-slate-950 text-yellow-300 font-extrabold">Copy UPI ID</button>
-                  ${isOwner && state.upiAccounts.length > 1 ? `<button type="button" onclick="dbRemove('upiAccounts','${u.id}')" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold">Remove</button>` : ''}
+                  <button type="button" data-copy="${escapeHtml(u.upiId)}" data-label="UPI ID copied!" onclick="copyFromData(this)" class="px-4 py-2 rounded-xl bg-slate-950 text-yellow-300 font-extrabold">Copy UPI ID</button>
+                  ${isOwner && state.upiAccounts.length > 1 ? `<button type="button" data-id="${escapeHtml(u.id)}" onclick="deleteUpiAccount(this.dataset.id)" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold">Remove</button>` : ''}
                 </div>
               </div>
             `;
@@ -3327,6 +4096,7 @@
     }
 
     window.openAddUpiModal = () => {
+      if (!hasRoleAccess(['owner'])) return;
       document.getElementById('dynamic-modal-title').textContent = 'Add UPI Payment Account';
       document.getElementById('dynamic-modal-body').innerHTML = `
         <form onsubmit="saveNewUpi(event)" class="space-y-3 text-xs">
@@ -3342,10 +4112,12 @@
         </form>
       `;
       document.getElementById('dynamic-modal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
     };
 
     window.saveNewUpi = async (e) => {
       e.preventDefault();
+      if (!hasRoleAccess(['owner'])) return;
       const id = `UPI-${Date.now()}`;
       await dbSave('upiAccounts', id, {
         id,
@@ -3362,16 +4134,19 @@
     function renderTermsPage() {
       const waTerms = encodeURIComponent(
         `*SCOOTER & MOTORCYCLE RENTAL — Terms & Conditions (Rent Scooter Auroville)*\n` +
-        `1. Rental Charges: Old Scooters ₹400/d | Latest Scooters ₹500/d | Premium ₹650/d | Motorcycles ₹1,000/d\n` +
+        `1. Rental Charges: Standard Scooters ₹450/d | 125cc Comfort ₹500/d | Premium/Sport ₹600/d | Cruiser/Bike ₹700/d\n` +
         `2. Advance Booking required during weekends/holidays.\n` +
-        `3. Refundable Security Deposit: Normal ₹1,000 | Premium ₹2,000 | Motorcycles ₹5,000.\n` +
-        `4. Valid Govt ID proof, 2 contact numbers & guesthouse details required.\n` +
-        `5. 1-Day = 12 hrs | 2-Day = 36 hrs.\n` +
+        `3. Refundable Security Deposit: Fixed ₹1,000 per scooter (excluded from rental price).\n` +
+        `4. Valid Govt ID proof, primary mobile (optional alternate number) & guesthouse details required.\n` +
+        `5. 1-Day = up to 12 hrs | 2-Day = 36 hrs (12h + 24h) | +24 hrs per extra day.\n` +
         `6. 1 helmet + minimum petrol provided.\n` +
         `7. Free delivery & pickup within 2 km radius.\n` +
+        `8. Internal mechanical issues covered; puncture, tyre & physical damages borne by customer. Inspect vehicle before delivery.\n` +
+        `9. Vehicle documents kept under the seat (or soft copy provided).\n` +
         `10. Valid Driving Licence & Helmet mandatory (No drunk driving / No triple riding).\n` +
         `11. Do not transport alcohol from Pondicherry into Tamil Nadu.\n` +
-        `Contact: 90032 48591`
+        `12. By renting, customers agree to all above terms. Safe & pleasant ride!\n` +
+        `Contact: 90032 48591 | Email: rentscootersbikes@gmail.com`
       );
 
       return `
@@ -3390,10 +4165,10 @@
             <div>
               <h3 class="font-extrabold text-slate-950 text-xs mb-1">1. Rental Charges</h3>
               <ul class="list-disc pl-4 space-y-0.5">
-                <li>Normal Old model Scooters – <b>₹400/day</b></li>
-                <li>Latest Model Scooters – <b>₹500/day</b></li>
-                <li>Premium Scooters – <b>₹650/day</b></li>
-                <li>Motorcycles / Super Bikes – <b>₹1,000/day</b></li>
+                <li>Standard Scooters (Activa / Jupiter / Dio / Navi / Zest) – <b>₹450/day</b></li>
+                <li>125cc Comfort Scooters (Access 125 / Fascino / Activa 125 / Passion Pro) – <b>₹500/day</b></li>
+                <li>Premium / Sport Scooters (Vespa / Aprilia / NTorq) – <b>₹600/day</b></li>
+                <li>Cruiser / Motorcycles (Avenger) – <b>₹700/day</b></li>
               </ul>
               <p class="mt-1 text-[11px] text-slate-600">Special Rates: Rental charges are negotiable and may be reduced for bookings of multiple days.</p>
             </div>
@@ -3410,18 +4185,16 @@
               <h3 class="font-extrabold text-slate-950 text-xs mb-1">3. Security Deposit</h3>
               <p class="mb-1">A refundable security deposit is required for every rented vehicle:</p>
               <ul class="list-disc pl-4 space-y-0.5">
-                <li>Normal Scooters: <b>₹1,000</b></li>
-                <li>Premium Scooters: <b>₹2,000</b></li>
-                <li>Motorcycles / Super Bikes: <b>₹5,000</b></li>
+                <li>All Vehicles (Solo &amp; Bulk): <b>₹1,000 per scooter/vehicle</b> (Fixed, excluded from rental price)</li>
               </ul>
-              <p class="mt-1 text-[11px] text-slate-600">Security deposits may be negotiable depending on the booking. The rental charges will be deducted from the security deposit, and the remaining balance will be refunded when the vehicle is returned, subject to any applicable deductions for damage or other outstanding charges.</p>
+              <p class="mt-1 text-[11px] text-slate-600">The refundable security deposit is collected separately from the rental charges and refunded when the vehicle is returned, subject to any applicable deductions for damage or other outstanding charges.</p>
             </div>
 
             <div>
               <h3 class="font-extrabold text-slate-950 text-xs mb-1">4. Required Documents & Customer Details</h3>
               <ul class="list-disc pl-4 space-y-0.5">
                 <li>A soft copy or photograph of any one valid government-issued ID proof showing your current address.</li>
-                <li>A minimum of two contact numbers.</li>
+                <li>Primary mobile number (plus an optional alternate contact number).</li>
                 <li>Your guesthouse/hotel name and location.</li>
               </ul>
             </div>
@@ -3430,7 +4203,8 @@
               <h3 class="font-extrabold text-slate-950 text-xs mb-1">5. Rental Duration & Timings</h3>
               <ul class="list-disc pl-4 space-y-0.5">
                 <li>One-Day Booking: Maximum usage of 12 hours.</li>
-                <li>Two-Day Booking: First day 12 Hours and second day 24 hours (36 hours).</li>
+                <li>Two-Day Booking: First day 12 hours and second day 24 hours (total 36 hours).</li>
+                <li>Each additional day adds 24 hours (e.g., 3 Days = 60 hours, 4 Days = 84 hours).</li>
               </ul>
               <p class="mt-1 text-[11px] text-slate-600">Please adhere to the agreed rental period. Additional charges may apply for late returns.</p>
             </div>
@@ -3484,10 +4258,58 @@
               <h3 class="font-extrabold text-slate-950 text-xs mb-1">12. General Terms</h3>
               <p>By renting a scooter or motorcycle from us, customers agree to follow all the above terms and conditions. We appreciate your cooperation and wish you a safe and pleasant ride! Thank you for choosing our rental service!</p>
             </div>
+
+            <div class="bg-slate-950 text-white p-3.5 rounded-2xl flex flex-col gap-1 text-[11px]" data-testid="terms-contact-box">
+              <span class="font-extrabold text-yellow-300 text-xs">Contact Rent Scooter Auroville</span>
+              <span>Phone / WhatsApp: <a href="tel:9003248591" class="font-bold text-yellow-300 underline">90032 48591</a></span>
+              <span>Email: <a href="mailto:rentscootersbikes@gmail.com" class="font-bold text-yellow-300 underline">rentscootersbikes@gmail.com</a></span>
+            </div>
           </div>
         </div>
       `;
     }
+
+    function getBillingRowsHtml() {
+      const q = (state.billSearch || '').toLowerCase();
+      const filter = state.billingFilter || 'All';
+      const rows = state.bookings.filter(b => {
+        const t = calcBookingTotals(b);
+        const isEnq = b.status === 'Booking Enquiry';
+        let filterOk = true;
+        if (filter === 'Active') filterOk = !isEnq && b.status !== 'Return';
+        else if (filter === 'Due') filterOk = !isEnq && t.balanceDue > 0;
+        else if (filter === 'Settled') filterOk = !isEnq && t.balanceDue === 0;
+        else if (filter === 'Enquiry') filterOk = isEnq;
+        if (!filterOk) return false;
+        const text = `${b.id} ${b.customerName} ${b.customerPhone} ${b.customerAltPhone || ''} ${b.guestHouse || ''} ${(b.scooterLines || []).map(l => `${l.vehicleName} ${l.plate}`).join(' ')}`.toLowerCase();
+        return !q || text.includes(q);
+      });
+
+      if (!rows.length) {
+        return `<div class="bg-white p-5 rounded-2xl border border-slate-200 text-center text-slate-500">No billing records match this filter.</div>`;
+      }
+
+      return rows.map(b => {
+        const t = calcBookingTotals(b);
+        return `
+          <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h3 class="font-extrabold text-slate-900 truncate">#${escapeHtml(b.id)} — ${escapeHtml(b.customerName)}</h3>
+              <p class="text-[11px] text-slate-500">Rent ₹${t.grandTotal} • Paid ₹${t.paid} • Deposit (excl.) ₹${Number(b.deposit || 0)}</p>
+            </div>
+            <span class="font-extrabold shrink-0 ${b.status === 'Booking Enquiry' ? 'text-sky-700' : t.balanceDue > 0 ? 'text-rose-600' : 'text-emerald-700'}">
+              ${b.status === 'Booking Enquiry' ? 'Enquiry' : t.balanceDue > 0 ? 'Due ₹' + t.balanceDue : 'Settled'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.onBillingSearch = (val) => {
+      state.billSearch = val;
+      const el = document.getElementById('billing-list-container');
+      if (el) el.innerHTML = getBillingRowsHtml();
+    };
 
     function renderBillingPage() {
       let totalBilled = 0;
@@ -3495,12 +4317,14 @@
       let totalDue = 0;
       let totalDeposits = 0;
       state.bookings.forEach(b => {
+        if (b.status === 'Booking Enquiry') return;
         const t = calcBookingTotals(b);
         totalBilled += t.grandTotal;
         totalCollected += t.paid;
         totalDue += t.balanceDue;
         if (b.status !== 'Return') totalDeposits += Number(b.deposit || 0);
       });
+      const filter = state.billingFilter || 'All';
 
       return `
         <div class="p-4 space-y-3.5 text-xs">
@@ -3525,51 +4349,97 @@
           </div>
 
           <div class="space-y-2">
-            ${state.bookings.map(b => {
-              const t = calcBookingTotals(b);
-              return `
-                <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-center justify-between">
-                  <div>
-                    <h3 class="font-extrabold text-slate-900">#${b.id} — ${escapeHtml(b.customerName)}</h3>
-                    <p class="text-[11px] text-slate-500">Total ₹${t.grandTotal} • Paid ₹${t.paid} • Deposit ₹${b.deposit || 0}</p>
-                  </div>
-                  <span class="font-extrabold ${t.balanceDue > 0 ? 'text-rose-600' : 'text-emerald-700'}">
-                    ${t.balanceDue > 0 ? 'Due ₹' + t.balanceDue : 'Settled'}
-                  </span>
-                </div>
-              `;
-            }).join('')}
+            <input type="search" id="billing-search-input" data-testid="billing-search-input" value="${escapeHtml(state.billSearch)}" oninput="onBillingSearch(this.value)" placeholder="Search booking ID, customer, mobile, plate..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-slate-900" />
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              ${['All', 'Active', 'Due', 'Settled', 'Enquiry'].map(f => `
+                <button type="button" data-testid="bill-filter-${f.toLowerCase()}" data-filter="${f}" onclick="setBillingFilterBtn(this)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 border ${filter === f ? 'bg-slate-950 text-yellow-300 border-slate-950' : 'bg-white text-slate-700 border-slate-200'}">
+                  ${f}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div id="billing-list-container" class="space-y-2">
+            ${getBillingRowsHtml()}
           </div>
         </div>
       `;
     }
 
+    function getServicingFilteredList() {
+      const q = (state.servicingSearch || '').toLowerCase();
+      const filter = state.servicingFilter || 'All';
+      return state.fleet.filter(v => {
+        if (filter !== 'All' && v.status !== filter) return false;
+        const last = (v.serviceHistory || [])[0];
+        const text = `${v.name} ${v.plate} ${v.status} ${last ? last.type : ''}`.toLowerCase();
+        return !q || text.includes(q);
+      });
+    }
+
+    function getServicingRowsHtml() {
+      const list = getServicingFilteredList();
+      if (!list.length) {
+        return `<div class="bg-white p-5 rounded-2xl border border-slate-200 text-center text-slate-500">No servicing records match this filter.</div>`;
+      }
+      return list.map(v => {
+        const last = (v.serviceHistory || [])[0];
+        return `
+          <div class="bg-white p-3 rounded-2xl border border-slate-200">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-extrabold text-slate-900">${escapeHtml(v.name)} <span class="font-mono text-[10px] text-slate-500">(${escapeHtml(v.plate)})</span></h3>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 shrink-0">Odo: ${Number(v.odometer || 0)} km</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-1">
+              ${last ? `<p class="text-[11px] text-slate-600">${escapeHtml(last.type)} • ${escapeHtml(last.date)} (₹${Number(last.cost || 0)})</p>` : `<p class="text-[11px] text-slate-400">No service logged yet</p>`}
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 ${v.status === 'Available' ? 'bg-emerald-100 text-emerald-800' : v.status === 'Rented' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}">${escapeHtml(v.status)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.onServicingSearch = (val) => {
+      state.servicingSearch = val;
+      const el = document.getElementById('servicing-list-container');
+      const badge = document.getElementById('servicing-count-badge');
+      if (el) el.innerHTML = getServicingRowsHtml();
+      if (badge) badge.textContent = `${getServicingFilteredList().length} / ${state.fleet.length}`;
+    };
+
     function renderServicingPage() {
+      const filter = state.servicingFilter || 'All';
+      const cnt = getServicingFilteredList().length;
       return `
         <div class="p-4 space-y-3 text-xs">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base font-extrabold text-slate-900">Servicing & Oil Change Records</h2>
-            <button type="button" onclick="openAddServiceModal()" class="px-3 py-1.5 rounded-xl bg-slate-950 text-yellow-300 font-extrabold">+ Log Service</button>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-extrabold text-slate-900">Servicing Records</h2>
+              <span id="servicing-count-badge" class="px-2 py-0.5 rounded-full bg-yellow-400 text-slate-950 font-extrabold text-[10px]">${cnt} / ${state.fleet.length}</span>
+            </div>
+            <button type="button" onclick="openAddServiceModal()" class="px-3 py-1.5 rounded-xl bg-slate-950 text-yellow-300 font-extrabold shrink-0">+ Log Service</button>
           </div>
+
           <div class="space-y-2">
-            ${state.fleet.slice(0, 15).map(v => {
-              const last = (v.serviceHistory || [])[0];
-              return `
-                <div class="bg-white p-3 rounded-2xl border border-slate-200">
-                  <div class="flex items-center justify-between">
-                    <h3 class="font-extrabold text-slate-900">${escapeHtml(v.name)} <span class="font-mono text-[10px] text-slate-500">(${escapeHtml(v.plate)})</span></h3>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Odo: ${v.odometer} km</span>
-                  </div>
-                  ${last ? `<p class="text-[11px] text-slate-600 mt-1">${escapeHtml(last.type)} • ${last.date} (₹${last.cost})</p>` : ''}
-                </div>
-              `;
-            }).join('')}
+            <input type="search" id="servicing-search-input" data-testid="servicing-search-input" value="${escapeHtml(state.servicingSearch)}" oninput="onServicingSearch(this.value)" placeholder="Search scooter, plate, or service type..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-slate-900" />
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              ${['All', 'Available', 'Rented', 'Maintenance'].map(f => `
+                <button type="button" data-testid="srv-filter-${f.toLowerCase()}" data-filter="${f}" onclick="setServicingFilterBtn(this)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 border ${filter === f ? 'bg-slate-950 text-yellow-300 border-slate-950' : 'bg-white text-slate-700 border-slate-200'}">
+                  ${f}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div id="servicing-list-container" class="space-y-2">
+            ${getServicingRowsHtml()}
           </div>
         </div>
       `;
     }
 
     window.openAddServiceModal = () => {
+      if (!hasRoleAccess(['owner', 'staff'])) return;
       document.getElementById('dynamic-modal-title').textContent = 'Log Scooter Service';
       document.getElementById('dynamic-modal-body').innerHTML = `
         <form onsubmit="saveServiceLog(event)" class="space-y-3 text-xs">
@@ -3586,27 +4456,29 @@
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block font-bold mb-1">Odometer (km)</label>
-              <input type="number" id="srv-odo" value="5500" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              <input type="number" id="srv-odo" min="0" value="5500" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
             </div>
             <div>
               <label class="block font-bold mb-1">Cost (₹)</label>
-              <input type="number" id="srv-cost" value="450" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              <input type="number" id="srv-cost" min="0" value="450" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
             </div>
           </div>
           <button type="submit" class="w-full py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold">Save Service Record</button>
         </form>
       `;
       document.getElementById('dynamic-modal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
     };
 
     window.saveServiceLog = async (e) => {
       e.preventDefault();
+      if (!hasRoleAccess(['owner', 'staff'])) return;
       const vid = document.getElementById('srv-vid').value;
       const v = state.fleet.find(x => x.id === vid);
       if (!v) return;
       const rec = {
         id: `SRV-${Date.now()}`,
-        date: new Date().toISOString().slice(0, 10),
+        date: getLocalDateStr(),
         type: document.getElementById('srv-type').value.trim(),
         odometer: Number(document.getElementById('srv-odo').value || v.odometer),
         cost: Number(document.getElementById('srv-cost').value || 0),
@@ -3636,7 +4508,7 @@
                   <h3 class="font-extrabold text-slate-900 mt-1">${escapeHtml(d.title)}</h3>
                   <p class="text-[11px] text-slate-500">No: ${escapeHtml(d.docNumber)} • Exp: ${d.expiryDate}</p>
                 </div>
-                <button type="button" onclick="dbRemove('ownerDocs','${d.id}')" class="text-rose-600 font-bold">Delete</button>
+                <button type="button" data-id="${escapeHtml(d.id)}" onclick="deleteOwnerDoc(this.dataset.id)" class="text-rose-600 font-bold">Delete</button>
               </div>
             `).join('')}
           </div>
@@ -3645,6 +4517,7 @@
     }
 
     window.openAddOwnerDocModal = () => {
+      if (!hasRoleAccess(['owner'])) return;
       document.getElementById('dynamic-modal-title').textContent = 'Add Private Owner Document';
       document.getElementById('dynamic-modal-body').innerHTML = `
         <form onsubmit="saveOwnerDoc(event)" class="space-y-3 text-xs">
@@ -3666,10 +4539,12 @@
         </form>
       `;
       document.getElementById('dynamic-modal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
     };
 
     window.saveOwnerDoc = async (e) => {
       e.preventDefault();
+      if (!hasRoleAccess(['owner'])) return;
       const id = `DOC-${Date.now()}`;
       await dbSave('ownerDocs', id, {
         id,
@@ -3685,17 +4560,25 @@
     function renderAutoSyncPage() {
       return `
         <div class="p-4 space-y-3.5 text-xs">
-          <h2 class="text-base font-extrabold text-slate-900">Daily Email Auto-Sync & Backup</h2>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold text-slate-900">Backup & Email Settings</h2>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-[10px] shrink-0">Email Sync Paused</span>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 p-3 rounded-2xl text-[11px] text-amber-950 leading-relaxed">
+            Automatic nightly emails are <b>turned off</b> for now while you test locally. Use <b>Download Full JSON Backup</b> below anytime to save a copy of your data.
+          </div>
+
           <form onsubmit="saveSyncSettings(event)" class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3">
             <div>
-              <label class="block font-bold mb-1">Owner Report Email *</label>
+              <label class="block font-bold mb-1">Owner Contact Email *</label>
               <input type="email" id="sync-email" required value="${escapeHtml(state.syncSettings.email)}" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
             </div>
             <div>
-              <label class="block font-bold mb-1">Daily Auto-Sync Time</label>
-              <input type="time" id="sync-time" value="${state.syncSettings.syncTime || '21:00'}" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              <label class="block font-bold mb-1">Preferred Backup Time (Saved — Paused)</label>
+              <input type="time" id="sync-time" value="${escapeHtml(state.syncSettings.syncTime || '21:00')}" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold">Save Auto-Sync Settings</button>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold">Save Backup Settings</button>
           </form>
 
           <button type="button" onclick="downloadJsonBackup()" class="w-full py-3 rounded-2xl bg-slate-950 text-yellow-300 font-extrabold">
@@ -3707,15 +4590,19 @@
 
     window.saveSyncSettings = async (e) => {
       e.preventDefault();
+      if (!hasRoleAccess(['owner'])) return;
       await dbSave('syncSettings', 'main-sync', {
         ...state.syncSettings,
         email: document.getElementById('sync-email').value.trim(),
-        syncTime: document.getElementById('sync-time').value
+        syncTime: document.getElementById('sync-time').value,
+        enabled: false
       });
-      showToast('Auto-Sync settings saved!');
+      showToast('Backup & email settings saved!');
     };
 
     window.downloadJsonBackup = () => {
+      if (!hasRoleAccess(['owner'])) return;
+      const { ownerPin, staffPin, ...safeSyncSettings } = state.syncSettings || {};
       const dataStr = JSON.stringify({
         fleet: state.fleet,
         bookings: state.bookings,
@@ -3723,13 +4610,15 @@
         reminders: state.reminders,
         upiAccounts: state.upiAccounts,
         ownerDocs: state.ownerDocs,
-        staffList: state.staffList
+        staffList: state.staffList,
+        guestHouses: state.guestHouses,
+        syncSettings: safeSyncSettings
       }, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `rent-scooter-auroville-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `rent-scooter-auroville-backup-${getLocalDateStr()}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -3777,7 +4666,7 @@
                   <p class="text-slate-500">${escapeHtml(st.role)} • ${escapeHtml(st.phone)}</p>
                 </div>
                 <div class="flex items-center gap-2">
-                  ${isOwner ? `<button type="button" onclick="dbRemove('staffList','${st.id}')" class="text-red-600 font-bold">Remove</button>` : ''}
+                  ${isOwner ? `<button type="button" data-id="${escapeHtml(st.id)}" onclick="deleteStaff(this.dataset.id)" class="text-red-600 font-bold">Remove</button>` : ''}
                 </div>
               </div>
             `).join('')}
@@ -3794,30 +4683,36 @@
       if (!/^\d{4}$/.test(ownerPin) || !/^\d{4}$/.test(staffPin)) {
         return showToast('Both PINs must be 4 digits');
       }
+      if (ownerPin === staffPin) {
+        return showToast('Owner PIN and Staff PIN must be different.');
+      }
       await dbSave('syncSettings', 'main-sync', { ...state.syncSettings, ownerPin, staffPin });
       showToast('Owner & Staff PINs updated!');
     };
 
     window.openAddStaffModal = () => {
+      if (!hasRoleAccess(['owner'])) return;
       document.getElementById('dynamic-modal-title').textContent = 'Add Staff Member';
       document.getElementById('dynamic-modal-body').innerHTML = `
         <form onsubmit="saveNewStaff(event)" class="space-y-3 text-xs">
           <div>
             <label class="block font-bold mb-1">Staff Name *</label>
-            <input type="text" id="st-name" required pattern="[A-Za-z]+(\s+[A-Za-z]+)*" title="Only alphabets (A-Z) are allowed" oninput="this.value = sanitizeNameValue(this.value)" placeholder="Full Name (A–Z only)" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+            <input type="text" id="st-name" data-testid="st-name" required pattern="[A-Za-z]+(\\s+[A-Za-z]+)*" title="Only alphabets (A-Z) are allowed" oninput="this.value = sanitizeNameValue(this.value)" onblur="this.value = this.value.trim()" placeholder="Full Name (A–Z only)" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
           </div>
           <div>
             <label class="block font-bold mb-1">Mobile Number *</label>
-            <input type="tel" id="st-phone" inputmode="tel" required maxlength="16" pattern="^\+?[0-9]{7,15}$" title="Numbers only, optionally starting with + for country code" oninput="this.value = sanitizePhoneValue(this.value)" placeholder="+91 9840123456" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+            <input type="tel" id="st-phone" data-testid="st-phone" inputmode="tel" required maxlength="16" pattern="^\\+?[0-9]{7,15}$" title="Numbers only, optionally starting with + for country code" oninput="this.value = sanitizePhoneValue(this.value)" placeholder="+919840123456" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
           </div>
           <button type="submit" class="w-full py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-extrabold">Add Staff</button>
         </form>
       `;
       document.getElementById('dynamic-modal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
     };
 
     window.saveNewStaff = async (e) => {
       e.preventDefault();
+      if (!hasRoleAccess(['owner'])) return;
       const cleanName = sanitizeNameValue(document.getElementById('st-name').value).trim();
       const cleanPhone = sanitizePhoneValue(document.getElementById('st-phone').value).trim();
       if (!isValidAlphaName(cleanName)) {
@@ -3875,6 +4770,14 @@
       if (!e.target.closest('.gh-selector-wrap')) {
         document.getElementById('cb-gh-dropdown')?.classList.add('hidden');
         document.getElementById('bf-gh-dropdown')?.classList.add('hidden');
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash || '';
+      if (h.startsWith('#bulk-book') || h.startsWith('#extend=')) {
+        checkUrlHashForExtension();
+        renderApp();
       }
     });
 
